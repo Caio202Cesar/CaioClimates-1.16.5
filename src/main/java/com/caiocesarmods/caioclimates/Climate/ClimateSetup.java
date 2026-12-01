@@ -11,56 +11,48 @@ import net.minecraft.world.biome.Biome;
 import java.util.Objects;
 
 public class ClimateSetup {
-
-    public static ClimateType getTropicalClimateType(Biome biome, BlockPos pos) {
+    public static ClimateType getClimateType(Biome biome, BlockPos pos, World world) {
 
         float biomeTemperature = biome.getTemperature(pos);
-
-        if (biomeTemperature < 0.9F) {
-            return null;
-        }
-
         DroughtPattern pattern = DroughtPatternRegistry.get(biome);
 
-        if (pattern == null) {
-            return ClimateType.TROPICAL_RAINFOREST;
-        }
+        // TROPICAL CLIMATES
+        if (biomeTemperature > 0.9F) {
 
-        switch (pattern) {
+            if (pattern == null) {
+                return ClimateType.TROPICAL_RAINFOREST;
+            }
 
-            case DRY_SUMMER:
-            case DRY_WINTER:
-            case DRY_SPRING:
-                return ClimateType.TROPICAL_SAVANNA;
+            switch (pattern) {
 
-            case SEMI_ARID:
-                return ClimateType.TROPICAL_SEMIARID;
+                case DRY_SUMMER:
+                case DRY_WINTER:
+                case DRY_SPRING:
+                    return ClimateType.TROPICAL_SAVANNA;
 
-            case ARID:
-                return ClimateType.TROPICAL_DESERT;
+                case SEMI_ARID:
+                    return ClimateType.TROPICAL_SEMIARID;
 
-            default:
-                return null;
-        }
-    }
+                case ARID:
+                    return ClimateType.TROPICAL_DESERT;
 
-    public static ClimateType getSubtropicalClimateType(Biome biome, Biome.RainType rainType, BlockPos pos, World world) {
-
-        float biomeTemperature = biome.getTemperature(pos);
-
-        if (biomeTemperature > 0.89F || biomeTemperature < 0.8F) {
-            return null;
+                default:
+                    return null;
+            }
         }
 
         SummerHeat summerHeat = SummerHeat.fromTemperature(SummerHeatHelper.get(world, pos));
-        DroughtPattern pattern = DroughtPatternRegistry.get(biome);
 
-        if (pattern == null) {
-            return null;
-        }
+        // SUBTROPICAL CLIMATES
+        if (biomeTemperature > 0.8F) {
+            boolean hotSummer = summerHeat == SummerHeat.SCORCHING
+                    || summerHeat == SummerHeat.VERY_HOT || summerHeat == SummerHeat.HOT;
 
-        if (rainType == Biome.RainType.getRainType("NONE")) {
-            if (summerHeat == SummerHeat.SCORCHING || summerHeat == SummerHeat.VERY_HOT || summerHeat == SummerHeat.HOT) {
+            if (pattern == null) {
+                return hotSummer ? ClimateType.HUMID_SUBTROPICAL_HOT_SUMMER : ClimateType.HUMID_SUBTROPICAL_OCEANIC;
+            }
+
+            if (hotSummer) {
                 switch (pattern) {
 
                     case DRY_SUMMER:
@@ -73,31 +65,31 @@ public class ClimateSetup {
                         return ClimateType.SUBTROPICAL_HOT_DESERT;
 
                     default:
-                        return null;
+                        return ClimateType.HUMID_SUBTROPICAL_HOT_SUMMER;
+                }
+
+            } else {
+
+                switch (pattern) {
+
+                    case DRY_SUMMER:
+                        return ClimateType.MEDITERRANEAN_SUBTROPICAL_OCEANIC;
+
+                    case SEMI_ARID:
+                        return ClimateType.SEMIARID_SUBTROPICAL_MILD_SUMMER;
+
+                    case ARID:
+                        return ClimateType.SUBTROPICAL_MILD_DESERT;
+
+                    default:
+                        return ClimateType.HUMID_SUBTROPICAL_OCEANIC;
                 }
             }
-
-            else switch (pattern) {
-
-                case DRY_SUMMER:
-                    return ClimateType.MEDITERRANEAN_SUBTROPICAL_OCEANIC;
-
-                case SEMI_ARID:
-                    return ClimateType.SEMIARID_SUBTROPICAL_MILD_SUMMER;
-
-                case ARID:
-                    return ClimateType.SUBTROPICAL_MILD_DESERT;
-
-                default:
-                    return null;
         }
 
-    } else if (summerHeat == SummerHeat.SCORCHING || summerHeat == SummerHeat.VERY_HOT || summerHeat == SummerHeat.HOT) {
-            return ClimateType.HUMID_SUBTROPICAL_HOT_SUMMER;
-        }
-
-        return ClimateType.HUMID_SUBTROPICAL_OCEANIC;
+        return null;
     }
+}
 
     /*
     public static void register() {
@@ -323,4 +315,4 @@ public class ClimateSetup {
         ClimateDomainRegistry.register("brbiomesmod:cocal_forest", ClimateDomain.TROPICAL_SAVANNA);
 
     }*/
-}
+

@@ -1,6 +1,7 @@
 package com.caiocesarmods.caioclimates.Climate;
 
 public enum ClimateType {
+    NONE,
     ICE_CAP,
     TUNDRA,
     TAIGA,
