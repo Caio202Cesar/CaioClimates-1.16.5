@@ -2,6 +2,8 @@ package com.caiocesarmods.caioclimates.Util;
 
 import com.caiocesarmods.caioclimates.Climate.ClimateDomain;
 import com.caiocesarmods.caioclimates.Climate.ClimateDomainRegistry;
+import com.caiocesarmods.caioclimates.Climate.ClimateSetup;
+import com.caiocesarmods.caioclimates.Climate.ClimateType;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeatHelper;
 import com.caiocesarmods.caioclimates.HardinessZones.HardinessZones;
@@ -31,7 +33,7 @@ public class BiomeClimateHUD {
 
         String season = Season.getSeason(dayTime);
         String subSeason = String.valueOf(SeasonalPhase.getPhase(dayTime)); // if you create this
-        ClimateDomain climate = ClimateDomainRegistry.get(world, pos);
+        ClimateType climate = ClimateSetup.getClimateType(biome, pos, world);
 
         SummerHeat summerHeat = SummerHeat.fromTemperature(
                 SummerHeatHelper.get(world, pos)
