@@ -2,8 +2,13 @@ package com.caiocesarmods.caioclimates.Climate;
 
 import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPattern;
 import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPatternRegistry;
+import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
+import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeatHelper;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
+
+import java.util.Objects;
 
 public class ClimateSetup {
 
@@ -39,13 +44,59 @@ public class ClimateSetup {
         }
     }
 
-    public static ClimateType getSubtropicalClimateType(Biome biome, Biome.RainType rainType, BlockPos pos) {
+    public static ClimateType getSubtropicalClimateType(Biome biome, Biome.RainType rainType, BlockPos pos, World world) {
 
         float biomeTemperature = biome.getTemperature(pos);
 
         if (biomeTemperature > 0.89F || biomeTemperature < 0.8F) {
             return null;
         }
+
+        SummerHeat summerHeat = SummerHeat.fromTemperature(SummerHeatHelper.get(world, pos));
+        DroughtPattern pattern = DroughtPatternRegistry.get(biome);
+
+        if (pattern == null) {
+            return null;
+        }
+
+        if (rainType == Biome.RainType.getRainType("NONE")) {
+            if (summerHeat == SummerHeat.SCORCHING || summerHeat == SummerHeat.VERY_HOT || summerHeat == SummerHeat.HOT) {
+                switch (pattern) {
+
+                    case DRY_SUMMER:
+                        return ClimateType.MEDITERRANEAN_SUBTROPICAL_HOT_SUMMER;
+
+                    case SEMI_ARID:
+                        return ClimateType.SEMIARID_SUBTROPICAL_HOT_SUMMER;
+
+                    case ARID:
+                        return ClimateType.SUBTROPICAL_HOT_DESERT;
+
+                    default:
+                        return null;
+                }
+            }
+
+            else switch (pattern) {
+
+                case DRY_SUMMER:
+                    return ClimateType.MEDITERRANEAN_SUBTROPICAL_OCEANIC;
+
+                case SEMI_ARID:
+                    return ClimateType.SEMIARID_SUBTROPICAL_MILD_SUMMER;
+
+                case ARID:
+                    return ClimateType.SUBTROPICAL_MILD_DESERT;
+
+                default:
+                    return null;
+        }
+
+    } else if (summerHeat == SummerHeat.SCORCHING || summerHeat == SummerHeat.VERY_HOT || summerHeat == SummerHeat.HOT) {
+            return ClimateType.HUMID_SUBTROPICAL_HOT_SUMMER;
+        }
+
+        return ClimateType.HUMID_SUBTROPICAL_OCEANIC;
     }
 
     /*
