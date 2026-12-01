@@ -1,8 +1,51 @@
 package com.caiocesarmods.caioclimates.Climate;
 
-public class ClimateSetup {
-    public static void register() {
+import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPattern;
+import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPatternRegistry;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.world.biome.Biome;
 
+import java.util.HashMap;
+import java.util.Map;
+
+public class ClimateSetup {
+
+    private static final Map<ResourceLocation, ClimateType> MAP = new HashMap<>();
+
+    public static ClimateType getTropicalClimateType(Biome biome, float temperature) {
+
+        if (temperature < 0.9F) {
+            return null;
+        }
+
+        DroughtPattern pattern = DroughtPatternRegistry.get(biome);
+
+        if (pattern == null) {
+            return ClimateType.TROPICAL_RAINFOREST;
+        }
+
+        switch (pattern) {
+
+            case DRY_SUMMER:
+            case DRY_WINTER:
+            case DRY_SPRING:
+                return ClimateType.TROPICAL_SAVANNA;
+
+            case SEMI_ARID:
+                return ClimateType.TROPICAL_SEMIARID;
+
+            case ARID:
+                return ClimateType.TROPICAL_DESERT;
+
+            default:
+                return null;
+        }
+    }
+
+
+
+    /*
+    public static void register() {
         /// Minecraft Vanilla
         ClimateDomainRegistry.register("minecraft:warm_ocean", ClimateDomain.WARM_OCEAN);
         ClimateDomainRegistry.register("minecraft:deep_warm_ocean", ClimateDomain.WARM_OCEAN);
@@ -224,5 +267,5 @@ public class ClimateSetup {
         ClimateDomainRegistry.register("brbiomesmod:pantanal", ClimateDomain.TROPICAL_SAVANNA);
         ClimateDomainRegistry.register("brbiomesmod:cocal_forest", ClimateDomain.TROPICAL_SAVANNA);
 
-    }
+    }*/
 }
