@@ -33,6 +33,15 @@
   "climate_type.humid_subtropical_oceanic": "Oceanic/Highland Humid Subtropical",
 
   "summer_heat.absent": "Absent",
+  "summer_heat.icy": "Icy",
+  "summer_heat.tundra_cold": "Tundra Cold",
+  "summer_heat.cooler": "Cooler",
+  "summer_heat.mild": "Mild",
+  "summer_heat.warm": "Warm",
+  "summer_heat.hot": "Hot",
+  "summer_heat.very_hot": "Very Hot",
+  "summer_heat.scorching": "Scorching",
+  "summer_heat.unbearable": "Unbearable to Life",
 
   "seasonal_phase.early_spring": "Early Spring",
 
