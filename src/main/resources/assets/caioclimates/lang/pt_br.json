@@ -27,7 +27,40 @@
   "tooltip.caioclimates.hardiness_scanner": "Segure shift e clique numa muda ou trepadeira para ver suas condições climáticas de cultivo. Condições de cultivo podem mudar.",
 
   "death.attack.hypothermia": "%1$s congelou até à morte.",
-  "death.attack.hyperthermia": "%1$s morreu de calor."
+  "death.attack.hyperthermia": "%1$s não suportou o calor.",
+
+  "climate_type.none": "Nenhum",
+  "climate_type.humid_subtropical_oceanic": "Subtropical oceânico ou de altitude",
+
+  "summer_heat.absent": "Ausente",
+  "summer_heat.icy": "Gélido",
+  "summer_heat.tundra_cold": "Frio de tundra",
+  "summer_heat.cooler": "Frio",
+  "summer_heat.mild": "Ameno",
+  "summer_heat.warm": "Morno",
+  "summer_heat.hot": "Quente",
+  "summer_heat.very_hot": "Muito quente",
+  "summer_heat.scorching": "Escaldante",
+  "summer_heat.unbearable": "Insustentável para a vida",
+
+  "seasonal_phase.early_spring": "Início da primavera",
+  "seasonal_phase.mid_spring": "Meados da primavera",
+  "seasonal_phase.late_spring": "Fim da primavera",
+  "seasonal_phase.early_summer": "Início do verão",
+  "seasonal_phase.mid_summer": "Meados do verão",
+  "seasonal_phase.late_summer": "Fim do verão",
+  "seasonal_phase.early_fall": "Início do outono",
+  "seasonal_phase.mid_fall": "Meados do outono",
+  "seasonal_phase.late_fall": "Fim do outono",
+  "seasonal_phase.early_winter": "Início do inverno",
+  "seasonal_phase.mid_winter": "Meados do inverno",
+  "seasonal_phase.late_winter": "Fim do inverno",
+
+  "hud.biome_climate": "Clima do bioma",
+  "hud.summer_heat": "Temperatura de verão",
+  "hud.biome_temperature": "Temperatura base do bioma",
+  "hud.downfall": "Umidade",
+  "hud.seasonal_phase": "Fase"
 
 
 

@@ -44,6 +44,17 @@
   "summer_heat.unbearable": "Unbearable to Life",
 
   "seasonal_phase.early_spring": "Early Spring",
+  "seasonal_phase.mid_spring": "Mid Spring",
+  "seasonal_phase.late_spring": "Late Spring",
+  "seasonal_phase.early_summer": "Early Summer",
+  "seasonal_phase.mid_summer": "Mid Summer",
+  "seasonal_phase.late_summer": "Late Summer",
+  "seasonal_phase.early_fall": "Early Fall",
+  "seasonal_phase.mid_fall": "Mid Fall",
+  "seasonal_phase.late_fall": "Late Fall",
+  "seasonal_phase.early_winter": "Early Winter",
+  "seasonal_phase.mid_winter": "Mid Winter",
+  "seasonal_phase.late_winter": "Late Winter",
 
   "hud.biome_climate": "Biome Climate",
   "hud.summer_heat": "Summer Heat",
