@@ -2,19 +2,16 @@ package com.caiocesarmods.caioclimates.Climate;
 
 import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPattern;
 import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPatternRegistry;
-import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.biome.Biome;
-
-import java.util.HashMap;
-import java.util.Map;
 
 public class ClimateSetup {
 
-    private static final Map<ResourceLocation, ClimateType> MAP = new HashMap<>();
+    public static ClimateType getTropicalClimateType(Biome biome, BlockPos pos) {
 
-    public static ClimateType getTropicalClimateType(Biome biome, float temperature) {
+        float biomeTemperature = biome.getTemperature(pos);
 
-        if (temperature < 0.9F) {
+        if (biomeTemperature < 0.9F) {
             return null;
         }
 
@@ -42,8 +39,13 @@ public class ClimateSetup {
         }
     }
 
-    public static ClimateType getSubtropicalClimateType(Biome biome, float temperature, Biome.RainType rainType) {
+    public static ClimateType getSubtropicalClimateType(Biome biome, Biome.RainType rainType, BlockPos pos) {
 
+        float biomeTemperature = biome.getTemperature(pos);
+
+        if (biomeTemperature > 0.89F || biomeTemperature < 0.8F) {
+            return null;
+        }
     }
 
     /*
