@@ -103,5 +103,8 @@
   "hud.seasonal_phase": "Phase",
   "hud.rain_type": "Biome Rain Type",
   "hud.global_season": "Global Season",
-  "hud.hardiness_zone": "Hardiness Zone"
+  "hud.hardiness_zone": "Hardiness Zone",
+  "hud.day": "Day",
+  "hud.biome": "Biome"
+
 }

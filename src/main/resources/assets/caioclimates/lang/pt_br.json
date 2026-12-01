@@ -61,6 +61,8 @@
   "hud.rain_type": "Tipo de precipitação",
   "hud.global_season": "Estação do ano",
   "hud.hardiness_zone": "Zona de rusticidade",
+  "hud.day": "Dia",
+  "hud.biome": "Bioma",
 
   "climate_type.none": "Nenhum",
   "climate_type.ice_cap": "Calota de gelo",

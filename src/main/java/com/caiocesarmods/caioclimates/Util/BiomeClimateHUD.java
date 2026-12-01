@@ -10,7 +10,6 @@ import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.player.ClientPlayerEntity;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
@@ -32,10 +31,6 @@ public class BiomeClimateHUD {
         long dayTime = world.getDayTime();
         BlockPos pos = player.getPosition();
         Biome biome = world.getBiome(pos);
-
-        String season = Season.getSeason(dayTime);
-
-        String subSeason = String.valueOf(SeasonalPhase.getPhase(dayTime));
 
         ClimateType climateType = ClimateSetup.getClimateType(biome, pos, world);
 
@@ -81,14 +76,6 @@ public class BiomeClimateHUD {
 
         drawText(mc, event, translate("hud.rain_type") + ": " +
                 translate("rain_type." + rainType.name().toLowerCase(Locale.ROOT)), 10, y);
-        y += lineHeight;
-
-        drawText(mc, event, translate("hud.global_season") + ": " +
-                translate("season." + season.toLowerCase(Locale.ROOT)), 10, y);
-        y += lineHeight;
-
-        drawText(mc, event, translate("hud.seasonal_phase") + ": " +
-                translate("seasonal_phase." + subSeason.toLowerCase(Locale.ROOT)), 10, y);
         y += lineHeight;
 
         drawText(mc, event, translate("hud.hardiness_zone") + ": " + zone, 10, y);
