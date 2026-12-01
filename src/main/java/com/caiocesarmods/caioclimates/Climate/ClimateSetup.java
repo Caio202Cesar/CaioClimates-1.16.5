@@ -42,7 +42,9 @@ public class ClimateSetup {
         }
     }
 
+    public static ClimateType getSubtropicalClimateType(Biome biome, float temperature, Biome.RainType rainType) {
 
+    }
 
     /*
     public static void register() {
