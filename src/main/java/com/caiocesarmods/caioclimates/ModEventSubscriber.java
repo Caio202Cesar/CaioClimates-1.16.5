@@ -4,6 +4,8 @@ import com.caiocesarmods.caioclimates.Seasons.SetSeasonCommand;
 import com.caiocesarmods.caioclimates.Util.BiomeClimateHUD;
 import com.caiocesarmods.caioclimates.Util.BiomeHUDHandler;
 import com.caiocesarmods.caioclimates.Util.ModKeybinds;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.entity.player.ClientPlayerEntity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.biome.Biome;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
@@ -17,6 +19,19 @@ public class ModEventSubscriber {
 
     @SubscribeEvent
     public static void onRenderGameOverlay(RenderGameOverlayEvent.Text event) {
+        if (event.getType() != RenderGameOverlayEvent.ElementType.ALL)
+            return;
+
+        if (!ModKeybinds.SHOW_HUD.isKeyDown())
+            return;
+
+        Minecraft mc = Minecraft.getInstance();
+        ClientPlayerEntity player = mc.player;
+
+        if (player == null)
+            return;
+
+        BiomeClimateHUD.onRenderGameOverlay(event);
         BiomeHUDHandler.onRenderGameOverlay(event);
     }
 
@@ -28,7 +43,6 @@ public class ModEventSubscriber {
         if (!ModKeybinds.SHOW_HUD.isKeyDown())
             return;
 
-        BiomeClimateHUD.onRenderGameOverlay(event);
 
     }
 

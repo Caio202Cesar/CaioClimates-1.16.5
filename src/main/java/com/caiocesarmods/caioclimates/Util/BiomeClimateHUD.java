@@ -19,7 +19,7 @@ import java.util.Locale;
 public class BiomeClimateHUD {
 
     @SubscribeEvent
-    public static void onRenderGameOverlay(RenderGameOverlayEvent.Post event) {
+    public static void onRenderGameOverlay(RenderGameOverlayEvent.Text event) {
         Minecraft mc = Minecraft.getInstance();
 
         ClientPlayerEntity player = mc.player;
@@ -55,9 +55,8 @@ public class BiomeClimateHUD {
         // Two lines, starting from the bottom.
         int y = screenHeight - margin - (lineHeight * 2);
 
-        assert climateType != null;
         drawText(mc, event, translate("hud.biome_climate") + ": " +
-                translate(climateType.getTranslationKey()), 10, y);
+                climateName, 10, y);
         y += lineHeight;
 
         drawText(mc, event, translate("hud.summer_heat") + ": " +
