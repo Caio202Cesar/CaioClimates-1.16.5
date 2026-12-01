@@ -30,6 +30,22 @@
   "death.attack.hyperthermia": "%1$s died of hyperthermia.",
 
   "climate_type.none": "None",
+  "climate_type.ice_cap": "Ice Cap",
+  "climate_type.tundra": "Tundra",
+  "climate_type.taiga": "Taiga",
+  "climate_type.taiga_snowy": "Snowy Taiga",
+  "climate_type.humid_continental_hemiboreal": "Hemiboreal Continental",
+  "climate_type.humid_continental_hot_summer": "Hot-summer Continental",
+  "climate_type.mediterranean_continental_hemiboreal": "Hemiboreal Mediterranean Continental",
+  "climate_type.mediterranean_continental_hot_summer": "Hot-summer Mediterranean Continental",
+  "climate_type.semiarid_continental_hemiboreal": "Hemiboreal Semi-arid Continental",
+  "climate_type.semiarid_continental_hot_summer": "Hot-summer Semi-arid Continental",
+  "climate_type.arid_continental_hemiboreal": "Hemiboreal Continental Desert",
+  "climate_type.arid_continental_hot_summer": "Hot-summer Continental Desert",
+
+  "climate_type.humid_continental_hot_summer": "Hot-summer Continental Climate",
+  "climate_type.humid_continental_hot_summer": "Hot-summer Continental Climate",
+
   "climate_type.humid_subtropical_oceanic": "Oceanic/Highland Humid Subtropical",
 
   "summer_heat.absent": "Absent",
