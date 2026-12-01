@@ -5,8 +5,6 @@ import com.caiocesarmods.caioclimates.Climate.ClimateType;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeatHelper;
 import com.caiocesarmods.caioclimates.HardinessZones.HardinessZones;
-import com.caiocesarmods.caioclimates.Seasons.Season;
-import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.player.ClientPlayerEntity;
 import net.minecraft.util.math.BlockPos;
@@ -21,14 +19,14 @@ import java.util.Locale;
 public class BiomeClimateHUD {
 
     @SubscribeEvent
-    public static void onRenderGameOverlay(RenderGameOverlayEvent.Text event) {
+    public static void onRenderGameOverlay(RenderGameOverlayEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
+
         ClientPlayerEntity player = mc.player;
 
         if (player == null) return;
 
         World world = player.world;
-        long dayTime = world.getDayTime();
         BlockPos pos = player.getPosition();
         Biome biome = world.getBiome(pos);
 
