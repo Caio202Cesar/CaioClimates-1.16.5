@@ -79,17 +79,19 @@ public class BiomeClimateHUD {
                 String.format(Locale.ROOT, "%.2f", downfall), 10, y);
         y += lineHeight;
 
-        drawText(mc, event, "Biome Rain Type: " + rainType, 10, y);
+        drawText(mc, event, translate("hud.rain_type") + ": " +
+                translate("rain_type." + rainType.name().toLowerCase(Locale.ROOT)), 10, y);
         y += lineHeight;
 
-        drawText(mc, event, "Global Season: " + season, 10, y);
+        drawText(mc, event, translate("hud.global_season") + ": " +
+                translate("season." + season.toLowerCase(Locale.ROOT)), 10, y);
         y += lineHeight;
 
         drawText(mc, event, translate("hud.seasonal_phase") + ": " +
                 translate("seasonal_phase." + subSeason.toLowerCase(Locale.ROOT)), 10, y);
         y += lineHeight;
 
-        drawText(mc, event, "Hardiness Zone: " + zone, 10, y);
+        drawText(mc, event, translate("hud.hardiness_zone") + ": " + zone, 10, y);
     }
 
     private static void drawText(Minecraft mc, RenderGameOverlayEvent.Text event, String text, int x, int y) {

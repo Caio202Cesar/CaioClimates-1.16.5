@@ -1,5 +1,7 @@
 package com.caiocesarmods.caioclimates.Seasons;
 
+import java.util.Locale;
+
 public enum Season {
     SPRING,
     SUMMER,
@@ -19,6 +21,10 @@ public enum Season {
             } else {
                 return "WINTER";
             }
+    }
+
+    public String getTranslationKey() {
+        return "global_season." + name().toLowerCase(Locale.ROOT);
     }
 }
 

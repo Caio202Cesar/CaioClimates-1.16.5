@@ -43,6 +43,11 @@
   "summer_heat.scorching": "Scorching",
   "summer_heat.unbearable": "Unbearable to Life",
 
+  "global_season.spring": "Spring",
+  "global_season.summer": "Summer",
+  "global_season.fall": "Fall",
+  "global_season.winter": "Winter",
+
   "seasonal_phase.early_spring": "Early Spring",
   "seasonal_phase.mid_spring": "Mid Spring",
   "seasonal_phase.late_spring": "Late Spring",
@@ -56,9 +61,16 @@
   "seasonal_phase.mid_winter": "Mid Winter",
   "seasonal_phase.late_winter": "Late Winter",
 
+  "rain_type.rain": "Rain",
+  "rain_type.snow": "Snow",
+  "rain_type.none": "None",
+
   "hud.biome_climate": "Biome Climate",
   "hud.summer_heat": "Summer Heat",
   "hud.biome_temperature": "Biome Base Temperature",
   "hud.downfall": "Downfall",
-  "hud.seasonal_phase": "Phase"
+  "hud.seasonal_phase": "Phase",
+  "hud.rain_type": "Biome Rain Type",
+  "hud.global_season": "Global Season",
+  "hud.hardiness_zone": "Hardiness Zone"
 }
