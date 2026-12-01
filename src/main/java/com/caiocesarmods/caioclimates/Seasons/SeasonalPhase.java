@@ -1,5 +1,7 @@
 package com.caiocesarmods.caioclimates.Seasons;
 
+import java.util.Locale;
+
 public enum SeasonalPhase {
     EARLY_SPRING,
     MID_SPRING,
@@ -77,5 +79,9 @@ public enum SeasonalPhase {
             default:
                 return Season.WINTER;
         }
+    }
+
+    public String getTranslationKey() {
+        return "seasonal_phase." + name().toLowerCase(Locale.ROOT);
     }
 }

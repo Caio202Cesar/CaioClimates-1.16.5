@@ -1,5 +1,7 @@
 package com.caiocesarmods.caioclimates.Climate.SummerHeat;
 
+import java.util.Locale;
+
 public enum SummerHeat {
 
     ABSENT(Float.NEGATIVE_INFINITY, -0.10F),
@@ -32,6 +34,10 @@ public enum SummerHeat {
             }
         }
         return WARM;
+    }
+
+    public String getTranslationKey() {
+        return "summer_heat." + name().toLowerCase(Locale.ROOT);
     }
 }
 

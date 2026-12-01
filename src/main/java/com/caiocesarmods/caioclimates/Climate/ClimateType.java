@@ -1,5 +1,7 @@
 package com.caiocesarmods.caioclimates.Climate;
 
+import java.util.Locale;
+
 public enum ClimateType {
     NONE,
     ICE_CAP,
@@ -33,6 +35,9 @@ public enum ClimateType {
     TROPICAL_RAINFOREST,
     TROPICAL_SAVANNA,
     TROPICAL_SEMIARID,
-    TROPICAL_DESERT
+    TROPICAL_DESERT;
 
+    public String getTranslationKey() {
+        return "climate_type." + name().toLowerCase(Locale.ROOT);
+    }
 }
