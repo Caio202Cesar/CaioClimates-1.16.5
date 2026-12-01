@@ -32,18 +32,6 @@ public class ModEventSubscriber {
             return;
 
         BiomeClimateHUD.onRenderGameOverlay(event);
-        BiomeHUDHandler.onRenderGameOverlay(event);
-    }
-
-    @SubscribeEvent
-    public static void onRenderOverlay(RenderGameOverlayEvent.Post event) {
-        if (event.getType() != RenderGameOverlayEvent.ElementType.ALL)
-            return;
-
-        if (!ModKeybinds.SHOW_HUD.isKeyDown())
-            return;
-
-
     }
 
     @SubscribeEvent
