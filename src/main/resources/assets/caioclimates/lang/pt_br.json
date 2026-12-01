@@ -98,10 +98,10 @@
   "climate_type.tropical_semiarid": "Tropical semi-árido",
   "climate_type.tropical_desert": "Tropical árido",
 
-  "global_season.spring": "Primavera",
-  "global_season.summer": "Verão",
-  "global_season.fall": "Outono",
-  "global_season.winter": "Inverno",
+  "season.spring": "Primavera",
+  "season.summer": "Verão",
+  "season.fall": "Outono",
+  "season.winter": "Inverno",
 
   "rain_type.rain": "Chuva",
   "rain_type.snow": "Neve",

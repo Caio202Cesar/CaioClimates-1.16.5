@@ -18,9 +18,6 @@ public class BiomeHUDHandler {
     @SubscribeEvent
     public static void onRenderGameOverlay(RenderGameOverlayEvent.Text event) {
 
-        if (event.getType() != RenderGameOverlayEvent.ElementType.ALL)
-            return;
-
         Minecraft mc = Minecraft.getInstance();
         ClientPlayerEntity player = mc.player;
 

@@ -19,19 +19,7 @@ public class ModEventSubscriber {
 
     @SubscribeEvent
     public static void onRenderGameOverlay(RenderGameOverlayEvent.Text event) {
-        if (event.getType() != RenderGameOverlayEvent.ElementType.ALL)
-            return;
-
-        if (!ModKeybinds.SHOW_HUD.isKeyDown())
-            return;
-
-        Minecraft mc = Minecraft.getInstance();
-        ClientPlayerEntity player = mc.player;
-
-        if (player == null)
-            return;
-
-        BiomeClimateHUD.onRenderGameOverlay(event);
+        BiomeHUDHandler.onRenderGameOverlay(event);
     }
 
     @SubscribeEvent

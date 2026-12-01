@@ -74,10 +74,10 @@
   "summer_heat.scorching": "Scorching",
   "summer_heat.unbearable": "Unbearable to Life",
 
-  "global_season.spring": "Spring",
-  "global_season.summer": "Summer",
-  "global_season.fall": "Fall",
-  "global_season.winter": "Winter",
+  "season.spring": "Spring",
+  "season.summer": "Summer",
+  "season.fall": "Fall",
+  "season.winter": "Winter",
 
   "seasonal_phase.early_spring": "Early Spring",
   "seasonal_phase.mid_spring": "Mid Spring",
