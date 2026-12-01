@@ -1,7 +1,5 @@
 package com.caiocesarmods.caioclimates.Util;
 
-import com.caiocesarmods.caioclimates.Climate.ClimateDomain;
-import com.caiocesarmods.caioclimates.Climate.ClimateDomainRegistry;
 import com.caiocesarmods.caioclimates.Climate.ClimateSetup;
 import com.caiocesarmods.caioclimates.Climate.ClimateType;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
@@ -46,7 +44,7 @@ public class BiomeClimateHUD {
 
         int zone = HardinessZones.getZone(world, pos);
 
-        int lineHeight = 10;
+        int lineHeight = 15;
         int margin = 60;
 
         int screenHeight = mc.getMainWindow().getScaledHeight();

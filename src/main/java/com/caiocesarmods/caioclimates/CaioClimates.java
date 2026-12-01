@@ -68,7 +68,6 @@ public class CaioClimates {
 
         event.enqueueWork(() -> {
 
-            //ClimateSetup.register();
             SummerTemperatureSetup.register();
 
         });

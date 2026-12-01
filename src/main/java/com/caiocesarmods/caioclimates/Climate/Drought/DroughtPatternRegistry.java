@@ -78,6 +78,8 @@ public class DroughtPatternRegistry {
 
         register("caiocesarbiomes:stony_mediterranean_shore", DroughtPattern.DRY_SUMMER);
 
+        register("caiocesarbiomes:tropical_seasonal_forest", DroughtPattern.DRY_WINTER);
+
         register("caiocesarbiomes:dry_tropical_beach", DroughtPattern.DRY_WINTER);
 
         register("caiocesarbiomes:tropical_eucalyptus_dry_forest", DroughtPattern.DRY_WINTER);
