@@ -60,7 +60,7 @@ public class ClimateSetup {
                         return ClimateType.SEMIARID_SUBTROPICAL_HOT_SUMMER;
 
                     case ARID:
-                        return ClimateType.SUBTROPICAL_HOT_DESERT;
+                        return ClimateType.ARID_SUBTROPICAL_HOT_SUMMER;
 
                     default:
                         return ClimateType.HUMID_SUBTROPICAL_HOT_SUMMER;
@@ -77,7 +77,7 @@ public class ClimateSetup {
                         return ClimateType.SEMIARID_SUBTROPICAL_MILD_SUMMER;
 
                     case ARID:
-                        return ClimateType.SUBTROPICAL_MILD_DESERT;
+                        return ClimateType.ARID_SUBTROPICAL_MILD_SUMMER;
 
                     default:
                         return ClimateType.HUMID_SUBTROPICAL_OCEANIC;
