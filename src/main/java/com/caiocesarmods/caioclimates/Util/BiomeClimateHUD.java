@@ -44,7 +44,7 @@ public class BiomeClimateHUD {
 
         int zone = HardinessZones.getZone(world, pos);
 
-        int lineHeight = 15;
+        int lineHeight = 10;
         int margin = 60;
 
         int screenHeight = mc.getMainWindow().getScaledHeight();
@@ -52,13 +52,13 @@ public class BiomeClimateHUD {
         // Two lines, starting from the bottom.
         int y = screenHeight - margin - (lineHeight * 2);
 
+        drawText(mc, event, "Biome Climate: " + climate, 10, y);
+        y += lineHeight;
+
         drawText(mc, event, "Summer Heat: " + summerHeat, 10, y);
         y += lineHeight;
 
         drawText(mc, event, String.format("Biome Base Temperature: %.2f", baseTemp), 10, y);
-        y += lineHeight;
-
-        drawText(mc, event, "Hardiness Zone: " + zone, 10, y);
         y += lineHeight;
 
         drawText(mc, event, String.format("Downfall: %.2f", downfall), 10, y);
@@ -73,7 +73,7 @@ public class BiomeClimateHUD {
         drawText(mc, event, "Phase: " + subSeason, 10, y);
         y += lineHeight;
 
-        drawText(mc, event, "Biome Climate: " + climate, 10, y);
+        drawText(mc, event, "Hardiness Zone: " + zone, 10, y);
     }
 
     private static void drawText(Minecraft mc, RenderGameOverlayEvent.Text event, String text, int x, int y) {
