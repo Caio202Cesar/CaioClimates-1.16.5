@@ -3,7 +3,7 @@ package com.caiocesarmods.caioclimates.Climate;
 import java.util.Locale;
 
 public enum ClimateType {
-    NONE,
+    HELLISH,
     ICE_CAP,
     TUNDRA,
     TAIGA,
