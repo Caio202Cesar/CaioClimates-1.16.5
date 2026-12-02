@@ -326,7 +326,7 @@ public class ModEventSubscriber {
             }
 
             else {// Beach for forest biomes
-                System.out.println("[DEBUG] Overriding temperature for Beach: " + id);
+                System.out.println("[DEBUG] Overriding temperature for Forest Beach: " + id);
                 event.setClimate(new Biome.Climate(
                         Biome.RainType.RAIN,
                         0.74f,                          // hardiness zone 7

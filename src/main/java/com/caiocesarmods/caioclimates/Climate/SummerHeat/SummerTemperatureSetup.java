@@ -150,6 +150,9 @@ public class SummerTemperatureSetup {
         SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "subtropical_pine_dry_forest"), 0.98F);
 
         SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "eucalyptus_plains"), 0.95F);
+        SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "eucalyptus_plains_beach"), 0.95F);
+        SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "eucalyptus_plains_river"), 0.95F);
+
         SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "eucalyptus_sahel"), 1.2F);
         SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "eucalyptus_savanna"), 0.95F);
         SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "subtropical_eucalyptus_dry_forest"), 0.89F);
@@ -161,6 +164,8 @@ public class SummerTemperatureSetup {
         SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "tussock_tundra_beach"), 0.29F);
 
         SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "ginkgo_forest"), 0.89F);
+        SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "giant_ginkgo_forest"), 0.89F);
+
         SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "mixed_continental_forest"), 0.89F);
         //Medicine hat (Steepes based on central asia would have a 0.99F, but a hemiboreal one has milder temperatures)
         SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "hemiboreal_steppe"), 0.75F);
