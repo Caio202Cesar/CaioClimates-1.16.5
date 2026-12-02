@@ -1,5 +1,6 @@
 package com.caiocesarmods.caioclimates.Util;
 
+import com.caiocesarmods.caioclimates.CaioClimates;
 import com.caiocesarmods.caioclimates.Climate.ClimateSetup;
 import com.caiocesarmods.caioclimates.Climate.ClimateType;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
@@ -11,11 +12,14 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import java.util.Locale;
 
+@Mod.EventBusSubscriber(modid = CaioClimates.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class BiomeClimateHUD {
 
     @SubscribeEvent

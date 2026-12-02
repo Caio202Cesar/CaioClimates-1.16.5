@@ -76,10 +76,7 @@ public class CaioClimates {
     }
 
     private void doClientStuff(final FMLClientSetupEvent event) {
-        event.enqueueWork(() -> {
-            ModKeybinds.register();
-            MinecraftForge.EVENT_BUS.register(BiomeClimateHUD.class);
-        });
+
     }
 
     private void enqueueIMC(final InterModEnqueueEvent event)
