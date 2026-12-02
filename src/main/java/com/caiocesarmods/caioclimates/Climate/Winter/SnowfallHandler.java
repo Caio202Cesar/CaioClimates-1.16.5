@@ -1,5 +1,7 @@
 package com.caiocesarmods.caioclimates.Climate.Winter;
 
+import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
+import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeatHelper;
 import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
@@ -38,7 +40,9 @@ public class SnowfallHandler {
          * Fall and spring are handled later as shoulder seasons.
          */
 
-        boolean iceCapClimate = temperature < 0.0F;
+        SummerHeat summerHeat = SummerHeat.fromTemperature(SummerHeatHelper.get(world, pos));
+
+        boolean iceCapClimate = temperature < 0.0F || summerHeat == SummerHeat.ICY;
 
         /*
          * ============================================================

@@ -189,7 +189,7 @@ public class ClimateSetup {
         }
 
         // TUNDRA
-        if (biomeTemperature > 0.0F) {
+        if (biomeTemperature > 0.0F || summerHeat == SummerHeat.TUNDRA_COLD) {
             return ClimateType.TUNDRA;
         }
 
