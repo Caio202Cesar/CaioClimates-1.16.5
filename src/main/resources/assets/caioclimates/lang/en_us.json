@@ -105,6 +105,8 @@
   "hud.global_season": "Global Season",
   "hud.hardiness_zone": "Hardiness Zone",
   "hud.day": "Day",
-  "hud.biome": "Biome"
+  "hud.biome": "Biome",
+
+  "hud.caioclimates.show_hud": "Press %s to display biome's CLIMATE informations."
 
 }

@@ -105,6 +105,8 @@
 
   "rain_type.rain": "Chuva",
   "rain_type.snow": "Neve",
-  "rain_type.none": "Nenhum"
+  "rain_type.none": "Nenhum",
+
+  "hud.caioclimates.show_hud": "Pressione %s para visualizar informações sobre o CLIMA do bioma."
 
 }
