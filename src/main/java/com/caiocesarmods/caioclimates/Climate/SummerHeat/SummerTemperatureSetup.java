@@ -154,8 +154,11 @@ public class SummerTemperatureSetup {
         SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "eucalyptus_plains_river"), 0.95F);
 
         SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "eucalyptus_sahel"), 1.2F);
+
         SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "eucalyptus_savanna"), 0.95F);
+
         SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "subtropical_eucalyptus_dry_forest"), 0.89F);
+
         SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "tropical_eucalyptus_dry_forest"), 0.95F);
 
         SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "gravel_tundra"), 0.29F);
