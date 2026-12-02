@@ -20,6 +20,9 @@ public class BiomeClimateHUD {
 
     @SubscribeEvent
     public static void onRenderGameOverlay(RenderGameOverlayEvent.Text event) {
+
+        if (!ModKeybinds.showHUD) return;
+
         Minecraft mc = Minecraft.getInstance();
 
         ClientPlayerEntity player = mc.player;

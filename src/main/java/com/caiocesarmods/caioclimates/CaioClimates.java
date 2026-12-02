@@ -6,6 +6,7 @@ import com.caiocesarmods.caioclimates.Climate.Moisture.IMoistureData;
 import com.caiocesarmods.caioclimates.Climate.Moisture.MoistureData;
 import com.caiocesarmods.caioclimates.Climate.Moisture.MoistureStorage;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerTemperatureSetup;
+import com.caiocesarmods.caioclimates.Util.BiomeClimateHUD;
 import com.caiocesarmods.caioclimates.Util.ModKeybinds;
 import com.caiocesarmods.caioclimates.block.ModBlocks;
 import com.caiocesarmods.caioclimates.effect.ModEffects;
@@ -75,7 +76,10 @@ public class CaioClimates {
     }
 
     private void doClientStuff(final FMLClientSetupEvent event) {
-        ModKeybinds.register();
+        event.enqueueWork(() -> {
+            ModKeybinds.register();
+            MinecraftForge.EVENT_BUS.register(BiomeClimateHUD.class);
+        });
     }
 
     private void enqueueIMC(final InterModEnqueueEvent event)
