@@ -107,6 +107,8 @@
   "hud.day": "Day",
   "hud.biome": "Biome",
 
-  "hud.caioclimates.show_hud": "Press %s to display biome's CLIMATE informations."
+  "hud.caioclimates.show_hud": "Press %s to display biome's CLIMATE informations.",
+
+  "key.keyboard.h": "H"
 
 }
