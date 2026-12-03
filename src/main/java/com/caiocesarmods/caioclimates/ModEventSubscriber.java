@@ -215,7 +215,7 @@ public class ModEventSubscriber {
                     Biome.RainType.NONE,
                     1.0f,
                     Biome.TemperatureModifier.NONE,
-                    0.35f));
+                    0.5F));
 
         }
 
