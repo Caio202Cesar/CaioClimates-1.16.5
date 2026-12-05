@@ -177,7 +177,7 @@ public class SummerTemperatureSetup {
         SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "japanese_maple_grove"), 0.78F);
 
         //Valdivian Temperate Forests are cooler (0.69F) than northern hemisphere based temperate oceanic biomes.
-        SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "pewen_coniferous_grove"), 0.69F);
+        SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "pewen_coniferous_grove"), 0.77F); //More continental and warmer
         SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "valdivian_temperate_rainforest"), 0.69F);
         SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "valdivian_colun_beach"), 0.69F);
 

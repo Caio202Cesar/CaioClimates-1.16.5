@@ -100,7 +100,7 @@ public class DroughtPatternRegistry {
         register("caiocesarbiomes:tropical_desert", DroughtPattern.ARID);
 
         register("caiocesarbiomes:temperate_rainforest", DroughtPattern.DRY_SUMMER);
-
+        register("caiocesarbiomes:pewen_coniferous_grove", DroughtPattern.DRY_SUMMER);
         register("caiocesarbiomes:montane_laurel_grove", DroughtPattern.DRY_SUMMER);
 
         register("brbiomesmod:amazon_rainforest_edge", DroughtPattern.DRY_WINTER);
