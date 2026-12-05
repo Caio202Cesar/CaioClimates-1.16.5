@@ -39,29 +39,34 @@ public class HotEffect extends Effect {
                 );
             }
 
-            entity.addPotionEffect(new EffectInstance(
-                    Effects.NAUSEA,
-                    23,
-                    amplifier
-            ));
+            else if (amplifier == 2) {
 
-            entity.addPotionEffect(new EffectInstance(
-                    Effects.WEAKNESS,
-                    40,
-                    amplifier
-            ));
+                entity.addPotionEffect(new EffectInstance(
+                        Effects.NAUSEA,
+                        23,
+                        1
+                ));
 
-            entity.addPotionEffect(new EffectInstance(
-                    Effects.MINING_FATIGUE,
-                    40,
-                    amplifier
-            ));
+                entity.addPotionEffect(new EffectInstance(
+                        Effects.WEAKNESS,
+                        40,
+                        amplifier
+                ));
 
-            entity.addPotionEffect(new EffectInstance(
-                    Effects.SLOWNESS,
-                    40,
-                    amplifier
-            ));
+                entity.addPotionEffect(new EffectInstance(
+                        Effects.MINING_FATIGUE,
+                        40,
+                        amplifier
+                ));
+
+                entity.addPotionEffect(new EffectInstance(
+                        Effects.SLOWNESS,
+                        40,
+                        amplifier
+                ));
+            }
+
+
         }
         if (entity.isPotionActive(ModEffects.HOT.get())) {
 
