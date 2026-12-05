@@ -95,7 +95,7 @@ public class ClimateSetup {
             }
 
             // TEMPERATE CLIMATES
-            if (biomeTemperature > 0.7F) {
+            if (biomeTemperature > 0.65F) {
                 boolean hotSummer = summerHeat == SummerHeat.SCORCHING
                         || summerHeat == SummerHeat.VERY_HOT || summerHeat == SummerHeat.HOT;
 
@@ -194,8 +194,12 @@ public class ClimateSetup {
         }
 
         // TUNDRA
-        if (biomeTemperature > 0.0F || tundraSummer) {
-            return ClimateType.TUNDRA;
+        if (biomeTemperature > 0.65F && tundraSummer) {
+            return ClimateType.MESOTHERMAL_TUNDRA;
+        }
+
+        if (biomeTemperature < 0.64F && tundraSummer) {
+            return ClimateType.MICROTHERMAL_TUNDRA;
         }
 
         return ClimateType.ICE_CAP;

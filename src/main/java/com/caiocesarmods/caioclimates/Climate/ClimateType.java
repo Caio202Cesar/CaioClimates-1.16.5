@@ -5,7 +5,9 @@ import java.util.Locale;
 public enum ClimateType {
     HELLISH,
     ICE_CAP,
-    TUNDRA,
+    MICROTHERMAL_TUNDRA,
+
+    MESOTHERMAL_TUNDRA,
     TAIGA,
     TAIGA_SNOWY,
     HUMID_CONTINENTAL_HEMIBOREAL,
