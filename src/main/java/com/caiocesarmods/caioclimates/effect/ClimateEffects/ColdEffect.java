@@ -24,13 +24,13 @@ public class ColdEffect extends Effect {
 
             World world = entity.world;
 
-            if (!world.isRemote && amplifier >= 0) {
+            if (!world.isRemote && amplifier >= 1) {
                 ((ServerWorld) world).spawnParticle(
                         ParticleTypes.CLOUD,
                         entity.getPosX(),
                         entity.getPosY() + 1.6,
                         entity.getPosZ(),
-                        2,
+                        3,
                         0.08,
                         0.02,
                         0.08,
