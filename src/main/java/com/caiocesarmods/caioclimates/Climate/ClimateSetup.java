@@ -14,182 +14,187 @@ public class ClimateSetup {
         float biomeTemperature = biome.getTemperature(pos);
         DroughtPattern pattern = DroughtPatternRegistry.get(biome);
 
-        // NETHER CLIMATES
-        if (biomeTemperature > 1.99F) {
-            return ClimateType.HELLISH;
-        }
-
-        // TROPICAL CLIMATES
-        if (biomeTemperature > 0.9F) {
-
-            if (pattern == null) {
-                return ClimateType.TROPICAL_RAINFOREST;
-            }
-
-            switch (pattern) {
-
-                case DRY_SUMMER:
-                case DRY_WINTER:
-                case DRY_SPRING:
-                    return ClimateType.TROPICAL_SAVANNA;
-
-                case SEMI_ARID:
-                    return ClimateType.TROPICAL_SEMIARID;
-
-                case ARID:
-                    return ClimateType.TROPICAL_DESERT;
-
-                default:
-                    return null;
-            }
-        }
-
         SummerHeat summerHeat = SummerHeat.fromTemperature(SummerHeatHelper.get(world, pos));
+        boolean tundraSummer = summerHeat == SummerHeat.TUNDRA_COLD;
+        boolean polarSummer = summerHeat == SummerHeat.ICY;
+        boolean nonPolarClimate = !tundraSummer && !polarSummer;
 
-        // SUBTROPICAL CLIMATES
-        if (biomeTemperature > 0.8F) {
-            boolean hotSummer = summerHeat == SummerHeat.SCORCHING
-                    || summerHeat == SummerHeat.VERY_HOT || summerHeat == SummerHeat.HOT;
-
-            if (pattern == null) {
-                return hotSummer ? ClimateType.HUMID_SUBTROPICAL_HOT_SUMMER : ClimateType.HUMID_SUBTROPICAL_OCEANIC;
+        if (nonPolarClimate) {
+            // NETHER CLIMATES
+            if (biomeTemperature > 1.99F) {
+                return ClimateType.HELLISH;
             }
 
-            if (hotSummer) {
-                switch (pattern) {
+            // TROPICAL CLIMATES
+            if (biomeTemperature > 0.9F) {
 
-                    case DRY_SUMMER:
-                        return ClimateType.MEDITERRANEAN_SUBTROPICAL_HOT_SUMMER;
-
-                    case SEMI_ARID:
-                        return ClimateType.SEMIARID_SUBTROPICAL_HOT_SUMMER;
-
-                    case ARID:
-                        return ClimateType.ARID_SUBTROPICAL_HOT_SUMMER;
-
-                    default:
-                        return ClimateType.HUMID_SUBTROPICAL_HOT_SUMMER;
+                if (pattern == null) {
+                    return ClimateType.TROPICAL_RAINFOREST;
                 }
-
-            } else {
 
                 switch (pattern) {
 
                     case DRY_SUMMER:
-                        return ClimateType.MEDITERRANEAN_SUBTROPICAL_OCEANIC;
+                    case DRY_WINTER:
+                    case DRY_SPRING:
+                        return ClimateType.TROPICAL_SAVANNA;
 
                     case SEMI_ARID:
-                        return ClimateType.SEMIARID_SUBTROPICAL_MILD_SUMMER;
+                        return ClimateType.TROPICAL_SEMIARID;
 
                     case ARID:
-                        return ClimateType.ARID_SUBTROPICAL_MILD_SUMMER;
+                        return ClimateType.TROPICAL_DESERT;
 
                     default:
-                        return ClimateType.HUMID_SUBTROPICAL_OCEANIC;
+                        return null;
                 }
             }
-        }
 
-        // TEMPERATE CLIMATES
-        if (biomeTemperature > 0.7F) {
-            boolean hotSummer = summerHeat == SummerHeat.SCORCHING
-                    || summerHeat == SummerHeat.VERY_HOT || summerHeat == SummerHeat.HOT;
+            // SUBTROPICAL CLIMATES
+            if (biomeTemperature > 0.8F) {
+                boolean hotSummer = summerHeat == SummerHeat.SCORCHING
+                        || summerHeat == SummerHeat.VERY_HOT || summerHeat == SummerHeat.HOT;
 
-            if (pattern == null) {
-                return hotSummer ? ClimateType.HUMID_TEMPERATE_HOT_SUMMER : ClimateType.HUMID_TEMPERATE_OCEANIC;
-            }
-
-            if (hotSummer) {
-                switch (pattern) {
-
-                    case DRY_SUMMER:
-                        return ClimateType.MEDITERRANEAN_TEMPERATE_HOT_SUMMER;
-
-                    case SEMI_ARID:
-                        return ClimateType.SEMIARID_TEMPERATE_HOT_SUMMER;
-
-                    case ARID:
-                        return ClimateType.ARID_TEMPERATE_HOT_SUMMER;
-
-                    default:
-                        return ClimateType.HUMID_TEMPERATE_HOT_SUMMER;
+                if (pattern == null) {
+                    return hotSummer ? ClimateType.HUMID_SUBTROPICAL_HOT_SUMMER : ClimateType.HUMID_SUBTROPICAL_OCEANIC;
                 }
 
-            } else {
+                if (hotSummer) {
+                    switch (pattern) {
 
-                switch (pattern) {
+                        case DRY_SUMMER:
+                            return ClimateType.MEDITERRANEAN_SUBTROPICAL_HOT_SUMMER;
 
-                    case DRY_SUMMER:
-                        return ClimateType.MEDITERRANEAN_TEMPERATE_OCEANIC;
+                        case SEMI_ARID:
+                            return ClimateType.SEMIARID_SUBTROPICAL_HOT_SUMMER;
 
-                    case SEMI_ARID:
-                        return ClimateType.SEMIARID_TEMPERATE_MILD_SUMMER;
+                        case ARID:
+                            return ClimateType.ARID_SUBTROPICAL_HOT_SUMMER;
 
-                    case ARID:
-                        return ClimateType.ARID_TEMPERATE_MILD_SUMMER;
+                        default:
+                            return ClimateType.HUMID_SUBTROPICAL_HOT_SUMMER;
+                    }
 
-                    default:
-                        return ClimateType.HUMID_TEMPERATE_OCEANIC;
+                } else {
+
+                    switch (pattern) {
+
+                        case DRY_SUMMER:
+                            return ClimateType.MEDITERRANEAN_SUBTROPICAL_OCEANIC;
+
+                        case SEMI_ARID:
+                            return ClimateType.SEMIARID_SUBTROPICAL_MILD_SUMMER;
+
+                        case ARID:
+                            return ClimateType.ARID_SUBTROPICAL_MILD_SUMMER;
+
+                        default:
+                            return ClimateType.HUMID_SUBTROPICAL_OCEANIC;
+                    }
                 }
             }
-        }
 
-        // COLD TEMPERATE (CONTINENTAL) CLIMATES
-        if (biomeTemperature > 0.4F) {
-            boolean hotSummer = summerHeat == SummerHeat.SCORCHING
-                    || summerHeat == SummerHeat.VERY_HOT || summerHeat == SummerHeat.HOT;
+            // TEMPERATE CLIMATES
+            if (biomeTemperature > 0.7F) {
+                boolean hotSummer = summerHeat == SummerHeat.SCORCHING
+                        || summerHeat == SummerHeat.VERY_HOT || summerHeat == SummerHeat.HOT;
 
-            if (pattern == null) {
-                return hotSummer ? ClimateType.HUMID_CONTINENTAL_HOT_SUMMER : ClimateType.HUMID_CONTINENTAL_HEMIBOREAL;
-            }
-
-            if (hotSummer) {
-                switch (pattern) {
-
-                    case DRY_SUMMER:
-                        return ClimateType.MEDITERRANEAN_CONTINENTAL_HOT_SUMMER;
-
-                    case SEMI_ARID:
-                        return ClimateType.SEMIARID_CONTINENTAL_HOT_SUMMER;
-
-                    case ARID:
-                        return ClimateType.ARID_CONTINENTAL_HOT_SUMMER;
-
-                    default:
-                        return ClimateType.HUMID_CONTINENTAL_HOT_SUMMER;
+                if (pattern == null) {
+                    return hotSummer ? ClimateType.HUMID_TEMPERATE_HOT_SUMMER : ClimateType.HUMID_TEMPERATE_OCEANIC;
                 }
 
-            } else {
+                if (hotSummer) {
+                    switch (pattern) {
 
-                switch (pattern) {
+                        case DRY_SUMMER:
+                            return ClimateType.MEDITERRANEAN_TEMPERATE_HOT_SUMMER;
 
-                    case DRY_SUMMER:
-                        return ClimateType.MEDITERRANEAN_CONTINENTAL_HEMIBOREAL;
+                        case SEMI_ARID:
+                            return ClimateType.SEMIARID_TEMPERATE_HOT_SUMMER;
 
-                    case SEMI_ARID:
-                        return ClimateType.SEMIARID_CONTINENTAL_HEMIBOREAL;
+                        case ARID:
+                            return ClimateType.ARID_TEMPERATE_HOT_SUMMER;
 
-                    case ARID:
-                        return ClimateType.ARID_CONTINENTAL_HEMIBOREAL;
+                        default:
+                            return ClimateType.HUMID_TEMPERATE_HOT_SUMMER;
+                    }
 
-                    default:
-                        return ClimateType.HUMID_CONTINENTAL_HEMIBOREAL;
+                } else {
+
+                    switch (pattern) {
+
+                        case DRY_SUMMER:
+                            return ClimateType.MEDITERRANEAN_TEMPERATE_OCEANIC;
+
+                        case SEMI_ARID:
+                            return ClimateType.SEMIARID_TEMPERATE_MILD_SUMMER;
+
+                        case ARID:
+                            return ClimateType.ARID_TEMPERATE_MILD_SUMMER;
+
+                        default:
+                            return ClimateType.HUMID_TEMPERATE_OCEANIC;
+                    }
                 }
             }
-        }
 
-        // BOREAL CLIMATES
-        if (biomeTemperature > 0.2F) {
-            return ClimateType.TAIGA;
-        }
+            // COLD TEMPERATE (CONTINENTAL) CLIMATES
+            if (biomeTemperature > 0.4F) {
+                boolean hotSummer = summerHeat == SummerHeat.SCORCHING
+                        || summerHeat == SummerHeat.VERY_HOT || summerHeat == SummerHeat.HOT;
 
-        // SNOWY TAIGA
-        if (biomeTemperature > 0.15F) {
-            return ClimateType.TAIGA_SNOWY;
+                if (pattern == null) {
+                    return hotSummer ? ClimateType.HUMID_CONTINENTAL_HOT_SUMMER : ClimateType.HUMID_CONTINENTAL_HEMIBOREAL;
+                }
+
+                if (hotSummer) {
+                    switch (pattern) {
+
+                        case DRY_SUMMER:
+                            return ClimateType.MEDITERRANEAN_CONTINENTAL_HOT_SUMMER;
+
+                        case SEMI_ARID:
+                            return ClimateType.SEMIARID_CONTINENTAL_HOT_SUMMER;
+
+                        case ARID:
+                            return ClimateType.ARID_CONTINENTAL_HOT_SUMMER;
+
+                        default:
+                            return ClimateType.HUMID_CONTINENTAL_HOT_SUMMER;
+                    }
+
+                } else {
+
+                    switch (pattern) {
+
+                        case DRY_SUMMER:
+                            return ClimateType.MEDITERRANEAN_CONTINENTAL_HEMIBOREAL;
+
+                        case SEMI_ARID:
+                            return ClimateType.SEMIARID_CONTINENTAL_HEMIBOREAL;
+
+                        case ARID:
+                            return ClimateType.ARID_CONTINENTAL_HEMIBOREAL;
+
+                        default:
+                            return ClimateType.HUMID_CONTINENTAL_HEMIBOREAL;
+                    }
+                }
+            }
+
+            // BOREAL CLIMATES
+            if (biomeTemperature > 0.2F) {
+                return ClimateType.TAIGA;
+            }
+
+            // SNOWY TAIGA
+            if (biomeTemperature > 0.15F) {
+                return ClimateType.TAIGA_SNOWY;
+            }
         }
 
         // TUNDRA
-        if (biomeTemperature > 0.0F || summerHeat == SummerHeat.TUNDRA_COLD) {
+        if (biomeTemperature > 0.0F || tundraSummer) {
             return ClimateType.TUNDRA;
         }
 
