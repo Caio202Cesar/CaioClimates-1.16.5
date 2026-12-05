@@ -85,7 +85,7 @@ public class PlantClimateConditionsRegistry {
                 Biome.RainType.NONE);
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "pohutukawa_sapling"),
                 9, 12, 10,0.0F, 1F, SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.HOT,
-                null);
+                null, DroughtPattern.ARID);
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "durian_sapling"),
                 11, 12, 11,0.7F, 1F, SummerHeat.HOT, SummerHeat.VERY_HOT, SummerHeat.HOT,
                 Biome.RainType.NONE);
