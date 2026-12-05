@@ -24,6 +24,8 @@ public class BuddingLeavesBlock extends LeavesBlock implements IGrowable {
 
     }
 
+    //If (age = 0 && climateUnsuitable) {return to lastStage}
+
     @Override
     public boolean canGrow(IBlockReader worldIn, BlockPos pos, BlockState state, boolean isClient) {
         return false;

@@ -54,13 +54,7 @@ public class HyperthermiaEffect extends Effect {
                     amplifier
             ));
 
-            entity.addPotionEffect(new EffectInstance(
-                    Effects.SLOWNESS,
-                    180,
-                    amplifier
-            ));
-
-            entity.attackEntityFrom(ModDamageSources.HYPERTHERMIA, 1.0F);
+            entity.attackEntityFrom(ModDamageSources.HYPERTHERMIA, 0.7F);
         }
     }
 

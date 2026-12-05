@@ -1,5 +1,6 @@
 package com.caiocesarmods.caioclimates.effect.ClimateEffects;
 
+import com.caiocesarmods.caioclimates.effect.ModEffects;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.particles.ParticleTypes;
@@ -15,6 +16,8 @@ public class HotEffect extends Effect {
     public HotEffect(EffectType typeIn, int liquidColorIn) {
         super(EffectType.NEUTRAL, 0xF3CB21);
     }
+
+    private static final String HEAT_EXPOSURE = "heatExposure";
 
     @Override
     public void performEffect(LivingEntity entity, int amplifier) {
@@ -37,7 +40,7 @@ public class HotEffect extends Effect {
             }
 
             entity.addPotionEffect(new EffectInstance(
-                    Effects.HUNGER,
+                    Effects.NAUSEA,
                     23,
                     amplifier
             ));
@@ -59,6 +62,70 @@ public class HotEffect extends Effect {
                     40,
                     amplifier
             ));
+        }
+        if (entity.isPotionActive(ModEffects.HOT.get())) {
+
+            int exposure = entity.getPersistentData().getInt(HEAT_EXPOSURE);
+
+            EffectInstance hot = entity.getActivePotionEffect(ModEffects.HOT.get());
+
+            if (amplifier == 0) {
+                exposure++;
+            }
+
+            if (amplifier == 1) {
+                exposure += 2;
+            }
+
+            if (amplifier >= 2) {
+                exposure += 3;
+            }
+
+            entity.getPersistentData().putInt(HEAT_EXPOSURE, exposure);
+
+            if (exposure >= 110) {
+
+                entity.addPotionEffect(new EffectInstance(
+                        ModEffects.HYPOTHERMIA.get(),
+                        200,
+                        0
+                ));
+
+            }
+
+
+            if (exposure >= 80 && amplifier >= 1) {
+
+                entity.addPotionEffect(new EffectInstance(
+                        ModEffects.HYPOTHERMIA.get(),
+                        200,
+                        1
+                ));
+
+            }
+
+
+            if (exposure >= 50 && amplifier >= 2) {
+
+                entity.addPotionEffect(new EffectInstance(
+                        ModEffects.HYPOTHERMIA.get(),
+                        200,
+                        2
+                ));
+
+            }
+
+        }
+        else {
+
+            int exposure = entity.getPersistentData()
+                    .getInt(HEAT_EXPOSURE);
+
+            if (exposure > 0) {
+                entity.getPersistentData()
+                        .putInt(HEAT_EXPOSURE, exposure - 1);
+            }
+
         }
     }
 
