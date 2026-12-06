@@ -194,12 +194,14 @@ public class ClimateSetup {
         }
 
         // TUNDRA
-        if (biomeTemperature > 0.65F && tundraSummer) {
-            return ClimateType.MESOTHERMAL_TUNDRA;
-        }
+        if (tundraSummer) {
+            if (biomeTemperature > 0.65F) {
+                return ClimateType.MESOTHERMAL_TUNDRA;
+            }
 
-        if (biomeTemperature < 0.64F && tundraSummer) {
-            return ClimateType.MICROTHERMAL_TUNDRA;
+            else if (biomeTemperature < 0.64F) {
+                return ClimateType.MICROTHERMAL_TUNDRA;
+            }
         }
 
         return ClimateType.ICE_CAP;

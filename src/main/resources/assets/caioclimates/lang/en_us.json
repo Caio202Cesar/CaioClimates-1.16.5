@@ -31,7 +31,8 @@
 
   "climate_type.none": "None",
   "climate_type.ice_cap": "Ice Cap",
-  "climate_type.tundra": "Tundra",
+  "climate_type.microthermal_tundra": "Microthermal Tundra",
+  "climate_type.mesothermal_tundra": "Mesothermal Tundra",
   "climate_type.taiga": "Taiga",
   "climate_type.taiga_snowy": "Snowy Taiga",
   "climate_type.humid_continental_hemiboreal": "Hemiboreal Continental",

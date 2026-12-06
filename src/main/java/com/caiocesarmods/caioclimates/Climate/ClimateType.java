@@ -6,7 +6,6 @@ public enum ClimateType {
     HELLISH,
     ICE_CAP,
     MICROTHERMAL_TUNDRA,
-
     MESOTHERMAL_TUNDRA,
     TAIGA,
     TAIGA_SNOWY,
