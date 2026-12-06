@@ -180,8 +180,7 @@ public class SummerTemperatureSetup {
         SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "pewen_coniferous_grove"), 0.77F); //More continental and warmer
         SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "valdivian_temperate_rainforest"), 0.69F);
         SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "valdivian_colun_beach"), 0.69F);
-
-        SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "southern_beech_forest"), 0.32F);
+        SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "southern_beech_forest"), 0.4F);
 
         SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "sahel"), 1.2F);
         SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "salt_desert"), 3.0F);
