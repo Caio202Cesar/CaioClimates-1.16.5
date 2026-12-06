@@ -8,6 +8,7 @@ import net.minecraft.potion.Effect;
 import net.minecraft.potion.EffectInstance;
 import net.minecraft.potion.EffectType;
 import net.minecraft.potion.Effects;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.server.ServerWorld;
 
@@ -24,32 +25,34 @@ public class ColdEffect extends Effect {
 
             World world = entity.world;
 
-            if (!world.isRemote && amplifier >= 1) {
-                ((ServerWorld) world).spawnParticle(
-                        ParticleTypes.CLOUD,
-                        entity.getPosX(),
-                        entity.getPosY() + 1.6,
-                        entity.getPosZ(),
-                        3,
-                        0.08,
-                        0.02,
-                        0.08,
-                        0.01
-                );
-            }
+            float yaw = entity.rotationYaw;
 
-            entity.addPotionEffect(new EffectInstance(
-                    Effects.HASTE,
-                    40,
-                    amplifier
-            ));
+            double x = entity.getPosX() - MathHelper.sin(yaw * ((float) Math.PI / 180F)) * 0.25;
+            double y = entity.getPosY() + 1.55;
+            double z = entity.getPosZ() + MathHelper.cos(yaw * ((float) Math.PI / 180F)) * 0.25;
 
-            entity.addPotionEffect(new EffectInstance(
-                    Effects.SATURATION,
-                    40,
-                    amplifier
-            ));
+            ((ServerWorld) world).spawnParticle(
+                    ParticleTypes.CLOUD,
+                    x, y, z,
+                    2,
+                    0.015,
+                    0.015,
+                    0.015,
+                    0.005
+            );
         }
+
+        entity.addPotionEffect(new EffectInstance(
+                Effects.HASTE,
+                40,
+                amplifier
+        ));
+
+        entity.addPotionEffect(new EffectInstance(
+                Effects.SATURATION,
+                40,
+                amplifier
+        ));
 
         if (entity.isPotionActive(ModEffects.COLD.get())) {
 
