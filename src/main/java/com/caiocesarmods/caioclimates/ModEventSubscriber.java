@@ -102,7 +102,7 @@ public class ModEventSubscriber {
                         Biome.RainType.RAIN,          // rainType
                         1.0f,                         // new temperature
                         Biome.TemperatureModifier.NONE,
-                        1.0f                          // downfall
+                        0.9f                          // downfall
                 ));
             }
         }
