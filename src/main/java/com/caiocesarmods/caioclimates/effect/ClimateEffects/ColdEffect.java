@@ -23,100 +23,99 @@ public class ColdEffect extends Effect {
     public void performEffect(LivingEntity entity, int amplifier) {
         if ((entity instanceof PlayerEntity)) {
 
-            World world = entity.world;
+            // CLIENT SIDE: visual particles only.
+            if (entity.world.isRemote) {
 
-            float yaw = entity.rotationYaw;
+                float yaw = entity.rotationYaw;
 
-            double x = entity.getPosX() - MathHelper.sin(yaw * ((float) Math.PI / 180F)) * 0.25;
-            double y = entity.getPosY() + 1.55;
-            double z = entity.getPosZ() + MathHelper.cos(yaw * ((float) Math.PI / 180F)) * 0.25;
+                double x = entity.getPosX() - MathHelper.sin(yaw * ((float) Math.PI / 180F)) * 0.25;
+                double y = entity.getPosY() + 1.55;
+                double z = entity.getPosZ() + MathHelper.cos(yaw * ((float) Math.PI / 180F)) * 0.25;
 
-            ((ServerWorld) world).spawnParticle(
-                    ParticleTypes.CLOUD,
-                    x, y, z,
-                    2,
-                    0.015,
-                    0.015,
-                    0.015,
-                    0.005
-            );
-        }
-
-        entity.addPotionEffect(new EffectInstance(
-                Effects.HASTE,
-                40,
-                amplifier
-        ));
-
-        entity.addPotionEffect(new EffectInstance(
-                Effects.SATURATION,
-                40,
-                amplifier
-        ));
-
-        if (entity.isPotionActive(ModEffects.COLD.get())) {
-
-            int exposure = entity.getPersistentData().getInt(COLD_EXPOSURE);
-
-            EffectInstance cold = entity.getActivePotionEffect(ModEffects.COLD.get());
-
-            if (amplifier == 0) {
-                exposure++;
+                entity.world.addParticle(
+                        ParticleTypes.CLOUD,
+                        x, y, z,
+                        2,
+                        0.015,
+                        0.015
+                );
             }
+        } else {
+            // SERVER SIDE: gameplay effects and exposure.
+            entity.addPotionEffect(new EffectInstance(
+                    Effects.HASTE,
+                    40,
+                    amplifier
+            ));
 
-            if (amplifier == 1) {
-                exposure += 2;
+            entity.addPotionEffect(new EffectInstance(
+                    Effects.SATURATION,
+                    40,
+                    amplifier
+            ));
+
+            if (entity.isPotionActive(ModEffects.COLD.get())) {
+
+                int exposure = entity.getPersistentData().getInt(COLD_EXPOSURE);
+
+                EffectInstance cold = entity.getActivePotionEffect(ModEffects.COLD.get());
+
+                if (amplifier == 0) {
+                    exposure++;
+                }
+
+                if (amplifier == 1) {
+                    exposure += 2;
+                }
+
+                if (amplifier >= 2) {
+                    exposure += 3;
+                }
+
+                entity.getPersistentData().putInt(COLD_EXPOSURE, exposure);
+
+                if (exposure >= 110) {
+
+                    entity.addPotionEffect(new EffectInstance(
+                            ModEffects.HYPOTHERMIA.get(),
+                            200,
+                            0
+                    ));
+
+                }
+
+
+                if (exposure >= 80 && amplifier >= 1) {
+
+                    entity.addPotionEffect(new EffectInstance(
+                            ModEffects.HYPOTHERMIA.get(),
+                            200,
+                            1
+                    ));
+
+                }
+
+
+                if (exposure >= 50 && amplifier >= 2) {
+
+                    entity.addPotionEffect(new EffectInstance(
+                            ModEffects.HYPOTHERMIA.get(),
+                            200,
+                            2
+                    ));
+
+                }
+
+            } else {
+
+                int exposure = entity.getPersistentData()
+                        .getInt(COLD_EXPOSURE);
+
+                if (exposure > 0) {
+                    entity.getPersistentData()
+                            .putInt(COLD_EXPOSURE, exposure - 1);
+                }
             }
-
-            if (amplifier >= 2) {
-                exposure += 3;
-            }
-
-            entity.getPersistentData().putInt(COLD_EXPOSURE, exposure);
-
-            if (exposure >= 110) {
-
-                entity.addPotionEffect(new EffectInstance(
-                        ModEffects.HYPOTHERMIA.get(),
-                        200,
-                        0
-                ));
-
-            }
-
-
-            if (exposure >= 80 && amplifier >= 1) {
-
-                entity.addPotionEffect(new EffectInstance(
-                        ModEffects.HYPOTHERMIA.get(),
-                        200,
-                        1
-                ));
-
-            }
-
-
-            if (exposure >= 50 && amplifier >= 2) {
-
-                entity.addPotionEffect(new EffectInstance(
-                        ModEffects.HYPOTHERMIA.get(),
-                        200,
-                        2
-                ));
-
-            }
-
-        }
-        else {
-
-            int exposure = entity.getPersistentData()
-                    .getInt(COLD_EXPOSURE);
-
-            if (exposure > 0) {
-                entity.getPersistentData()
-                        .putInt(COLD_EXPOSURE, exposure - 1);
-            }
-
         }
     }
 
