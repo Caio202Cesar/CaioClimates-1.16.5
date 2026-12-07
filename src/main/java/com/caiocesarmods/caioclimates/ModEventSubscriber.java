@@ -93,7 +93,7 @@ public class ModEventSubscriber {
                         Biome.RainType.NONE,
                         1.0f,
                         Biome.TemperatureModifier.NONE,
-                        0.7f));
+                        0.5f));
             }
 
             else {// If reached, apply override
