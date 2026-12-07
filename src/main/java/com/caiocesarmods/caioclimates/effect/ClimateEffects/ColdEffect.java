@@ -35,7 +35,7 @@ public class ColdEffect extends Effect {
                 entity.world.addParticle(
                         ParticleTypes.CLOUD,
                         x, y, z,
-                        0.34,
+                        0.1,
                         0.015,
                         0.015
                 );
