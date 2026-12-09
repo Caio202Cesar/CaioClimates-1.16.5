@@ -9,9 +9,9 @@
     "caioclimates:scorched_teak_leaves",
     "caioclimates:scorched_oiticica_leaves",
     "caioclimates:scorched_willow_like_leaves"
-
   ],
   "optional": [
+    "caiocesarbiomes:royal_poinciana_leaves"
 
   ]
 }
