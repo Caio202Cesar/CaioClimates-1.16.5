@@ -39,7 +39,8 @@ public class ClimateSetup {
                     case DRY_SPRING:
                         return ClimateType.TROPICAL_SAVANNA;
 
-                    case SEMI_ARID:
+                    case SEMI_ARID_SUMMER_RAIN:
+                    case SEMI_ARID_WINTER_RAIN:
                         return ClimateType.TROPICAL_SEMIARID;
 
                     case ARID:
@@ -65,7 +66,8 @@ public class ClimateSetup {
                         case DRY_SUMMER:
                             return ClimateType.MEDITERRANEAN_SUBTROPICAL_HOT_SUMMER;
 
-                        case SEMI_ARID:
+                        case SEMI_ARID_SUMMER_RAIN:
+                        case SEMI_ARID_WINTER_RAIN:
                             return ClimateType.SEMIARID_SUBTROPICAL_HOT_SUMMER;
 
                         case ARID:
@@ -82,7 +84,8 @@ public class ClimateSetup {
                         case DRY_SUMMER:
                             return ClimateType.MEDITERRANEAN_SUBTROPICAL_OCEANIC;
 
-                        case SEMI_ARID:
+                        case SEMI_ARID_SUMMER_RAIN:
+                        case SEMI_ARID_WINTER_RAIN:
                             return ClimateType.SEMIARID_SUBTROPICAL_MILD_SUMMER;
 
                         case ARID:
@@ -109,7 +112,8 @@ public class ClimateSetup {
                         case DRY_SUMMER:
                             return ClimateType.MEDITERRANEAN_TEMPERATE_HOT_SUMMER;
 
-                        case SEMI_ARID:
+                        case SEMI_ARID_SUMMER_RAIN:
+                        case SEMI_ARID_WINTER_RAIN:
                             return ClimateType.SEMIARID_TEMPERATE_HOT_SUMMER;
 
                         case ARID:
@@ -126,7 +130,8 @@ public class ClimateSetup {
                         case DRY_SUMMER:
                             return ClimateType.MEDITERRANEAN_TEMPERATE_OCEANIC;
 
-                        case SEMI_ARID:
+                        case SEMI_ARID_SUMMER_RAIN:
+                        case SEMI_ARID_WINTER_RAIN:
                             return ClimateType.SEMIARID_TEMPERATE_MILD_SUMMER;
 
                         case ARID:
@@ -153,7 +158,8 @@ public class ClimateSetup {
                         case DRY_SUMMER:
                             return ClimateType.MEDITERRANEAN_CONTINENTAL_HOT_SUMMER;
 
-                        case SEMI_ARID:
+                        case SEMI_ARID_SUMMER_RAIN:
+                        case SEMI_ARID_WINTER_RAIN:
                             return ClimateType.SEMIARID_CONTINENTAL_HOT_SUMMER;
 
                         case ARID:
@@ -170,7 +176,8 @@ public class ClimateSetup {
                         case DRY_SUMMER:
                             return ClimateType.MEDITERRANEAN_CONTINENTAL_HEMIBOREAL;
 
-                        case SEMI_ARID:
+                        case SEMI_ARID_SUMMER_RAIN:
+                        case SEMI_ARID_WINTER_RAIN:
                             return ClimateType.SEMIARID_CONTINENTAL_HEMIBOREAL;
 
                         case ARID:

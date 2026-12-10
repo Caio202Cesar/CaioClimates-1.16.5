@@ -45,17 +45,13 @@ public class DroughtPatternRegistry {
         register("minecraft:jungle_edge", DroughtPattern.DRY_WINTER);
         register("minecraft:modified_jungle_edge", DroughtPattern.DRY_WINTER);
 
-        register("minecraft:badlands", DroughtPattern.SEMI_ARID);
+        register("minecraft:badlands", DroughtPattern.SEMI_ARID_WINTER_RAIN);
         register("minecraft:wooded_badlands_plateau", DroughtPattern.DRY_SUMMER);
-        register("minecraft:badlands_plateau", DroughtPattern.SEMI_ARID);
-        register("minecraft:eroded_badlands", DroughtPattern.SEMI_ARID);
-        register("minecraft:modified_badlands_plateau", DroughtPattern.SEMI_ARID);
+        register("minecraft:badlands_plateau", DroughtPattern.SEMI_ARID_WINTER_RAIN);
+        register("minecraft:eroded_badlands", DroughtPattern.SEMI_ARID_WINTER_RAIN);
+        register("minecraft:modified_badlands_plateau", DroughtPattern.SEMI_ARID_WINTER_RAIN);
         register("minecraft:modified_wooded_badlands_plateau", DroughtPattern.DRY_SUMMER);
 
-        register("minecraft:frozen_river", DroughtPattern.SEMI_ARID);
-        register("minecraft:snowy_tundra", DroughtPattern.SEMI_ARID);
-        register("minecraft:snowy_mountains", DroughtPattern.SEMI_ARID);
-        register("minecraft:snowy_beach", DroughtPattern.SEMI_ARID);
         register("minecraft:ice_spikes", DroughtPattern.ARID);
 
         register("caiocesarbiomes:coastal_subtropical_desert", DroughtPattern.ARID);
@@ -74,7 +70,7 @@ public class DroughtPatternRegistry {
         register("caiocesarbiomes:oleander_gardens", DroughtPattern.DRY_SUMMER);
         register("caiocesarbiomes:olive_grove", DroughtPattern.DRY_SUMMER);
         register("caiocesarbiomes:olive_grove_beach", DroughtPattern.DRY_SUMMER);
-        register("caiocesarbiomes:subtropical_pine_dry_forest", DroughtPattern.DRY_SUMMER);
+        register("caiocesarbiomes:mediterranean_pine_forest", DroughtPattern.DRY_SUMMER);
 
         register("caiocesarbiomes:stony_mediterranean_shore", DroughtPattern.DRY_SUMMER);
 
@@ -85,11 +81,11 @@ public class DroughtPatternRegistry {
 
         register("caiocesarbiomes:tropical_eucalyptus_dry_forest", DroughtPattern.DRY_WINTER);
         register("caiocesarbiomes:eucalyptus_savanna", DroughtPattern.DRY_WINTER);
-        register("caiocesarbiomes:eucalyptus_sahel", DroughtPattern.SEMI_ARID);
+        register("caiocesarbiomes:eucalyptus_sahel", DroughtPattern.SEMI_ARID_SUMMER_RAIN);
 
-        register("caiocesarbiomes:hemiboreal_steppe", DroughtPattern.SEMI_ARID);
+        register("caiocesarbiomes:hemiboreal_steppe", DroughtPattern.SEMI_ARID_SUMMER_RAIN);
 
-        register("caiocesarbiomes:sahel", DroughtPattern.SEMI_ARID);
+        register("caiocesarbiomes:sahel", DroughtPattern.SEMI_ARID_SUMMER_RAIN);
         register("caiocesarbiomes:salt_desert", DroughtPattern.ARID);
         register("caiocesarbiomes:socotra_dryland",DroughtPattern.ARID);
 
@@ -104,7 +100,7 @@ public class DroughtPatternRegistry {
         register("caiocesarbiomes:montane_laurel_grove", DroughtPattern.DRY_SUMMER);
 
         register("brbiomesmod:amazon_rainforest_edge", DroughtPattern.DRY_WINTER);
-        register("brbiomesmod:caatinga_shrubland", DroughtPattern.SEMI_ARID);
+        register("brbiomesmod:caatinga_shrubland", DroughtPattern.SEMI_ARID_WINTER_RAIN);
         register("brbiomesmod:cerrado", DroughtPattern.DRY_WINTER);
         register("brbiomesmod:dunas_restinga", DroughtPattern.DRY_SUMMER);
         register("brbiomesmod:restinga_beach", DroughtPattern.DRY_SUMMER);
