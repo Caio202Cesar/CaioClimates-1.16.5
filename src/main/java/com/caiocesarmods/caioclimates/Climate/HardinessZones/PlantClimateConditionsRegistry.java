@@ -1,13 +1,9 @@
-package com.caiocesarmods.caioclimates.HardinessZones;
+package com.caiocesarmods.caioclimates.Climate.HardinessZones;
 
 import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPattern;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.biome.Biome;
-import com.caiocesarmods.caioclimates.HardinessZones.PlantClimateConditions;
-
-import java.util.HashMap;
-import java.util.Map;
 
 public class PlantClimateConditionsRegistry {
     public static void register() {
@@ -93,7 +89,7 @@ public class PlantClimateConditionsRegistry {
                 9, 12, 10,0.35F, 1F, SummerHeat.WARM, SummerHeat.VERY_HOT, SummerHeat.HOT,
                 null);
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "monkey_puzzle_sapling"),
-                7, 10, 8,0.7F, 1F, SummerHeat.COOLER, SummerHeat.HOT, SummerHeat.WARM,
+                6, 10, 7,0.7F, 1F, SummerHeat.COOLER, SummerHeat.WARM, SummerHeat.WARM,
                 null);
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "fig_sapling"),
                 5, 10, 8,0F, 1F, SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
@@ -138,11 +134,12 @@ public class PlantClimateConditionsRegistry {
         PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "cambuci_sapling"),
                 9, 11, 10, 0.8F, 1F, SummerHeat.MILD, SummerHeat.HOT, SummerHeat.HOT,
                 Biome.RainType.NONE);
+        //Produce less than in tropical climates
         PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "jenipapo_sapling"),
-                11, 12, 11, 0F, 1F, SummerHeat.WARM, SummerHeat.VERY_HOT, SummerHeat.VERY_HOT,
+                10, 12, 11, 0F, 1F, SummerHeat.WARM, SummerHeat.VERY_HOT, SummerHeat.VERY_HOT,
                 null, DroughtPattern.ARID);
         PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "parana_pine_sapling"),
-                8, 10, 9, 0F, 1F, SummerHeat.MILD, SummerHeat.HOT, SummerHeat.WARM,
+                7, 10, 8, 0F, 1F, SummerHeat.MILD, SummerHeat.HOT, SummerHeat.WARM,
                 null, DroughtPattern.SEMI_ARID_WINTER_RAIN, DroughtPattern.SEMI_ARID_SUMMER_RAIN, DroughtPattern.ARID);
         PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "kapok_sapling"),
                 10, 12, 11, 7F, 1F, SummerHeat.HOT, SummerHeat.VERY_HOT, SummerHeat.VERY_HOT,
@@ -153,8 +150,9 @@ public class PlantClimateConditionsRegistry {
         PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "yellow_ipe_sapling"),
                 9, 12, 10, 0.0F, 1F, SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
                 null);
+        //Produce less than in tropical climates
         PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "yellow_mombin_sapling"),
-                11, 12, 11, 0F, 1F, SummerHeat.HOT, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
+                9, 12, 11, 0F, 1F, SummerHeat.HOT, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
                 null, DroughtPattern.ARID);
     }
 }

@@ -2,8 +2,8 @@ package com.caiocesarmods.caioclimates.mixin;
 
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeatHelper;
-import com.caiocesarmods.caioclimates.HardinessZones.HardinessZones;
-import com.caiocesarmods.caioclimates.HardinessZones.PlantClimateConditions;
+import com.caiocesarmods.caioclimates.Climate.HardinessZones.HardinessZones;
+import com.caiocesarmods.caioclimates.Climate.HardinessZones.PlantClimateConditions;
 import com.caiocesarmods.caioclimates.Seasons.Season;
 import com.caiocesarmods.caioclimates.block.ModBlocks;
 import net.minecraft.block.BambooSaplingBlock;

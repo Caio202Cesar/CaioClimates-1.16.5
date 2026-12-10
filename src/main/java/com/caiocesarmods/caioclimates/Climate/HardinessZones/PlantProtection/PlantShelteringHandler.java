@@ -1,4 +1,4 @@
-package com.caiocesarmods.caioclimates.HardinessZones.PlantProtection;
+package com.caiocesarmods.caioclimates.Climate.HardinessZones.PlantProtection;
 
 import net.minecraft.block.BlockState;
 import net.minecraft.block.GlassBlock;

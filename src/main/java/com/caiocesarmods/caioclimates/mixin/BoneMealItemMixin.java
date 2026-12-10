@@ -1,6 +1,6 @@
 package com.caiocesarmods.caioclimates.mixin;
 
-import com.caiocesarmods.caioclimates.HardinessZones.PlantClimateConditions;
+import com.caiocesarmods.caioclimates.Climate.HardinessZones.PlantClimateConditions;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.BoneMealItem;

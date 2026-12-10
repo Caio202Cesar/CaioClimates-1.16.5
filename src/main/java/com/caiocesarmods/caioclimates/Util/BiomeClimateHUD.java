@@ -5,7 +5,7 @@ import com.caiocesarmods.caioclimates.Climate.ClimateSetup;
 import com.caiocesarmods.caioclimates.Climate.ClimateType;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeatHelper;
-import com.caiocesarmods.caioclimates.HardinessZones.HardinessZones;
+import com.caiocesarmods.caioclimates.Climate.HardinessZones.HardinessZones;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.player.ClientPlayerEntity;
 import net.minecraft.util.math.BlockPos;

@@ -1,4 +1,4 @@
-package com.caiocesarmods.caioclimates.HardinessZones;
+package com.caiocesarmods.caioclimates.Climate.HardinessZones;
 
 import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPattern;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;

@@ -1,4 +1,4 @@
-package com.caiocesarmods.caioclimates.HardinessZones;
+package com.caiocesarmods.caioclimates.Climate.HardinessZones;
 
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
