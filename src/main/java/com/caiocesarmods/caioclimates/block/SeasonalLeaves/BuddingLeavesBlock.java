@@ -62,7 +62,7 @@ public class BuddingLeavesBlock extends LeavesBlock implements IGrowable {
 
     @Override
     public boolean ticksRandomly(BlockState state) {
-        return !this.isMaxAge(state);
+        return true;
     }
 
     @Override
@@ -71,16 +71,18 @@ public class BuddingLeavesBlock extends LeavesBlock implements IGrowable {
 
         int age = state.get(AGE);
 
-        if (!isClimateSuitable(worldIn, pos) && age == 0 && nextStage != null && random.nextInt(55) == 0) {
+        if (nextStage != null) {
+            if (!isClimateSuitable(worldIn, pos) && age == 0 && random.nextInt(55) == 0 ||
+                    isMaxAge(state) && random.nextInt(105) == 0) {
 
-            int distance = state.get(LeavesBlock.DISTANCE);
-            boolean persistent = state.get(LeavesBlock.PERSISTENT);
+                int distance = state.get(LeavesBlock.DISTANCE);
+                boolean persistent = state.get(LeavesBlock.PERSISTENT);
 
-            BlockState newState = nextStage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+                BlockState newState = nextStage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
-            worldIn.setBlockState(pos, newState, 2);
+                worldIn.setBlockState(pos, newState, 2);
+            }
         }
-
     }
 
     //If (age = 0 && climateUnsuitable) {return to lastStage}
