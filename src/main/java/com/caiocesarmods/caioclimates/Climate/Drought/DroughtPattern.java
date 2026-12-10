@@ -98,7 +98,7 @@ public enum DroughtPattern {
     ),
 
     //Semi-arid climate
-    SEMI_ARID(
+    SEMI_ARID_WINTER_RAIN(
             // SPRING
             0.3F,
             0.02F,
@@ -118,6 +118,28 @@ public enum DroughtPattern {
             0.40F,
             0.65F,
             0.25F
+    ),
+
+    SEMI_ARID_SUMMER_RAIN(
+            // SPRING
+            0.02F,  // EARLY_SPRING
+            0.07F,  // MID_SPRING
+            0.15F,  // LATE_SPRING
+
+            // SUMMER
+            0.50F,  // EARLY_SUMMER
+            0.78F,  // MID_SUMMER
+            0.35F,  // LATE_SUMMER
+
+            // FALL
+            0.10F,  // EARLY_FALL
+            0.05F,  // MID_FALL
+            0.02F,  // LATE_FALL
+
+            // WINTER
+            0.00F,  // EARLY_WINTER
+            0.00F,  // MID_WINTER
+            0.00F   // LATE_WINTER
     ),
 
     //Arid climate.
