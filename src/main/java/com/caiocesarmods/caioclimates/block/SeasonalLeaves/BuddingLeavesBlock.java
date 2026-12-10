@@ -71,7 +71,7 @@ public class BuddingLeavesBlock extends LeavesBlock implements IGrowable {
 
         if (nextStage != null) {
             if (!isClimateSuitable(worldIn, pos) && age == 0 && random.nextInt(55) == 0 ||
-                    isMaxAge(state) && random.nextInt(105) == 0) {
+                    isMaxAge(state) && random.nextInt(255) == 0) {
 
                 int distance = state.get(LeavesBlock.DISTANCE);
                 boolean persistent = state.get(LeavesBlock.PERSISTENT);
