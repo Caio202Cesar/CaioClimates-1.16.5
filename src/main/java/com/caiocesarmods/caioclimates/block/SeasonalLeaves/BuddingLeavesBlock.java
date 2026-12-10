@@ -80,6 +80,9 @@ public class BuddingLeavesBlock extends LeavesBlock implements IGrowable {
 
                 worldIn.setBlockState(pos, newState, 2);
             }
+
+            worldIn.setBlockState(pos, withAge(state, getMaxAge()), 2);
+
         }
     }
 
