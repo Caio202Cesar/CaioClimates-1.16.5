@@ -87,7 +87,8 @@ public class BuddingLeavesBlock extends LeavesBlock implements IGrowable {
     @Override
     public boolean canGrow(IBlockReader worldIn, BlockPos pos, BlockState state, boolean isClient) {
        //If climate is suitable (zone 11 to bellow = flowering // if it is zone 12 = randomTick to nextState when in age 0)
-        return isClimateSuitable((ServerWorld) worldIn, pos);
+        return worldIn instanceof ServerWorld
+                && isClimateSuitable((ServerWorld) worldIn, pos);
     }
 
     @Override
