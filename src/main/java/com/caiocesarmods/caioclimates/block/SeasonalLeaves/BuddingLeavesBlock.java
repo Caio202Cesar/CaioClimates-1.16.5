@@ -35,7 +35,7 @@ public class BuddingLeavesBlock extends LeavesBlock implements IGrowable {
     }
 
     private boolean isClimateSuitable(ServerWorld world, BlockPos pos) {
-        return floweringCondition.test(world, pos);
+        return floweringCondition == null || floweringCondition.test(world, pos);
     }
 
     public IntegerProperty getAgeProperty() {
