@@ -1,5 +1,6 @@
 package com.caiocesarmods.caioclimates.block.SeasonalLeaves;
 
+import com.caiocesarmods.caioclimates.Seasons.Season;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.IGrowable;
@@ -23,14 +24,19 @@ import java.util.function.Supplier;
 public class BuddingLeavesBlock extends LeavesBlock implements IGrowable {
     public static final IntegerProperty AGE = BlockStateProperties.AGE_0_1;
     private final Supplier<Block> nextStage;
+    private final Supplier<Block> frostDamage;
     private final BiPredicate<ServerWorld, BlockPos> floweringCondition;
+    private final BiPredicate<ServerWorld, BlockPos> winterDamageTemp;
 
-    public BuddingLeavesBlock(LeavesBlock.Properties builder, Supplier<Block> nextStage,
-                              BiPredicate<ServerWorld, BlockPos> floweringCondition) {
+    public BuddingLeavesBlock(LeavesBlock.Properties builder, Supplier<Block> nextStage, Supplier<Block> frostDamage,
+                              BiPredicate<ServerWorld, BlockPos> floweringCondition,
+                              BiPredicate<ServerWorld, BlockPos> winterDamageTemp) {
         super(builder);
         this.setDefaultState(this.getDefaultState().with(AGE, 0));
         this.nextStage = nextStage;
+        this.frostDamage = frostDamage;
         this.floweringCondition = floweringCondition;
+        this.winterDamageTemp = winterDamageTemp;
 
     }
 
@@ -83,6 +89,18 @@ public class BuddingLeavesBlock extends LeavesBlock implements IGrowable {
 
             worldIn.setBlockState(pos, withAge(state, getMaxAge()), 2);
 
+        }
+
+        String currentSeason = Season.getSeason(worldIn.getDayTime());
+
+        if (frostDamage != null && "WINTER".equals(currentSeason)) {
+
+            int distance = state.get(LeavesBlock.DISTANCE);
+            boolean persistent = state.get(LeavesBlock.PERSISTENT);
+
+            BlockState newState = frostDamage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+
+            worldIn.setBlockState(pos, newState, 2);
         }
     }
 
