@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-
+    "caioclimates:bamboo_leaves"
   ],
   "optional": [
     "caiocesarbiomes:yellow_oleander_leaves",
