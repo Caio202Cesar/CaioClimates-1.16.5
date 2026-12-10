@@ -1,5 +1,7 @@
 package com.caiocesarmods.caioclimates.Seasons;
 
+import net.minecraft.world.server.ServerWorld;
+
 import java.util.Locale;
 
 public enum Season {

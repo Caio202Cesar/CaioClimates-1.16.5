@@ -40,7 +40,6 @@ public class DarkOakFallLeaves extends LeavesBlock implements IForgeShearable {
         String currentSeason = Season.getSeason(worldIn.getDayTime());
 
         Biome biome = worldIn.getBiome(pos);
-        float temp = biome.getTemperature(pos);
 
         if ("WINTER".equals(currentSeason) && nextStage != null && random.nextInt(25) == 0) {
 

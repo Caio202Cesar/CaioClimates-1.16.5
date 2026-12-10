@@ -1,8 +1,13 @@
 package com.caiocesarmods.caioclimates.block.SeasonalLeaves;
 
+import com.caiocesarmods.caioclimates.Seasons.FruitSeason;
+import com.caiocesarmods.caioclimates.Seasons.Season;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.IGrowable;
 import net.minecraft.block.LeavesBlock;
+import net.minecraft.entity.item.ItemEntity;
+import net.minecraft.item.Item;
 import net.minecraft.state.IntegerProperty;
 import net.minecraft.state.properties.BlockStateProperties;
 import net.minecraft.util.math.BlockPos;
@@ -11,21 +16,74 @@ import net.minecraft.world.World;
 import net.minecraft.world.server.ServerWorld;
 
 import java.util.Random;
+import java.util.function.BiPredicate;
+import java.util.function.Supplier;
 
 //Stage 0 = buds appear
 //Stage 1 = flower opens
-//Examples: Machillus and pohutukawa
+//Examples: Machillus
 public class BuddingLeavesBlock extends LeavesBlock implements IGrowable {
     public static final IntegerProperty AGE = BlockStateProperties.AGE_0_1;
+    private final Supplier<Block> nextStage;
+    private final BiPredicate<ServerWorld, BlockPos> floweringCondition;
 
-    public BuddingLeavesBlock(LeavesBlock.Properties builder) {
+    public BuddingLeavesBlock(LeavesBlock.Properties builder, Supplier<Block> nextStage,
+                              BiPredicate<ServerWorld, BlockPos> floweringCondition) {
         super(builder);
         this.setDefaultState(this.getDefaultState().with(AGE, 0));
+        this.nextStage = nextStage;
+        this.floweringCondition = floweringCondition;
+
+    }
+
+    private boolean isClimateSuitable(ServerWorld world, BlockPos pos) {
+        return floweringCondition.test(world, pos);
+    }
+
+    public IntegerProperty getAgeProperty() {
+        return AGE;
+    }
+
+    public int getMaxAge() {
+        return 1;
+    }
+
+    protected int getAge(BlockState state) {
+        return state.get(this.getAgeProperty());
+    }
+
+    public BlockState withAge(BlockState state, int age) {
+        return state.with(AGE, age);
+    }
+
+    public boolean isMaxAge(BlockState state) {
+        return state.get(this.getAgeProperty()) >= this.getMaxAge();
+    }
+
+    @Override
+    public boolean ticksRandomly(BlockState state) {
+        return !this.isMaxAge(state);
+    }
+
+    @Override
+    public void randomTick(BlockState state, ServerWorld worldIn, BlockPos pos, Random random) {
+        super.randomTick(state, worldIn, pos, random); // keeps leaf decay working
+
+        int age = state.get(AGE);
+
+        if (!isClimateSuitable(worldIn, pos) && age == 0 && nextStage != null && random.nextInt(55) == 0) {
+
+            int distance = state.get(LeavesBlock.DISTANCE);
+            boolean persistent = state.get(LeavesBlock.PERSISTENT);
+
+            BlockState newState = nextStage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+
+            worldIn.setBlockState(pos, newState, 2);
+        }
 
     }
 
     //If (age = 0 && climateUnsuitable) {return to lastStage}
-
     @Override
     public boolean canGrow(IBlockReader worldIn, BlockPos pos, BlockState state, boolean isClient) {
        //If climate is suitable (zone 11 to bellow = flowering // if it is zone 12 = randomTick to nextState when in age 0)
