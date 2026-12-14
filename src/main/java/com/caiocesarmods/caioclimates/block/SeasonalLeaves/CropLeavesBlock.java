@@ -63,7 +63,7 @@ public class CropLeavesBlock extends LeavesBlock implements IGrowable {
 
     @Override
     public boolean ticksRandomly(BlockState state) {
-        return !this.isMaxAge(state);
+        return true;
     }
 
     @Override
@@ -81,7 +81,7 @@ public class CropLeavesBlock extends LeavesBlock implements IGrowable {
                 }
             }
 
-            //If the fruit tree is not on its fruit season, but the fruitinh block is < getMaxAge() --> abort and turn into normal leaves.
+            //If the fruit tree is not on its fruit season, but the fruiting block is < getMaxAge() --> abort and turn into normal leaves.
             if (!fruitSeason.canGrow(worldIn)) {
                 int distance = state.get(LeavesBlock.DISTANCE);
                 boolean persistent = state.get(LeavesBlock.PERSISTENT);

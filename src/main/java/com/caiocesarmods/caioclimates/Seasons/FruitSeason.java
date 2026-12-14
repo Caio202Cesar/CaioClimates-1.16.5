@@ -10,41 +10,25 @@ import java.util.Set;
 //Harvest Season Blacklist (don't drop the fruit in harvest season): persimmon, rowan, pomegranate, hawthorn
 public enum FruitSeason {
     //Caio Cesar's Naturalistic Voyage
-    APPLE(
-            Season.SPRING, SeasonalPhase.LATE_SPRING,
-            Season.FALL,
-            SeasonalPhase.MID_SUMMER, SeasonalPhase.LATE_SUMMER);
-
+    APPLE(Season.SUMMER, Season.FALL),
+    PEACH(Season.SUMMER, Season.FALL);
     //Brazilian Biomes
 
     private final Season fruitGrowSeason; //This season is where the fruit appears on the tree.
-    private final SeasonalPhase fruitGrowPhase;
     private final Season harvestSeason;
-
-    private final Set<SeasonalPhase> fruitRipePhases;
-
-    FruitSeason(Season fruitGrowSeason, SeasonalPhase fruitGrowPhase,
-                Season harvestSeason,
-                SeasonalPhase... fruitRipePhases) {
+    FruitSeason(Season fruitGrowSeason, Season harvestSeason) {
 
         this.fruitGrowSeason = fruitGrowSeason;
-        this.fruitGrowPhase = fruitGrowPhase;
         this.harvestSeason = harvestSeason;
 
-        this.fruitRipePhases = EnumSet.noneOf(SeasonalPhase.class);
-        Collections.addAll(this.fruitRipePhases, fruitRipePhases);
-    }
-
-    public Set<SeasonalPhase> getFruitRipePhases() {
-        return fruitRipePhases;
     }
 
     ///Fruit ripening season = here, all the fruit reaches maturity.
     public boolean isFruitRipeSeason(ServerWorld world) {
 
-        SeasonalPhase currentPhase = SeasonalPhase.valueOf(SeasonalPhase.getPhase(world.getDayTime()));
+        Season currentSeason = Season.valueOf(Season.getSeason(world.getDayTime()));
 
-        return fruitRipePhases.contains(currentPhase);
+        return harvestSeason.equals(currentSeason);
     }
 
 
@@ -59,10 +43,8 @@ public enum FruitSeason {
     public boolean canGrow(ServerWorld world) {
 
         Season currentSeason = Season.valueOf(Season.getSeason(world.getDayTime()));
-        SeasonalPhase currentPhase = SeasonalPhase.valueOf(SeasonalPhase.getPhase(world.getDayTime()));
 
         return currentSeason == fruitGrowSeason
-                || currentPhase.ordinal() >= fruitGrowPhase.ordinal()
                 && !isHarvestSeason(world);
 
     }
