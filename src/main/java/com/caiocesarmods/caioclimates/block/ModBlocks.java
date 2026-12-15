@@ -67,6 +67,10 @@ public class ModBlocks {
             () -> new DeadBushBlock(AbstractBlock.Properties.create(Material.TALL_PLANTS, MaterialColor.WOOD)
                     .doesNotBlockMovement().zeroHardnessAndResistance().sound(SoundType.PLANT)));
 
+    //Frost killed branches
+    public static final RegistryObject<Block> FROST_KILLED_BRANCHES = registerBlock("frost_killed_branches",
+            ModBlocks::createLeavesBlock);
+
     //Burnt Blocks (all leaves must be named "Scorched Leaves")
     public static final RegistryObject<Block> CHARRED_LOG = registerBlock("charred_log",
             CharredLog::new);
