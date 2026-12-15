@@ -7,7 +7,7 @@ import java.util.EnumSet;
 import java.util.Set;
 
 //Blacklist (do not apply): mulberry, pink peppers, olive
-//Harvest Season Blacklist (don't drop the fruit in harvest season): persimmon, rowan, pomegranate, hawthorn
+//Harvest Season non-list (don't drop the fruit in harvest season): persimmon, rowan, pomegranate, hawthorn
 public enum FruitSeason {
     //Caio Cesar's Naturalistic Voyage
     APPLE(Season.SUMMER, Season.FALL),
