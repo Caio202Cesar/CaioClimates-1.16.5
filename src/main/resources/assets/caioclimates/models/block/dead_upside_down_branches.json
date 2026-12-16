@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "caioclimates:block/dead_upside_down_branches",
+    "particle": "caioclimates:block/dead_upside_down_branches"
+  }
+}

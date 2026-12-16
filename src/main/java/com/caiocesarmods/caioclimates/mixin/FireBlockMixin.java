@@ -63,7 +63,7 @@ public class FireBlockMixin {
         if (blockstate.isIn(ModBlockTags.JAPANESE_MAPLE_BRANCHES)) {
             worldIn.setBlockState(
                     pos,
-                    ModBlocks.JAPANESE_MAPLE_CHARRED_BRANCHES.get().getDefaultState(),
+                    ModBlocks.CHARRED_UPSIDE_DOWN_BRANCHES.get().getDefaultState(),
                     3
             );
             ci.cancel();

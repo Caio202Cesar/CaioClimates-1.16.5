@@ -68,16 +68,24 @@ public class ModBlocks {
                     .doesNotBlockMovement().zeroHardnessAndResistance().sound(SoundType.PLANT)));
 
     //Frost killed branches
-    public static final RegistryObject<Block> FROST_KILLED_BRANCHES = registerBlock("frost_killed_branches",
+    public static final RegistryObject<Block> DEAD_BRANCHES = registerBlock("dead_branches",
+            ModBlocks::createLeavesBlock);
+    public static final RegistryObject<Block> DEAD_UPSIDE_DOWN_BRANCHES = registerBlock("dead_upside_down_branches",
+            ModBlocks::createLeavesBlock);
+    public static final RegistryObject<Block> DEAD_PLUMERIA_BRANCHES = registerBlock("dead_plumeria_branches",
             ModBlocks::createLeavesBlock);
 
     //Burnt Blocks (all leaves must be named "Scorched Leaves")
     public static final RegistryObject<Block> CHARRED_LOG = registerBlock("charred_log",
             CharredLog::new);
+
     public static final RegistryObject<Block> CHARRED_BRANCHES = registerBlock("charred_branches",
             CharredBranches::new);
-    public static final RegistryObject<Block> JAPANESE_MAPLE_CHARRED_BRANCHES = registerBlock("charred_japanese_maple_branches",
+    public static final RegistryObject<Block> CHARRED_UPSIDE_DOWN_BRANCHES = registerBlock("charred_upside_down_branches",
             CharredBranches::new);
+    public static final RegistryObject<Block> CHARRED_PLUMERIA_BRANCHES = registerBlock("charred_plumeria_branches",
+            CharredBranches::new);
+
     public static final RegistryObject<Block> SCORCHED_LARGE_BROAD_LEAVES = registerBlock("scorched_large_broad_leaves",
             CharredBranches::new);
     public static final RegistryObject<Block> SCORCHED_SMALL_BROAD_LEAVES = registerBlock("scorched_small_broad_leaves",
