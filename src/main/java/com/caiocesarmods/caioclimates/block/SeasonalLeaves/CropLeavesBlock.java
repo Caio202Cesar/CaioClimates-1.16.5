@@ -1,12 +1,11 @@
 package com.caiocesarmods.caioclimates.block.SeasonalLeaves;
 
-import com.caiocesarmods.caioclimates.Seasons.FruitSeason;
+import com.caiocesarmods.caioclimates.Seasons.FruitSeasonalPhases;
 import com.caiocesarmods.caioclimates.Seasons.Season;
 import net.minecraft.block.*;
 import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
 import net.minecraft.state.IntegerProperty;
 import net.minecraft.state.StateContainer;
 import net.minecraft.state.properties.BlockStateProperties;
@@ -30,13 +29,13 @@ import java.util.function.Supplier;
 //Stage 3 = ripe fruit
 public class CropLeavesBlock extends LeavesBlock implements IGrowable {
     public static final IntegerProperty AGE = BlockStateProperties.AGE_0_3;
-    private final Supplier<Season> fruitHarvestSeason;
+    private final Supplier<FruitSeasonalPhases> fruitHarvestSeason;
     private final Supplier<Block> nextStage;
     private final Supplier<Item> fruitItem;
     private final boolean shouldKeepFruit;
 
     public CropLeavesBlock(Properties builder,
-                           Supplier<Season> fruitHarvestSeason,
+                           Supplier<FruitSeasonalPhases> fruitHarvestSeason,
                            Supplier<Block> nextStage,
                            Supplier<Item> fruitItem,
                            boolean shouldKeepFruit) {
@@ -82,8 +81,13 @@ public class CropLeavesBlock extends LeavesBlock implements IGrowable {
     public void randomTick(BlockState state, ServerWorld worldIn, BlockPos pos, Random random) {
         super.randomTick(state, worldIn, pos, random); // keeps leaf decay working
 
-        if (!isHarvestSeason(worldIn)) {
-            return;
+        int distance = state.get(LeavesBlock.DISTANCE);
+        boolean persistent = state.get(LeavesBlock.PERSISTENT);
+
+        if (!isHarvestSeason(worldIn) && !isMaxAge(state)) {
+
+            BlockState newState = nextStage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+            worldIn.setBlockState(pos, newState, 2);
         }
 
         int age = state.get(AGE);
@@ -96,11 +100,7 @@ public class CropLeavesBlock extends LeavesBlock implements IGrowable {
         //Fruiting drop
         if (age == getMaxAge() && nextStage != null && random.nextInt(35) == 0) {
 
-            int distance = state.get(LeavesBlock.DISTANCE);
-            boolean persistent = state.get(LeavesBlock.PERSISTENT);
-
             BlockState newState = nextStage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
-
             worldIn.setBlockState(pos, newState, 2);
 
             if (!shouldKeepFruit) {
@@ -162,7 +162,11 @@ public class CropLeavesBlock extends LeavesBlock implements IGrowable {
 
     @Override
     public boolean canGrow(IBlockReader worldIn, BlockPos pos, BlockState state, boolean isClient) {
-        return !this.isMaxAge(state);
+        if (isClient || !(worldIn instanceof World)) {
+            return false;
+        }
+
+        return isHarvestSeason((World) worldIn) && !isMaxAge(state);
     }
 
     @Override
@@ -172,6 +176,17 @@ public class CropLeavesBlock extends LeavesBlock implements IGrowable {
 
     @Override
     public void grow(ServerWorld worldIn, Random rand, BlockPos pos, BlockState state) {
-        this.grow(worldIn, pos, state);
+        if (!isHarvestSeason(worldIn)) {
+                return;}
+
+        int i = this.getAge(state) + this.getBonemealAgeIncrease(worldIn);
+        int j = this.getMaxAge();
+
+        if (i > j) {
+            i = j;
+        }
+
+            worldIn.setBlockState(pos, this.withAge(state, i), 2);
     }
 }
+
