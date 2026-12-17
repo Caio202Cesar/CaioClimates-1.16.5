@@ -16,9 +16,14 @@ public enum FruitSeasonalPhases {
     PEACH(SeasonalPhase.EARLY_SUMMER, SeasonalPhase.MID_SUMMER, SeasonalPhase.LATE_SUMMER);
     //Brazilian Biomes
 
-    FruitSeasonalPhases(SeasonalPhase ...fruitSeasonalPhases) {
+    private final EnumSet<SeasonalPhase> phases;
 
+    FruitSeasonalPhases(SeasonalPhase... phases) {
+        this.phases = EnumSet.noneOf(SeasonalPhase.class);
+        Collections.addAll(this.phases, phases);
     }
 
-
+    public boolean contains(SeasonalPhase phase) {
+        return phases.contains(phase);
+    }
 }

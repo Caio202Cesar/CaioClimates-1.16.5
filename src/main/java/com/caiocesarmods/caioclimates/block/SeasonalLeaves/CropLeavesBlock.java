@@ -69,8 +69,11 @@ public class CropLeavesBlock extends LeavesBlock implements IGrowable {
     }
 
     private boolean isHarvestSeason(World worldIn) {
-        return SeasonalPhase.getPhase(worldIn.getDayTime())
-                .equalsIgnoreCase(fruitHarvestSeason.get().name());
+        String currentPhase = SeasonalPhase.getPhase(worldIn.getDayTime());
+
+        return fruitHarvestSeason.get().contains(
+                SeasonalPhase.valueOf(currentPhase)
+        );
     }
 
     @Override
