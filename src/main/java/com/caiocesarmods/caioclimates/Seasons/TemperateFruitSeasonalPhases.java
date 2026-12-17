@@ -1,14 +1,11 @@
 package com.caiocesarmods.caioclimates.Seasons;
 
-import net.minecraft.world.server.ServerWorld;
-
 import java.util.Collections;
 import java.util.EnumSet;
-import java.util.Set;
 
 //Blacklist (do not apply): mulberry, pink peppers, olive
 //Harvest Season non-list (don't drop the fruit in harvest season): persimmon, rowan, pomegranate, hawthorn
-public enum FruitSeasonalPhases {
+public enum TemperateFruitSeasonalPhases {
     //Caio Cesar's Naturalistic Voyage
     APPLE_TEMPERATE(SeasonalPhase.EARLY_SUMMER, SeasonalPhase.MID_SUMMER, SeasonalPhase.LATE_SUMMER),
     APPLE_SUBTROPICAL(SeasonalPhase.LATE_SPRING, SeasonalPhase.EARLY_SUMMER, SeasonalPhase.MID_SUMMER,
@@ -18,7 +15,7 @@ public enum FruitSeasonalPhases {
 
     private final EnumSet<SeasonalPhase> phases;
 
-    FruitSeasonalPhases(SeasonalPhase... phases) {
+    TemperateFruitSeasonalPhases(SeasonalPhase... phases) {
         this.phases = EnumSet.noneOf(SeasonalPhase.class);
         Collections.addAll(this.phases, phases);
     }

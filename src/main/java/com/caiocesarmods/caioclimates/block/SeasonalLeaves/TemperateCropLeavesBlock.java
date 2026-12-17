@@ -1,7 +1,6 @@
 package com.caiocesarmods.caioclimates.block.SeasonalLeaves;
 
-import com.caiocesarmods.caioclimates.Seasons.FruitSeasonalPhases;
-import com.caiocesarmods.caioclimates.Seasons.Season;
+import com.caiocesarmods.caioclimates.Seasons.TemperateFruitSeasonalPhases;
 import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import net.minecraft.block.*;
 import net.minecraft.entity.item.ItemEntity;
@@ -28,19 +27,19 @@ import java.util.function.Supplier;
 //Stage 1 = fruit start growing/appears small and green on tree
 //Stage 2 = green fruit
 //Stage 3 = ripe fruit
-public class CropLeavesBlock extends LeavesBlock implements IGrowable {
+public class TemperateCropLeavesBlock extends LeavesBlock implements IGrowable {
     public static final IntegerProperty AGE = BlockStateProperties.AGE_0_3;
-    private final Supplier<FruitSeasonalPhases> fruitHarvestSeason;
+    private final Supplier<TemperateFruitSeasonalPhases> fruitHarvestSeason;
     private final Supplier<Block> nextStage;
     private final Supplier<Item> fruitItem;
     private final boolean shouldKeepFruit;
 
-    public CropLeavesBlock(Properties builder,
-                           Supplier<FruitSeasonalPhases> fruitHarvestSeason,
-                           Supplier<FruitSeasonalPhases> nextStageSeason,
-                           Supplier<Block> nextStage,
-                           Supplier<Item> fruitItem,
-                           boolean shouldKeepFruit) {
+    public TemperateCropLeavesBlock(Properties builder,
+                                    Supplier<TemperateFruitSeasonalPhases> fruitHarvestSeason,
+                                    Supplier<TemperateFruitSeasonalPhases> nextStageSeason,
+                                    Supplier<Block> nextStage,
+                                    Supplier<Item> fruitItem,
+                                    boolean shouldKeepFruit) {
         super(builder);
         this.setDefaultState(this.getDefaultState().with(AGE, 0));
         this.fruitHarvestSeason = fruitHarvestSeason;
