@@ -1,6 +1,7 @@
 package com.caiocesarmods.caioclimates.block.SeasonalLeaves;
 
 import com.caiocesarmods.caioclimates.Seasons.FruitSeason;
+import com.caiocesarmods.caioclimates.Seasons.Season;
 import net.minecraft.block.*;
 import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -29,16 +30,22 @@ import java.util.function.Supplier;
 //Stage 3 = ripe fruit
 public class CropLeavesBlock extends LeavesBlock implements IGrowable {
     public static final IntegerProperty AGE = BlockStateProperties.AGE_0_3;
-    private final FruitSeason fruitSeason;
+    private final Supplier<Season> fruitHarvestSeason;
     private final Supplier<Block> nextStage;
     private final Supplier<Item> fruitItem;
+    private final boolean shouldKeepFruit;
 
-    public CropLeavesBlock(LeavesBlock.Properties builder, FruitSeason fruitSeason, Supplier<Block> nextStage, Supplier<Item> fruitItem) {
+    public CropLeavesBlock(Properties builder,
+                           Supplier<Season> fruitHarvestSeason,
+                           Supplier<Block> nextStage,
+                           Supplier<Item> fruitItem,
+                           boolean shouldKeepFruit) {
         super(builder);
         this.setDefaultState(this.getDefaultState().with(AGE, 0));
-        this.fruitSeason = fruitSeason;
+        this.fruitHarvestSeason = fruitHarvestSeason;
         this.nextStage = nextStage;
         this.fruitItem = fruitItem;
+        this.shouldKeepFruit = shouldKeepFruit;
     }
 
     public IntegerProperty getAgeProperty() {
@@ -61,6 +68,11 @@ public class CropLeavesBlock extends LeavesBlock implements IGrowable {
         return state.get(this.getAgeProperty()) >= this.getMaxAge();
     }
 
+    private boolean isHarvestSeason(World worldIn) {
+        return Season.getSeason(worldIn.getDayTime())
+                .equalsIgnoreCase(fruitHarvestSeason.get().name());
+    }
+
     @Override
     public boolean ticksRandomly(BlockState state) {
         return true;
@@ -70,36 +82,20 @@ public class CropLeavesBlock extends LeavesBlock implements IGrowable {
     public void randomTick(BlockState state, ServerWorld worldIn, BlockPos pos, Random random) {
         super.randomTick(state, worldIn, pos, random); // keeps leaf decay working
 
-        int age = state.get(AGE);
-
-        if (age < getMaxAge() - 1) {
-            if (fruitSeason.canGrow(worldIn)) {
-                float chance = fruitSeason.getGrowthChance(worldIn);
-
-                if (chance > 0.0F && random.nextInt((int) (20.0F / chance) + 1) == 0) {
-                    worldIn.setBlockState(pos, withAge(state, age + 1), 2);
-                }
-            }
-
-            //If the fruit tree is not on its fruit season, but the fruiting block is < getMaxAge() --> abort and turn into normal leaves.
-            if (!fruitSeason.canGrow(worldIn)) {
-                int distance = state.get(LeavesBlock.DISTANCE);
-                boolean persistent = state.get(LeavesBlock.PERSISTENT);
-
-                BlockState newState = nextStage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
-
-                worldIn.setBlockState(pos, newState, 2);
-            }
-        }
-
-        else if (fruitSeason.isFruitRipeSeason(worldIn)) {
-            if(age == 2) {
-                worldIn.setBlockState(pos, withAge(state, getMaxAge()), 2);
-            }
+        if (!isHarvestSeason(worldIn)) {
             return;
         }
 
-        else if (fruitSeason.isHarvestSeason(worldIn) && age == getMaxAge() && nextStage != null) {
+        int age = state.get(AGE);
+
+        if (age < getMaxAge()) {
+            worldIn.setBlockState(pos, withAge(state, age + 1), 2);
+            return;
+        }
+
+        //Fruiting drop
+        if (age == getMaxAge() && nextStage != null && random.nextInt(35) == 0) {
+
             int distance = state.get(LeavesBlock.DISTANCE);
             boolean persistent = state.get(LeavesBlock.PERSISTENT);
 
@@ -110,7 +106,6 @@ public class CropLeavesBlock extends LeavesBlock implements IGrowable {
             Item item = fruitItem.get();
             ItemEntity itemEntity = new ItemEntity(worldIn, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, item.getDefaultInstance());
             worldIn.addEntity(itemEntity);
-
         }
     }
 
