@@ -37,6 +37,7 @@ public class CropLeavesBlock extends LeavesBlock implements IGrowable {
 
     public CropLeavesBlock(Properties builder,
                            Supplier<FruitSeasonalPhases> fruitHarvestSeason,
+                           Supplier<FruitSeasonalPhases> nextStageSeason,
                            Supplier<Block> nextStage,
                            Supplier<Item> fruitItem,
                            boolean shouldKeepFruit) {
