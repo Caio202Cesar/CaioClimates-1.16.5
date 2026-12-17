@@ -36,7 +36,6 @@ public class TemperateCropLeavesBlock extends LeavesBlock implements IGrowable {
 
     public TemperateCropLeavesBlock(Properties builder,
                                     Supplier<TemperateFruitSeasonalPhases> fruitHarvestSeason,
-                                    Supplier<TemperateFruitSeasonalPhases> nextStageSeason,
                                     Supplier<Block> nextStage,
                                     Supplier<Item> fruitItem,
                                     boolean shouldKeepFruit) {
