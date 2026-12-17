@@ -2,6 +2,7 @@ package com.caiocesarmods.caioclimates.block.SeasonalLeaves;
 
 import com.caiocesarmods.caioclimates.Seasons.FruitSeasonalPhases;
 import com.caiocesarmods.caioclimates.Seasons.Season;
+import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import net.minecraft.block.*;
 import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -68,7 +69,7 @@ public class CropLeavesBlock extends LeavesBlock implements IGrowable {
     }
 
     private boolean isHarvestSeason(World worldIn) {
-        return Season.getSeason(worldIn.getDayTime())
+        return SeasonalPhase.getPhase(worldIn.getDayTime())
                 .equalsIgnoreCase(fruitHarvestSeason.get().name());
     }
 

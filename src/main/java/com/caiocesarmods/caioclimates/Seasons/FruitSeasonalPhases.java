@@ -19,4 +19,6 @@ public enum FruitSeasonalPhases {
     FruitSeasonalPhases(SeasonalPhase ...fruitSeasonalPhases) {
 
     }
+
+
 }
