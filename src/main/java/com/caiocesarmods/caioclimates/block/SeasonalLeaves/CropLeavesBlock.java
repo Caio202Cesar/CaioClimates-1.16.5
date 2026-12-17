@@ -103,9 +103,19 @@ public class CropLeavesBlock extends LeavesBlock implements IGrowable {
 
             worldIn.setBlockState(pos, newState, 2);
 
-            Item item = fruitItem.get();
-            ItemEntity itemEntity = new ItemEntity(worldIn, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, item.getDefaultInstance());
-            worldIn.addEntity(itemEntity);
+            if (!shouldKeepFruit) {
+                Item item = fruitItem.get();
+
+                ItemEntity itemEntity = new ItemEntity(
+                        worldIn,
+                        pos.getX() + 0.5,
+                        pos.getY() + 1,
+                        pos.getZ() + 0.5,
+                        item.getDefaultInstance()
+                );
+
+                worldIn.addEntity(itemEntity);
+            }
         }
     }
 
