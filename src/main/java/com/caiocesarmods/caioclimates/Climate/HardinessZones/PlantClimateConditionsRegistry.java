@@ -79,6 +79,18 @@ public class PlantClimateConditionsRegistry {
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "cinnamon_sapling"),
                 10, 12, 11,0.8F, 1F, SummerHeat.HOT, SummerHeat.VERY_HOT, SummerHeat.HOT,
                 Biome.RainType.NONE);
+        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "crape_myrtle_red_sapling"),
+                5, 12, 7,0.0F, 1F, SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
+                null);
+        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "crape_myrtle_purple_sapling"),
+                5, 12, 7,0.0F, 1F, SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
+                null);
+        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "crape_myrtle_white_sapling"),
+                5, 12, 7,0.0F, 1F, SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
+                null);
+        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "crape_myrtle_pink_sapling"),
+                5, 12, 7,0.0F, 1F, SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
+                null);
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "pohutukawa_sapling"),
                 9, 12, 10,0.0F, 1F, SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.HOT,
                 null, DroughtPattern.ARID);
