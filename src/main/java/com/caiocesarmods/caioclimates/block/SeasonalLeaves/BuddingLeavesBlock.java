@@ -26,22 +26,26 @@ public class BuddingLeavesBlock extends LeavesBlock implements IGrowable {
     private final Supplier<Block> nextStage;
     private final Supplier<Block> frostDamage;
     private final BiPredicate<ServerWorld, BlockPos> floweringCondition;
-    private final BiPredicate<ServerWorld, BlockPos> winterDamageTemp;
+    private final BiPredicate<ServerWorld, BlockPos> winterDamageZone;
 
     public BuddingLeavesBlock(LeavesBlock.Properties builder, Supplier<Block> nextStage, Supplier<Block> frostDamage,
                               BiPredicate<ServerWorld, BlockPos> floweringCondition,
-                              BiPredicate<ServerWorld, BlockPos> winterDamageTemp) {
+                              BiPredicate<ServerWorld, BlockPos> winterDamageZone) {
         super(builder);
         this.setDefaultState(this.getDefaultState().with(AGE, 0));
         this.nextStage = nextStage;
         this.frostDamage = frostDamage;
         this.floweringCondition = floweringCondition;
-        this.winterDamageTemp = winterDamageTemp;
+        this.winterDamageZone = winterDamageZone;
 
     }
 
     private boolean isClimateSuitable(ServerWorld world, BlockPos pos) {
         return floweringCondition == null || floweringCondition.test(world, pos);
+    }
+
+    private boolean doesWinterCauseFrostDamage(ServerWorld world, BlockPos pos) {
+        return winterDamageZone.test(world, pos);
     }
 
     public IntegerProperty getAgeProperty() {
@@ -93,7 +97,7 @@ public class BuddingLeavesBlock extends LeavesBlock implements IGrowable {
 
         String currentSeason = Season.getSeason(worldIn.getDayTime());
 
-        if (frostDamage != null && "WINTER".equals(currentSeason)) {
+        if (frostDamage != null && "WINTER".equals(currentSeason) && doesWinterCauseFrostDamage(worldIn, pos)) {
 
             int distance = state.get(LeavesBlock.DISTANCE);
             boolean persistent = state.get(LeavesBlock.PERSISTENT);
