@@ -1,5 +1,7 @@
 package com.caiocesarmods.caioclimates.block.SeasonalLeaves;
 
+import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
+import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeatHelper;
 import com.caiocesarmods.caioclimates.Seasons.Season;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -73,18 +75,22 @@ public class BuddingLeavesBlock extends LeavesBlock implements IGrowable {
         return true;
     }
 
+    private static boolean isSummerColdBurning(World world, BlockPos pos) {
+        SummerHeat heat = SummerHeat.fromTemperature(SummerHeatHelper.get(world, pos));
+        return heat == SummerHeat.ICY || heat == SummerHeat.TUNDRA_COLD;
+    }
+
     @Override
     public void randomTick(BlockState state, ServerWorld worldIn, BlockPos pos, Random random) {
         super.randomTick(state, worldIn, pos, random); // keeps leaf decay working
 
         int age = state.get(AGE);
+        int distance = state.get(LeavesBlock.DISTANCE);
+        boolean persistent = state.get(LeavesBlock.PERSISTENT);
 
         if (nextStage != null) {
             if (!isClimateSuitable(worldIn, pos) && age == 0 && random.nextInt(55) == 0 ||
                     isMaxAge(state) && random.nextInt(255) == 0) {
-
-                int distance = state.get(LeavesBlock.DISTANCE);
-                boolean persistent = state.get(LeavesBlock.PERSISTENT);
 
                 BlockState newState = nextStage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
@@ -97,10 +103,9 @@ public class BuddingLeavesBlock extends LeavesBlock implements IGrowable {
 
         String currentSeason = Season.getSeason(worldIn.getDayTime());
 
-        if (frostDamage != null && "WINTER".equals(currentSeason) && doesWinterCauseFrostDamage(worldIn, pos)) {
-
-            int distance = state.get(LeavesBlock.DISTANCE);
-            boolean persistent = state.get(LeavesBlock.PERSISTENT);
+        if (frostDamage != null && ("WINTER".equals(currentSeason) &&
+                doesWinterCauseFrostDamage(worldIn, pos) || doesWinterCauseFrostDamage(worldIn, pos))
+                && random.nextInt(15) == 0) {
 
             BlockState newState = frostDamage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 

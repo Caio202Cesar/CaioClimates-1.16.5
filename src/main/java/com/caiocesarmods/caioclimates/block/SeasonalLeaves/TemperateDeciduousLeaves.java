@@ -1,5 +1,7 @@
 package com.caiocesarmods.caioclimates.block.SeasonalLeaves;
 
+import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
+import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeatHelper;
 import com.caiocesarmods.caioclimates.Seasons.Season;
 import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import net.minecraft.block.Block;
@@ -8,6 +10,7 @@ import net.minecraft.block.LeavesBlock;
 import net.minecraft.util.Direction;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockReader;
+import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.common.IForgeShearable;
@@ -56,12 +59,11 @@ public class TemperateDeciduousLeaves  extends LeavesBlock implements IForgeShea
         int distance = state.get(LeavesBlock.DISTANCE);
         boolean persistent = state.get(LeavesBlock.PERSISTENT);
 
-        //Subtropical biomes
         if (fallStage != null) {
             //Zone 10
             if (temp > 0.85F && temp < 0.89F) {
                 if (("LATE_FALL".equals(currentPhase) && random.nextInt(65) == 0)
-                        || ("WINTER".equals(currentPhase) && random.nextInt(25) == 0)) {
+                        || ("WINTER".equals(currentSeason) && random.nextInt(25) == 0)) {
 
                     BlockState newState = fallStage.get().getDefaultState()
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
@@ -73,7 +75,7 @@ public class TemperateDeciduousLeaves  extends LeavesBlock implements IForgeShea
             //Zone 9
             if (temp > 0.8F && temp < 0.84F) {
                 if (("LATE_FALL".equals(currentPhase) && random.nextInt(45) == 0)
-                        || ("WINTER".equals(currentPhase) && random.nextInt(15) == 0)) {
+                        || ("WINTER".equals(currentSeason) && random.nextInt(15) == 0)) {
 
                     BlockState newState = fallStage.get().getDefaultState()
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
@@ -84,9 +86,9 @@ public class TemperateDeciduousLeaves  extends LeavesBlock implements IForgeShea
 
             //Zone 8
             if (temp > 0.75F && temp < 0.84F) {
-                if (("MID_FALL".equals(currentPhase) && random.nextInt(75) == 0)
+                if (("MID_FALL".equals(currentPhase) && random.nextInt(55) == 0)
                         || ("LATE_FALL".equals(currentPhase) && random.nextInt(35) == 0)
-                        || ("WINTER".equals(currentPhase) && random.nextInt(5) == 0)) {
+                        || ("WINTER".equals(currentSeason) && random.nextInt(5) == 0)) {
 
                     BlockState newState = fallStage.get().getDefaultState()
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
@@ -94,6 +96,69 @@ public class TemperateDeciduousLeaves  extends LeavesBlock implements IForgeShea
                     worldIn.setBlockState(pos, newState, 2);
                 }
             }
+
+            //Zone 7-6
+            if (temp > 0.65F && temp < 0.74F) {
+                if (("EARLY_FALL".equals(currentPhase) && random.nextInt(55) == 0)
+                        || ("MID_FALL".equals(currentPhase) && random.nextInt(35) == 0)
+                        || ("LATE_FALL".equals(currentPhase) && random.nextInt(15) == 0)
+                        || ("WINTER".equals(currentSeason) && random.nextInt(5) == 0)) {
+
+                    BlockState newState = fallStage.get().getDefaultState()
+                            .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+
+                    worldIn.setBlockState(pos, newState, 2);
+                }
+            }
+
+            //Zone 6-5
+            if (temp > 0.5F && temp < 0.64F) {
+                if (("EARLY_FALL".equals(currentPhase) && random.nextInt(35) == 0)
+                        || ("MID_FALL".equals(currentPhase) && random.nextInt(25) == 0)
+                        || ("LATE_FALL".equals(currentPhase) && random.nextInt(5) == 0)
+                        || ("WINTER".equals(currentSeason) && random.nextInt(2) == 0)) {
+
+                    BlockState newState = fallStage.get().getDefaultState()
+                            .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+
+                    worldIn.setBlockState(pos, newState, 2);
+                }
+            }
+
+            //Zone 4
+            if (temp > 0.4F && temp < 0.49F) {
+                if (("EARLY_FALL".equals(currentPhase) && random.nextInt(15) == 0)
+                        || ("MID_FALL".equals(currentPhase) && random.nextInt(5) == 0)
+                        || (("LATE_FALL".equals(currentPhase) || "WINTER".equals(currentSeason))
+                        && random.nextInt(2) == 0)) {
+
+                    BlockState newState = fallStage.get().getDefaultState()
+                            .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+
+                    worldIn.setBlockState(pos, newState, 2);
+                }
+            }
+
+            //Zone boreal
+            if (temp > 0.39F) {
+                if (("FALL".equals(currentSeason) && random.nextInt(5) == 0)
+                        || ("WINTER".equals(currentSeason) && random.nextInt(2) == 0)) {
+
+                    BlockState newState = fallStage.get().getDefaultState()
+                            .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+
+                    worldIn.setBlockState(pos, newState, 2);
+                }
+            }
+        }
+
+        if (frostDamage != null && "WINTER".equals(currentSeason)
+                && doesWinterCauseFrostDamage(worldIn, pos) && random.nextInt(15) == 0) {
+
+            BlockState newState = frostDamage.get().getDefaultState()
+                    .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+
+            worldIn.setBlockState(pos, newState, 2);
         }
     }
 
