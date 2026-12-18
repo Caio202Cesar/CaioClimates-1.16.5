@@ -1,8 +1,6 @@
 package com.caiocesarmods.caioclimates.block.SeasonalLeaves;
 
 import com.caiocesarmods.caioclimates.Seasons.Season;
-import com.caiocesarmods.caioclimates.Seasons.TemperateFruitSeasonalPhases;
-import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import net.minecraft.block.*;
 import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -219,6 +217,8 @@ public class TemperateCropLeavesBlock extends LeavesBlock implements IGrowable {
                     worldIn.addEntity(itemEntity);
                 }
             }
+
+            //Spring = nothing happens
         }
     }
 
@@ -265,11 +265,7 @@ public class TemperateCropLeavesBlock extends LeavesBlock implements IGrowable {
 
     @Override
     public boolean canGrow(IBlockReader worldIn, BlockPos pos, BlockState state, boolean isClient) {
-        if (isClient || !(worldIn instanceof World)) {
-            return false;
-        }
-
-        return isHarvestSeason((World) worldIn) && !isMaxAge(state);
+        return worldIn instanceof ServerWorld && !isMaxAge(state);
     }
 
     @Override
@@ -279,17 +275,7 @@ public class TemperateCropLeavesBlock extends LeavesBlock implements IGrowable {
 
     @Override
     public void grow(ServerWorld worldIn, Random rand, BlockPos pos, BlockState state) {
-        if (!isHarvestSeason(worldIn)) {
-                return;}
-
-        int i = this.getAge(state) + this.getBonemealAgeIncrease(worldIn);
-        int j = this.getMaxAge();
-
-        if (i > j) {
-            i = j;
-        }
-
-            worldIn.setBlockState(pos, this.withAge(state, i), 2);
+        this.grow(worldIn, pos, state);
     }
 }
 
