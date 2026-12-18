@@ -1,5 +1,6 @@
 package com.caiocesarmods.caioclimates.block.SeasonalLeaves;
 
+import com.caiocesarmods.caioclimates.Seasons.Season;
 import com.caiocesarmods.caioclimates.Seasons.TemperateFruitSeasonalPhases;
 import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import net.minecraft.block.*;
@@ -18,6 +19,7 @@ import net.minecraft.util.math.BlockRayTraceResult;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.IBlockReader;
 import net.minecraft.world.World;
+import net.minecraft.world.biome.Biome;
 import net.minecraft.world.server.ServerWorld;
 
 import java.util.Random;
@@ -29,19 +31,16 @@ import java.util.function.Supplier;
 //Stage 3 = ripe fruit
 public class TemperateCropLeavesBlock extends LeavesBlock implements IGrowable {
     public static final IntegerProperty AGE = BlockStateProperties.AGE_0_3;
-    private final Supplier<TemperateFruitSeasonalPhases> fruitHarvestSeason;
     private final Supplier<Block> nextStage;
     private final Supplier<Item> fruitItem;
     private final boolean shouldKeepFruit;
 
     public TemperateCropLeavesBlock(Properties builder,
-                                    Supplier<TemperateFruitSeasonalPhases> fruitHarvestSeason,
                                     Supplier<Block> nextStage,
                                     Supplier<Item> fruitItem,
                                     boolean shouldKeepFruit) {
         super(builder);
         this.setDefaultState(this.getDefaultState().with(AGE, 0));
-        this.fruitHarvestSeason = fruitHarvestSeason;
         this.nextStage = nextStage;
         this.fruitItem = fruitItem;
         this.shouldKeepFruit = shouldKeepFruit;
@@ -67,14 +66,6 @@ public class TemperateCropLeavesBlock extends LeavesBlock implements IGrowable {
         return state.get(this.getAgeProperty()) >= this.getMaxAge();
     }
 
-    private boolean isHarvestSeason(World worldIn) {
-        String currentPhase = SeasonalPhase.getPhase(worldIn.getDayTime());
-
-        return fruitHarvestSeason.get().contains(
-                SeasonalPhase.valueOf(currentPhase)
-        );
-    }
-
     @Override
     public boolean ticksRandomly(BlockState state) {
         return true;
@@ -87,37 +78,146 @@ public class TemperateCropLeavesBlock extends LeavesBlock implements IGrowable {
         int distance = state.get(LeavesBlock.DISTANCE);
         boolean persistent = state.get(LeavesBlock.PERSISTENT);
 
-        if (!isHarvestSeason(worldIn) && !isMaxAge(state)) {
+        String currentSeason = Season.getSeason(worldIn.getDayTime());
 
-            BlockState newState = nextStage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
-            worldIn.setBlockState(pos, newState, 2);
-        }
+        Biome biome = worldIn.getBiome(pos);
+        float temp = biome.getTemperature(pos);
 
         int age = state.get(AGE);
 
-        if (age < getMaxAge()) {
+        //Summer
+        if (age < getMaxAge() && "SUMMER".equals(currentSeason)) {
             worldIn.setBlockState(pos, withAge(state, age + 1), 2);
             return;
         }
 
-        //Fruiting drop
-        if (age == getMaxAge() && nextStage != null && random.nextInt(35) == 0) {
+        //Fall
+        if ("FALL".equals(currentSeason)) {
+            if (age < getMaxAge()) {
 
-            BlockState newState = nextStage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
-            worldIn.setBlockState(pos, newState, 2);
+                worldIn.setBlockState(pos, withAge(state, age + 1), 2);
+                return;
 
-            if (!shouldKeepFruit) {
-                Item item = fruitItem.get();
+            } else if (age == getMaxAge()) {
+                if (nextStage != null) {
+                    if (temp < 0.89F && random.nextInt(45) == 0) {
 
-                ItemEntity itemEntity = new ItemEntity(
-                        worldIn,
-                        pos.getX() + 0.5,
-                        pos.getY() + 1,
-                        pos.getZ() + 0.5,
-                        item.getDefaultInstance()
-                );
+                        BlockState newState = nextStage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance)
+                                .with(LeavesBlock.PERSISTENT, persistent);
 
-                worldIn.addEntity(itemEntity);
+                        worldIn.setBlockState(pos, newState, 2);
+
+                        if (!shouldKeepFruit) {
+                            Item item = fruitItem.get();
+
+                            ItemEntity itemEntity = new ItemEntity(
+                                    worldIn,
+                                    pos.getX() + 0.5,
+                                    pos.getY() + 1,
+                                    pos.getZ() + 0.5,
+                                    item.getDefaultInstance()
+                            );
+
+                            worldIn.addEntity(itemEntity);
+                        }
+                    } else if (temp < 0.79F && random.nextInt(25) == 0) {
+
+                        BlockState newState = nextStage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance)
+                                .with(LeavesBlock.PERSISTENT, persistent);
+
+                        worldIn.setBlockState(pos, newState, 2);
+
+                        if (!shouldKeepFruit) {
+                            Item item = fruitItem.get();
+
+                            ItemEntity itemEntity = new ItemEntity(
+                                    worldIn,
+                                    pos.getX() + 0.5,
+                                    pos.getY() + 1,
+                                    pos.getZ() + 0.5,
+                                    item.getDefaultInstance()
+                            );
+
+                            worldIn.addEntity(itemEntity);
+                        }
+                    } else if (temp < 0.69F && random.nextInt(15) == 0) {
+
+                        BlockState newState = nextStage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance)
+                                .with(LeavesBlock.PERSISTENT, persistent);
+
+                        worldIn.setBlockState(pos, newState, 2);
+
+                        if (!shouldKeepFruit) {
+                            Item item = fruitItem.get();
+
+                            ItemEntity itemEntity = new ItemEntity(
+                                    worldIn,
+                                    pos.getX() + 0.5,
+                                    pos.getY() + 1,
+                                    pos.getZ() + 0.5,
+                                    item.getDefaultInstance()
+                            );
+
+                            worldIn.addEntity(itemEntity);
+                        }
+                    }
+
+                    else if (temp < 0.49F && random.nextInt(5) == 0) {
+
+                        BlockState newState = nextStage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance)
+                                .with(LeavesBlock.PERSISTENT, persistent);
+
+                        worldIn.setBlockState(pos, newState, 2);
+
+                        if (!shouldKeepFruit) {
+                            Item item = fruitItem.get();
+
+                            ItemEntity itemEntity = new ItemEntity(
+                                    worldIn,
+                                    pos.getX() + 0.5,
+                                    pos.getY() + 1,
+                                    pos.getZ() + 0.5,
+                                    item.getDefaultInstance()
+                            );
+
+                            worldIn.addEntity(itemEntity);
+                        }
+                    }
+                }
+            }
+        }
+
+        //Winter
+        if ("WINTER".equals(currentSeason) && nextStage != null && random.nextInt(2) == 0) {
+            if (age < getMaxAge()) {
+
+                BlockState newState = nextStage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance)
+                        .with(LeavesBlock.PERSISTENT, persistent);
+
+                worldIn.setBlockState(pos, newState, 2);
+
+            }
+
+            else if (age == getMaxAge()) {
+
+                BlockState newState = nextStage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance)
+                        .with(LeavesBlock.PERSISTENT, persistent);
+
+                worldIn.setBlockState(pos, newState, 2);
+
+                if (!shouldKeepFruit) {
+                    Item item = fruitItem.get();
+
+                    ItemEntity itemEntity = new ItemEntity(
+                            worldIn,
+                            pos.getX() + 0.5,
+                            pos.getY() + 1,
+                            pos.getZ() + 0.5,
+                            item.getDefaultInstance()
+                    );
+
+                    worldIn.addEntity(itemEntity);
+                }
             }
         }
     }
