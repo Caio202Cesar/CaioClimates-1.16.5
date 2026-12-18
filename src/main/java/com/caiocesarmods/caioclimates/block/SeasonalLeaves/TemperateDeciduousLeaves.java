@@ -36,6 +36,11 @@ public class TemperateDeciduousLeaves  extends LeavesBlock implements IForgeShea
         return winterDamageZone.test(world, pos);
     }
 
+    private static boolean isSummerColdBurning(World world, BlockPos pos) {
+        SummerHeat heat = SummerHeat.fromTemperature(SummerHeatHelper.get(world, pos));
+        return heat == SummerHeat.ICY;
+    }
+
     public boolean ticksRandomly(BlockState state) {
         return true;
     }
@@ -152,11 +157,11 @@ public class TemperateDeciduousLeaves  extends LeavesBlock implements IForgeShea
             }
         }
 
-        if (frostDamage != null && "WINTER".equals(currentSeason)
-                && doesWinterCauseFrostDamage(worldIn, pos) && random.nextInt(15) == 0) {
+        if (frostDamage != null && ("WINTER".equals(currentSeason) &&
+                doesWinterCauseFrostDamage(worldIn, pos) || isSummerColdBurning(worldIn, pos))
+                && random.nextInt(15) == 0) {
 
-            BlockState newState = frostDamage.get().getDefaultState()
-                    .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+            BlockState newState = frostDamage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
             worldIn.setBlockState(pos, newState, 2);
         }
