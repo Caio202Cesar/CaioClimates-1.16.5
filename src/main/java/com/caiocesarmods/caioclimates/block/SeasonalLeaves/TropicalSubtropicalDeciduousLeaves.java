@@ -2,6 +2,8 @@ package com.caiocesarmods.caioclimates.block.SeasonalLeaves;
 
 import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPattern;
 import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPatternRegistry;
+import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
+import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeatHelper;
 import com.caiocesarmods.caioclimates.Seasons.Season;
 import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import net.minecraft.block.Block;
@@ -10,21 +12,38 @@ import net.minecraft.block.LeavesBlock;
 import net.minecraft.util.Direction;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockReader;
+import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.common.IForgeShearable;
 
 import java.util.Random;
+import java.util.function.BiPredicate;
 import java.util.function.Supplier;
 
 public class TropicalSubtropicalDeciduousLeaves extends LeavesBlock implements IForgeShearable {
     private final Supplier<Block> nextStage;
+    private final Supplier<Block> frostDamage;
+    private final BiPredicate<ServerWorld, BlockPos> winterDamageZone;
 
-    public TropicalSubtropicalDeciduousLeaves(Properties properties, Supplier<Block> nextStage) {
+    public TropicalSubtropicalDeciduousLeaves(Properties properties,
+                                              Supplier<Block> nextStage,
+                                              Supplier<Block> frostDamage,
+                                              BiPredicate<ServerWorld, BlockPos> winterDamageZone) {
         super(properties);
         this.nextStage = nextStage;
+        this.frostDamage = frostDamage;
+        this.winterDamageZone = winterDamageZone;
     }
 
+    private boolean doesWinterCauseFrostDamage(ServerWorld world, BlockPos pos) {
+        return winterDamageZone.test(world, pos);
+    }
+
+    private static boolean isSummerColdBurning(World world, BlockPos pos) {
+        SummerHeat heat = SummerHeat.fromTemperature(SummerHeatHelper.get(world, pos));
+        return heat == SummerHeat.ICY || heat == SummerHeat.TUNDRA_COLD || heat == SummerHeat.COOLER;
+    }
 
     public boolean ticksRandomly(BlockState state) {
         return true;
@@ -81,6 +100,16 @@ public class TropicalSubtropicalDeciduousLeaves extends LeavesBlock implements I
 
                 worldIn.setBlockState(pos, newState, 2);
             }
+        }
+
+        //Frost Damage
+        if (frostDamage != null && ("WINTER".equals(currentSeason) &&
+                doesWinterCauseFrostDamage(worldIn, pos) || isSummerColdBurning(worldIn, pos))
+                && random.nextInt(15) == 0) {
+
+            BlockState newState = frostDamage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+
+            worldIn.setBlockState(pos, newState, 2);
         }
     }
 
