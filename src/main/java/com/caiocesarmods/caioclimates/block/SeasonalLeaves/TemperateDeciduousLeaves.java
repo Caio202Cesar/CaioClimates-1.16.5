@@ -167,7 +167,6 @@ public class TemperateDeciduousLeaves  extends LeavesBlock implements IForgeShea
         }
     }
 
-
     public int getFlammability(BlockState state, IBlockReader world, BlockPos pos, Direction face) {
         return 90;
     }
