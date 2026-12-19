@@ -37,7 +37,7 @@ public class ModBlocks {
                     .hardnessAndResistance(0.2F).tickRandomly().notSolid().sound(SoundType.PLANT)
                     .harvestTool(ToolType.HOE),
                     () -> Blocks.BIRCH_LEAVES,
-                    ModBlocks.SCORCHED_SMALL_BROAD_LEAVES,
+                    ModBlocks.DEAD_BRANCHES,
                     (world, pos) -> HardinessZones.getZone(world, pos) < 2));
 
     public static final RegistryObject<Block> OAK_FALL_LEAVES = registerBlock("oak_fall_leaves",
@@ -48,7 +48,7 @@ public class ModBlocks {
                     .hardnessAndResistance(0.2F).tickRandomly().notSolid().sound(SoundType.PLANT)
                     .harvestTool(ToolType.HOE),
                     () -> Blocks.OAK_LEAVES,
-                    ModBlocks.SCORCHED_LARGE_BROAD_LEAVES,
+                    ModBlocks.DEAD_BRANCHES,
                     (world, pos) -> HardinessZones.getZone(world, pos) < 3));
 
     public static final RegistryObject<Block> DARK_OAK_FALL_LEAVES = registerBlock("dark_oak_fall_leaves",
@@ -59,7 +59,7 @@ public class ModBlocks {
                     .hardnessAndResistance(0.2F).tickRandomly().notSolid().sound(SoundType.PLANT)
                     .harvestTool(ToolType.HOE),
                     () -> Blocks.DARK_OAK_LEAVES,
-                    ModBlocks.SCORCHED_LARGE_BROAD_LEAVES,
+                    ModBlocks.DEAD_BRANCHES,
                     (world, pos) -> HardinessZones.getZone(world, pos) < 3));
 
     public static final RegistryObject<Block> ACACIA_BRANCHES = registerBlock("acacia_branches",
