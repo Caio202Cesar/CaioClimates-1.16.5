@@ -40,9 +40,12 @@ public class ModBlocks {
             () -> new OakFallLeaves(AbstractBlock.Properties.create(Material.LEAVES).hardnessAndResistance(0.2F).tickRandomly()
                     .notSolid().sound(SoundType.PLANT).harvestTool(ToolType.HOE), ModBlocks.OAK_BRANCHES));
     public static final RegistryObject<Block> OAK_BRANCHES = registerBlock("oak_branches",
-            () -> new OakWinterBranches(AbstractBlock.Properties.create(Material.LEAVES)
+            () -> new TemperateDeciduousBranches(AbstractBlock.Properties.create(Material.LEAVES)
                     .hardnessAndResistance(0.2F).tickRandomly().notSolid().sound(SoundType.PLANT)
-                    .harvestTool(ToolType.HOE), Blocks.OAK_LEAVES));
+                    .harvestTool(ToolType.HOE),
+                    Blocks.OAK_LEAVES,
+                    ,
+            ));
 
     public static final RegistryObject<Block> DARK_OAK_FALL_LEAVES = registerBlock("dark_oak_fall_leaves",
             () -> new DarkOakFallLeaves(AbstractBlock.Properties.create(Material.LEAVES).hardnessAndResistance(0.2F).tickRandomly()

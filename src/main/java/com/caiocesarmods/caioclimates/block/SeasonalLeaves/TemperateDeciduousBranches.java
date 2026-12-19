@@ -66,9 +66,37 @@ public class TemperateDeciduousBranches extends LeavesBlock implements IForgeShe
         boolean persistent = state.get(LeavesBlock.PERSISTENT);
 
         if (springStage != null) {
-            //Zone 10 - 6
-            if (temp > 0.6F && temp < 0.89F) {
-                if ("SPRING".equals(currentSeason) && random.nextInt(25) == 0) {
+            //Zone 10 - 9
+            if (temp > 0.8F && temp < 0.89F) {
+                if (("SPRING".equals(currentSeason) && random.nextInt(25) == 0)
+                        || ("SUMMER".equals(currentSeason) && random.nextInt(2) == 0)
+                        || ("EARLY_FALL".equals(currentPhase) && random.nextInt(2) == 0)
+                        || ("MID_FALL".equals(currentPhase) && random.nextInt(2) == 0)) {
+
+                    BlockState newState = springStage.get().getDefaultState()
+                            .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+
+                    worldIn.setBlockState(pos, newState, 2);
+                }
+            }
+
+            //Zone 8
+            if (temp > 0.75F && temp < 0.79F) {
+                if (("SPRING".equals(currentSeason) && random.nextInt(25) == 0)
+                        || ("SUMMER".equals(currentSeason) && random.nextInt(2) == 0)
+                || ("EARLY_FALL".equals(currentPhase) && random.nextInt(2) == 0)) {
+
+                    BlockState newState = springStage.get().getDefaultState()
+                            .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+
+                    worldIn.setBlockState(pos, newState, 2);
+                }
+            }
+
+            //Zone 7 - 6
+            if (temp > 0.6F && temp < 0.74F) {
+                if (("SPRING".equals(currentSeason) && random.nextInt(25) == 0)
+                        || ("SUMMER".equals(currentSeason) && random.nextInt(2) == 0)) {
 
                     BlockState newState = springStage.get().getDefaultState()
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
