@@ -145,7 +145,7 @@ public class TemperateDeciduousLeaves  extends LeavesBlock implements IForgeShea
             }
 
             //Zone boreal
-            if (temp > 0.39F) {
+            if (temp < 0.39F) {
                 if (("FALL".equals(currentSeason) && random.nextInt(5) == 0)
                         || ("WINTER".equals(currentSeason) && random.nextInt(2) == 0)) {
 
