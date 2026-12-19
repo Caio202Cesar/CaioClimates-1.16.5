@@ -1,6 +1,7 @@
 package com.caiocesarmods.caioclimates.block;
 
 import com.caiocesarmods.caioclimates.CaioClimates;
+import com.caiocesarmods.caioclimates.Climate.HardinessZones.HardinessZones;
 import com.caiocesarmods.caioclimates.block.BurntBlocks.CharredBranches;
 import com.caiocesarmods.caioclimates.block.BurntBlocks.CharredLog;
 import com.caiocesarmods.caioclimates.block.Saplings.BambooTreeSapling;
@@ -32,9 +33,12 @@ public class ModBlocks {
             () -> new BirchFallLeaves(AbstractBlock.Properties.create(Material.LEAVES).hardnessAndResistance(0.2F).tickRandomly()
                     .notSolid().sound(SoundType.PLANT).harvestTool(ToolType.HOE), ModBlocks.BIRCH_BRANCHES));
     public static final RegistryObject<Block> BIRCH_BRANCHES = registerBlock("birch_branches",
-                    () -> new BirchWinterBranches(AbstractBlock.Properties.create(Material.LEAVES)
-                            .hardnessAndResistance(0.2F).tickRandomly().notSolid().sound(SoundType.PLANT)
-                            .harvestTool(ToolType.HOE), Blocks.BIRCH_LEAVES));
+            () -> new TemperateDeciduousBranches(AbstractBlock.Properties.create(Material.LEAVES)
+                    .hardnessAndResistance(0.2F).tickRandomly().notSolid().sound(SoundType.PLANT)
+                    .harvestTool(ToolType.HOE),
+                    () -> Blocks.BIRCH_LEAVES,
+                    ModBlocks.SCORCHED_SMALL_BROAD_LEAVES,
+                    (world, pos) -> HardinessZones.getZone(world, pos) < 2));
 
     public static final RegistryObject<Block> OAK_FALL_LEAVES = registerBlock("oak_fall_leaves",
             () -> new OakFallLeaves(AbstractBlock.Properties.create(Material.LEAVES).hardnessAndResistance(0.2F).tickRandomly()
@@ -43,17 +47,20 @@ public class ModBlocks {
             () -> new TemperateDeciduousBranches(AbstractBlock.Properties.create(Material.LEAVES)
                     .hardnessAndResistance(0.2F).tickRandomly().notSolid().sound(SoundType.PLANT)
                     .harvestTool(ToolType.HOE),
-                    Blocks.OAK_LEAVES,
-                    ,
-            ));
+                    () -> Blocks.OAK_LEAVES,
+                    ModBlocks.SCORCHED_LARGE_BROAD_LEAVES,
+                    (world, pos) -> HardinessZones.getZone(world, pos) < 3));
 
     public static final RegistryObject<Block> DARK_OAK_FALL_LEAVES = registerBlock("dark_oak_fall_leaves",
             () -> new DarkOakFallLeaves(AbstractBlock.Properties.create(Material.LEAVES).hardnessAndResistance(0.2F).tickRandomly()
                     .notSolid().sound(SoundType.PLANT).harvestTool(ToolType.HOE), ModBlocks.DARK_OAK_BRANCHES));
     public static final RegistryObject<Block> DARK_OAK_BRANCHES = registerBlock("dark_oak_branches",
-            () -> new DarkOakWinterBranches(AbstractBlock.Properties.create(Material.LEAVES)
+            () -> new TemperateDeciduousBranches(AbstractBlock.Properties.create(Material.LEAVES)
                     .hardnessAndResistance(0.2F).tickRandomly().notSolid().sound(SoundType.PLANT)
-                    .harvestTool(ToolType.HOE), Blocks.DARK_OAK_LEAVES));
+                    .harvestTool(ToolType.HOE),
+                    () -> Blocks.DARK_OAK_LEAVES,
+                    ModBlocks.SCORCHED_LARGE_BROAD_LEAVES,
+                    (world, pos) -> HardinessZones.getZone(world, pos) < 3));
 
     public static final RegistryObject<Block> ACACIA_BRANCHES = registerBlock("acacia_branches",
             () -> new AcaciaBranches(AbstractBlock.Properties.create(Material.LEAVES)
