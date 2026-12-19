@@ -170,11 +170,11 @@ public class SummerTemperatureSetup {
         SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "ginkgo_forest"), 0.89F);
         SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "giant_ginkgo_forest"), 0.89F);
 
-        SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "mixed_continental_forest"), 0.89F);
+        SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "mixed_continental_forest"), 0.79F);
         //Medicine hat (Steepes based on central asia would have a 0.99F, but a hemiboreal one has milder temperatures)
-        SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "hemiboreal_steppe"), 0.75F);
+        SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "hemiboreal_steppe"), 0.79F);
 
-        SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "japanese_maple_grove"), 0.78F);
+        SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "japanese_maple_grove"), 0.79F);
 
         //Valdivian Temperate Forests are cooler (0.69F) than northern hemisphere based temperate oceanic biomes.
         SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "pewen_coniferous_grove"), 0.77F); //More continental and warmer
