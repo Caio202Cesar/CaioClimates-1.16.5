@@ -46,6 +46,9 @@ public class TropicalSubtropicalDeciduousLeaves extends LeavesBlock implements I
         Biome biome = worldIn.getBiome(pos);
         float temp = biome.getTemperature(pos);
 
+        int distance = state.get(LeavesBlock.DISTANCE);
+        boolean persistent = state.get(LeavesBlock.PERSISTENT);
+
         DroughtPattern pattern = DroughtPatternRegistry.get(biome);
 
         if (pattern == null) {
@@ -58,9 +61,6 @@ public class TropicalSubtropicalDeciduousLeaves extends LeavesBlock implements I
         //Pattern for tropical climates (dry season)
         if (temp > 0.9F && dryness > 0.85F && random.nextFloat() < dryness) {
 
-        int distance = state.get(LeavesBlock.DISTANCE);
-        boolean persistent = state.get(LeavesBlock.PERSISTENT);
-
         BlockState newState = nextStage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
             worldIn.setBlockState(pos, newState, 2);
@@ -70,18 +70,12 @@ public class TropicalSubtropicalDeciduousLeaves extends LeavesBlock implements I
         if (temp < 0.89F) {
             if ("FALL".equals(currentSeason) && nextStage != null && random.nextInt(155) == 0) {
 
-                int distance = state.get(LeavesBlock.DISTANCE);
-                boolean persistent = state.get(LeavesBlock.PERSISTENT);
-
                 BlockState newState = nextStage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
                 worldIn.setBlockState(pos, newState, 2);
             }
 
             if ("WINTER".equals(currentSeason) && nextStage != null && random.nextInt(15) == 0) {
-
-                int distance = state.get(LeavesBlock.DISTANCE);
-                boolean persistent = state.get(LeavesBlock.PERSISTENT);
 
                 BlockState newState = nextStage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
