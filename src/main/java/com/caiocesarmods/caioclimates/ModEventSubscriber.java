@@ -155,7 +155,7 @@ public class ModEventSubscriber {
                 System.out.println("[DEBUG] Overriding temperature for: " + id);
                 event.setClimate(new Biome.Climate(
                         Biome.RainType.RAIN,
-                        0.59f,                          // hardiness zone 5
+                        0.49f,                          // hardiness zone 4
                         Biome.TemperatureModifier.NONE,
                         0.8f
                 ));
