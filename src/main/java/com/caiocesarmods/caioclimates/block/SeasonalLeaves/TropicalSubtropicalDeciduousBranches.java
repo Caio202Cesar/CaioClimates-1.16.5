@@ -71,18 +71,22 @@ public class TropicalSubtropicalDeciduousBranches extends LeavesBlock implements
 
         DroughtPattern pattern = DroughtPatternRegistry.get(biome);
 
-        if (pattern == null) {
-            return;
-        }
-
-        float rainChance = pattern.getRainChance(SeasonalPhase.valueOf(phase));
-
         //Pattern for tropical climates (wet season)
-        if (temp > 0.9F && rainChance > 0.29F && random.nextFloat() < rainChance) {
+        if (temp > 0.9F) {
 
-        BlockState newState = nextStage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+            if (pattern == null) {
+                return;
+            }
 
-            worldIn.setBlockState(pos, newState, 2);
+            float rainChance = pattern.getRainChance(SeasonalPhase.valueOf(phase));
+
+            if (rainChance > 0.29F && random.nextFloat() < rainChance) {
+
+                BlockState newState = nextStage.get().getDefaultState()
+                        .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+
+                worldIn.setBlockState(pos, newState, 2);
+            }
         }
 
         //Pattern for subtropical climates (warmer seasons)
