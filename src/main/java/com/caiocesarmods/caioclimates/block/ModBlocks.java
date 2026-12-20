@@ -2,6 +2,7 @@ package com.caiocesarmods.caioclimates.block;
 
 import com.caiocesarmods.caioclimates.CaioClimates;
 import com.caiocesarmods.caioclimates.Climate.HardinessZones.HardinessZones;
+import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
 import com.caiocesarmods.caioclimates.block.BurntBlocks.CharredBranches;
 import com.caiocesarmods.caioclimates.block.BurntBlocks.CharredLog;
 import com.caiocesarmods.caioclimates.block.Saplings.BambooTreeSapling;
@@ -72,7 +73,10 @@ public class ModBlocks {
                     .hardnessAndResistance(0.2F).tickRandomly().notSolid().sound(SoundType.PLANT)
                     .harvestTool(ToolType.HOE),
                     ModBlocks.SCORCHED_LARGE_BROAD_LEAVES,
-                    ));
+                    (world, pos) -> HardinessZones.getZone(world, pos) < 4,
+                    (world, pos) -> {
+                        SummerHeat heat = SummerHeat.fromTemperature(world.getBiome(pos).getTemperature(pos));
+                        return heat == SummerHeat.SCORCHING || heat == SummerHeat.UNBEARABLE;}));
     public static final RegistryObject<Block> BAMBOO_TREE_SAPLING = registerBlock("bamboo_tree_sapling",
             BambooTreeSapling::new);
 
