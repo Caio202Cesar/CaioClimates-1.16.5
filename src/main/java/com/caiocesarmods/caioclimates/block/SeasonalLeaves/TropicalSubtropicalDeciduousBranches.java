@@ -122,6 +122,6 @@ public class TropicalSubtropicalDeciduousBranches extends LeavesBlock implements
     }
 
     public int getFireSpreadSpeed(BlockState state, IBlockReader world, BlockPos pos, Direction face) {
-        return 100;
+        return 120;
     }
 }

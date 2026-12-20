@@ -45,15 +45,6 @@ public class TemperateDeciduousBranches extends LeavesBlock implements IForgeShe
         return true;
     }
 
-    /**
-     * Performs a random tick on a block.
-     *
-     * @param state
-     * @param worldIn
-     * @param pos
-     * @param random
-     */
-
     @Override
     public void randomTick(BlockState state, ServerWorld worldIn, BlockPos pos, Random random) {
         String currentSeason = Season.getSeason(worldIn.getDayTime());
@@ -141,7 +132,6 @@ public class TemperateDeciduousBranches extends LeavesBlock implements IForgeShe
         }
     }
 
-
     public int getFlammability(BlockState state, IBlockReader world, BlockPos pos, Direction face) {
         return 90;
     }
@@ -149,5 +139,4 @@ public class TemperateDeciduousBranches extends LeavesBlock implements IForgeShe
     public int getFireSpreadSpeed(BlockState state, IBlockReader world, BlockPos pos, Direction face) {
         return 100;
     }
-
 }

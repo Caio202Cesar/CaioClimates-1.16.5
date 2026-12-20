@@ -68,7 +68,11 @@ public class ModBlocks {
                     .harvestTool(ToolType.HOE), Blocks.ACACIA_LEAVES));
 
     public static final RegistryObject<Block> BAMBOO_LEAVES = registerBlock("bamboo_leaves",
-            ModBlocks::createLeavesBlock);
+            () -> new EvergreenLeaves(AbstractBlock.Properties.create(Material.LEAVES)
+                    .hardnessAndResistance(0.2F).tickRandomly().notSolid().sound(SoundType.PLANT)
+                    .harvestTool(ToolType.HOE),
+                    ModBlocks.SCORCHED_LARGE_BROAD_LEAVES,
+                    ));
     public static final RegistryObject<Block> BAMBOO_TREE_SAPLING = registerBlock("bamboo_tree_sapling",
             BambooTreeSapling::new);
 
