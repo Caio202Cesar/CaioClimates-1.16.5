@@ -83,10 +83,13 @@ public class PlantClimateConditions {
             null);
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "banana_sapling"),
                 9, 12, 10,0F, 1F, SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.VERY_HOT,
-    Biome.RainType.NONE);
+                Biome.RainType.NONE);
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "baobab_sapling"),
                 10, 12, 11,0F, 1F, SummerHeat.HOT, SummerHeat.SCORCHING,
-    SummerHeat.VERY_HOT, Biome.RainType.RAIN);
+                SummerHeat.VERY_HOT, Biome.RainType.RAIN);
+        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "beech_sapling"),
+                4, 8, 8,0.4F, 1F, SummerHeat.COOLER, SummerHeat.WARM, SummerHeat.WARM,
+                Biome.RainType.NONE);
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "bismarck_palm_sapling"),
                 9, 12, 10,0F, 1F, SummerHeat.HOT, SummerHeat.SCORCHING, SummerHeat.SCORCHING,
             null);
