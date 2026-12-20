@@ -97,6 +97,7 @@ public class SummerTemperatureSetup {
         SummerTemperatureRegistry.register(new ResourceLocation("minecraft", "eroded_badlands"), 0.9F);
         SummerTemperatureRegistry.register(new ResourceLocation("minecraft", "modified_wooded_badlands_plateau"), 0.9F);
         SummerTemperatureRegistry.register(new ResourceLocation("minecraft", "modified_badlands_plateau"), 0.9F);
+        SummerTemperatureRegistry.register(new ResourceLocation("caiocesarbiomes", "badlands_river"), 0.9F);
 
         /// Caio César's Naturalistic Voyage
         //Hot laurel forest
