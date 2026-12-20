@@ -150,13 +150,18 @@ public class ModEventSubscriber {
             if (namespace.equals("caiocesarbiomes")) return;
             if (namespace.equals("brbiomesmod")) return;
 
-            // skip ALL birch forest variants
+            //ALL birch forest variants
             if (path.contains("birch")) {
-                System.out.println("[DEBUG] Skipping Birch Forest: " + id);
-                return;
+                System.out.println("[DEBUG] Overriding temperature for: " + id);
+                event.setClimate(new Biome.Climate(
+                        Biome.RainType.RAIN,
+                        0.59f,                          // hardiness zone 5
+                        Biome.TemperatureModifier.NONE,
+                        0.8f
+                ));
             }
 
-            else {// If reached, apply override
+            else {
                 System.out.println("[DEBUG] Overriding temperature for: " + id);
                 event.setClimate(new Biome.Climate(
                         Biome.RainType.RAIN,
