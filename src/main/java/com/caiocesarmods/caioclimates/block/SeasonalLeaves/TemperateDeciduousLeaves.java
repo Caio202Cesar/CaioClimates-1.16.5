@@ -7,6 +7,7 @@ import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.LeavesBlock;
+import net.minecraft.item.Item;
 import net.minecraft.util.Direction;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockReader;
@@ -21,8 +22,10 @@ import java.util.function.Supplier;
 
 public class TemperateDeciduousLeaves  extends LeavesBlock implements IForgeShearable {
     private final Supplier<Block> fallStage;
+    private final Supplier<Item> fruitItem;
     private final Supplier<Block> frostDamage;
     private final BiPredicate<ServerWorld, BlockPos> winterDamageZone;
+    private final boolean doesDropFruit;
 
     public TemperateDeciduousLeaves(Properties properties, Supplier<Block> fallStage, Supplier<Block> frostDamage,
                                     BiPredicate<ServerWorld, BlockPos> winterDamageZone) {
