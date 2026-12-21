@@ -20,6 +20,7 @@ import java.util.Random;
 import java.util.function.BiPredicate;
 import java.util.function.Supplier;
 
+//Oaks drop the acorns when pass to next stage
 public class TemperateDeciduousLeaves  extends LeavesBlock implements IForgeShearable {
     private final Supplier<Block> fallStage;
     private final Supplier<Item> fruitItem;
