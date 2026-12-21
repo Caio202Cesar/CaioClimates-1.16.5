@@ -95,76 +95,18 @@ public class TemperateCropLeavesBlock extends LeavesBlock implements IGrowable {
 
             } else if (age == getMaxAge()) {
                 if (nextStage != null) {
-                    if (temp < 0.89F && random.nextInt(45) == 0) {
+                    if ((temp < 0.89F && random.nextInt(45) == 0) //subtropical
+                            || (temp < 0.79F && random.nextInt(25) == 0) //temperate
+                            || (temp < 0.69F && random.nextInt(15) == 0) //continental
+                            || (temp < 0.49F && random.nextInt(5) == 0)) //boreal
+                    {
 
                         BlockState newState = nextStage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance)
                                 .with(LeavesBlock.PERSISTENT, persistent);
 
                         worldIn.setBlockState(pos, newState, 2);
 
-                        if (!shouldKeepFruit) {
-                            Item item = fruitItem.get();
-
-                            ItemEntity itemEntity = new ItemEntity(
-                                    worldIn,
-                                    pos.getX() + 0.5,
-                                    pos.getY() + 1,
-                                    pos.getZ() + 0.5,
-                                    item.getDefaultInstance()
-                            );
-
-                            worldIn.addEntity(itemEntity);
-                        }
-                    } else if (temp < 0.79F && random.nextInt(25) == 0) {
-
-                        BlockState newState = nextStage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance)
-                                .with(LeavesBlock.PERSISTENT, persistent);
-
-                        worldIn.setBlockState(pos, newState, 2);
-
-                        if (!shouldKeepFruit) {
-                            Item item = fruitItem.get();
-
-                            ItemEntity itemEntity = new ItemEntity(
-                                    worldIn,
-                                    pos.getX() + 0.5,
-                                    pos.getY() + 1,
-                                    pos.getZ() + 0.5,
-                                    item.getDefaultInstance()
-                            );
-
-                            worldIn.addEntity(itemEntity);
-                        }
-                    } else if (temp < 0.69F && random.nextInt(15) == 0) {
-
-                        BlockState newState = nextStage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance)
-                                .with(LeavesBlock.PERSISTENT, persistent);
-
-                        worldIn.setBlockState(pos, newState, 2);
-
-                        if (!shouldKeepFruit) {
-                            Item item = fruitItem.get();
-
-                            ItemEntity itemEntity = new ItemEntity(
-                                    worldIn,
-                                    pos.getX() + 0.5,
-                                    pos.getY() + 1,
-                                    pos.getZ() + 0.5,
-                                    item.getDefaultInstance()
-                            );
-
-                            worldIn.addEntity(itemEntity);
-                        }
-                    }
-
-                    else if (temp < 0.49F && random.nextInt(5) == 0) {
-
-                        BlockState newState = nextStage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance)
-                                .with(LeavesBlock.PERSISTENT, persistent);
-
-                        worldIn.setBlockState(pos, newState, 2);
-
-                        if (!shouldKeepFruit) {
+                        if (!shouldKeepFruit && fruitItem != null) {
                             Item item = fruitItem.get();
 
                             ItemEntity itemEntity = new ItemEntity(
