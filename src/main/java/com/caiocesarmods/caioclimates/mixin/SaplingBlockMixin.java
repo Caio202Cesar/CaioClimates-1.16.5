@@ -23,6 +23,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Random;
 
+import static com.caiocesarmods.caioclimates.Climate.HardinessZones.PlantClimateConditions.isProtectedByLeaves;
+
 @Mixin(SaplingBlock.class)
 public abstract class SaplingBlockMixin {
 
@@ -67,32 +69,11 @@ public abstract class SaplingBlockMixin {
             world.setBlockState(pos, Blocks.DEAD_BUSH.getDefaultState());
         }
 
-        if (needsShelteringFromCanopy && !caioClimates_1_16_5$isProtectedByLeaves(world, pos)
+        if (needsShelteringFromCanopy && !isProtectedByLeaves(world, pos)
                 && ("SUMMER".equals(currentSeason) || "WINTER".equals(currentSeason)) && random.nextInt(10) == 0) {
 
             world.setBlockState(pos, Blocks.DEAD_BUSH.getDefaultState());
         }
-    }
-
-    @Unique
-    private boolean caioClimates_1_16_5$isProtectedByLeaves(ServerWorld world, BlockPos pos) {
-
-        BlockPos.Mutable mutable = new BlockPos.Mutable();
-
-        for (int y = pos.getY() + 1; y < world.getHeight(); y++) {
-            mutable.setPos(pos.getX(), y, pos.getZ());
-            BlockState state = world.getBlockState(mutable);
-
-            if (state.getBlock() instanceof LeavesBlock) {
-                return true; // Found canopy → protected
-            }
-
-            if (world.canSeeSky(mutable)) {
-                return false; // Open sky → not protected
-            }
-        }
-
-        return false;
     }
 
     @Inject(

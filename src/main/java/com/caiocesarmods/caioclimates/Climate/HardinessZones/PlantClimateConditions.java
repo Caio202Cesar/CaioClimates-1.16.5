@@ -4,10 +4,14 @@ import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPattern;
 import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPatternRegistry;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeatHelper;
+import com.caiocesarmods.caioclimates.mixin.SaplingBlockMixin;
+import net.minecraft.block.BlockState;
+import net.minecraft.block.LeavesBlock;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
+import net.minecraft.world.server.ServerWorld;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -323,6 +327,26 @@ public class PlantClimateConditions {
         return true;
     }
 
+    public static boolean isProtectedByLeaves(ServerWorld world, BlockPos pos) {
+
+        BlockPos.Mutable mutable = new BlockPos.Mutable();
+
+        for (int y = pos.getY() + 1; y < world.getHeight(); y++) {
+            mutable.setPos(pos.getX(), y, pos.getZ());
+            BlockState state = world.getBlockState(mutable);
+
+            if (state.getBlock() instanceof LeavesBlock) {
+                return true; // Found canopy → protected
+            }
+
+            if (world.canSeeSky(mutable)) {
+                return false; // Open sky → not protected
+            }
+        }
+
+        return false;
+    }
+
     public static String getUnsuitableMessage(ResourceLocation sapling, World world, BlockPos pos) {
         SaplingHardiness range = RANGES.get(sapling);
 
@@ -389,6 +413,11 @@ public class PlantClimateConditions {
 
         if (biomeDownfall < range.getMinDownfall()) {
             return "This biome is too dry for this sapling.";
+        }
+
+        //Canopy sheltering
+        if (doesSaplingNeedCanopySheltering(sapling, world, pos) && !isProtectedByLeaves((ServerWorld) world, pos)) {
+
         }
 
         return null;
