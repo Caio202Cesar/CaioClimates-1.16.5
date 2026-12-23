@@ -197,6 +197,14 @@ public class PlantClimateConditions {
         PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "yellow_mombin_sapling"),
                 10, 12, 11, 0F, 1F, SummerHeat.HOT, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
             null, false, false, DroughtPattern.ARID);
+        PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "yerba_mate_sapling"),
+                9, 10, 10, 0F, 1F, SummerHeat.HOT, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
+                null, true, true, DroughtPattern.ARID,
+                DroughtPattern.SEMI_ARID_WINTER_RAIN, DroughtPattern.SEMI_ARID_SUMMER_RAIN);
+
+        PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "imbuia_sapling"),
+                9, 10, 10, 0.76F, 1F, SummerHeat.HOT, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
+                Biome.RainType.NONE, false, true);
 
     }
 

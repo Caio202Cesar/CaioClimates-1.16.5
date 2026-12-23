@@ -56,7 +56,7 @@ public class SaplingHardiness {
         this.maxSaplingSummerHardiness = maxSaplingSummerHardiness;
         this.restrictedRainType = restrictedRainType;
         this.canGrowUnderGlass = canGrowUnderGlass;
-        this.needsCanopySheltering = needsCanopySheltering; //trees like yerba-mate, tea, imbuia, holly
+        this.needsCanopySheltering = needsCanopySheltering; //trees like yerba-mate, tea, imbuia
         this.restrictedDroughtPatterns = EnumSet.noneOf(DroughtPattern.class);
 
         if (restrictedDroughtPatterns != null) {
