@@ -249,6 +249,20 @@ public class PlantClimateConditions {
         return RANGES.containsKey(sapling);
     }
 
+    public static boolean doesSaplingNeedCanopySheltering(ResourceLocation sapling, World world, BlockPos pos) {
+        SaplingHardiness range = RANGES.get(sapling);
+
+        if (range == null) {
+            return false;
+        }
+
+        else if (!range.needsCanopySheltering()) {
+            return false;
+        }
+
+        return true;
+    }
+
     public static boolean isSuitable(ResourceLocation sapling, World world, BlockPos pos) {
         SaplingHardiness range = RANGES.get(sapling);
 

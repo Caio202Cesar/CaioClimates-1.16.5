@@ -7,6 +7,7 @@ import com.caiocesarmods.caioclimates.Climate.HardinessZones.PlantClimateConditi
 import com.caiocesarmods.caioclimates.Seasons.Season;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
+import net.minecraft.block.LeavesBlock;
 import net.minecraft.block.SaplingBlock;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
@@ -14,6 +15,7 @@ import net.minecraft.world.IBlockReader;
 import net.minecraft.world.World;
 import net.minecraft.world.server.ServerWorld;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -29,12 +31,7 @@ public abstract class SaplingBlockMixin {
             at = @At("HEAD"),
             cancellable = true
     )
-    private void restrictNaturalGrowth(
-            BlockState state,
-            ServerWorld world,
-            BlockPos pos,
-            Random random,
-            CallbackInfo ci) {
+    private void restrictNaturalGrowth(BlockState state, ServerWorld world, BlockPos pos, Random random, CallbackInfo ci) {
 
         ResourceLocation sapling = state.getBlock().getRegistryName();
         String currentSeason = Season.getSeason(world.getDayTime());
@@ -49,6 +46,8 @@ public abstract class SaplingBlockMixin {
         boolean tooColdWinter = zone < minZone;
         boolean tooColdWinterForUnshelteredSapling = zone < minZoneSafeForSapling;
         boolean tooHotSummerForUnshelteredSapling = summerHeat.ordinal() > maxHeatForSapling.ordinal();
+
+        boolean needsShelteringFromCanopy = PlantClimateConditions.doesSaplingNeedCanopySheltering(sapling, world, pos);
 
         if (!PlantClimateConditions.isRegistered(sapling)) {
             return;
@@ -67,6 +66,33 @@ public abstract class SaplingBlockMixin {
         if ("SUMMER".equals(currentSeason) && tooHotSummerForUnshelteredSapling && random.nextInt(10) == 0) {
             world.setBlockState(pos, Blocks.DEAD_BUSH.getDefaultState());
         }
+
+        if (needsShelteringFromCanopy && !caioClimates_1_16_5$isProtectedByLeaves(world, pos)
+                && ("SUMMER".equals(currentSeason) || "WINTER".equals(currentSeason)) && random.nextInt(10) == 0) {
+
+            world.setBlockState(pos, Blocks.DEAD_BUSH.getDefaultState());
+        }
+    }
+
+    @Unique
+    private boolean caioClimates_1_16_5$isProtectedByLeaves(ServerWorld world, BlockPos pos) {
+
+        BlockPos.Mutable mutable = new BlockPos.Mutable();
+
+        for (int y = pos.getY() + 1; y < world.getHeight(); y++) {
+            mutable.setPos(pos.getX(), y, pos.getZ());
+            BlockState state = world.getBlockState(mutable);
+
+            if (state.getBlock() instanceof LeavesBlock) {
+                return true; // Found canopy → protected
+            }
+
+            if (world.canSeeSky(mutable)) {
+                return false; // Open sky → not protected
+            }
+        }
+
+        return false;
     }
 
     @Inject(

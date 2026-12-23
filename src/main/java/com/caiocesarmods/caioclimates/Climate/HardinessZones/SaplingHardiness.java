@@ -2,7 +2,11 @@ package com.caiocesarmods.caioclimates.Climate.HardinessZones;
 
 import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPattern;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
+import net.minecraft.block.BlockState;
+import net.minecraft.block.LeavesBlock;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.biome.Biome;
+import net.minecraft.world.server.ServerWorld;
 
 import java.util.Collections;
 import java.util.EnumSet;
@@ -94,6 +98,10 @@ public class SaplingHardiness {
         return maxSaplingSummerHardiness;
     }
 
+    public boolean needsCanopySheltering() {
+        return needsCanopySheltering;
+    }
+
     //Add also sapling death for inadequate moisture/dryness of biome. There is no sheltering or protection for that.
     // Pohutukawa sapling, for example, can's handle dry biomes for too long.
     //Sapling can only survive based on proximity with water (another parameter, similar to the Weeping Willow one)
@@ -125,5 +133,8 @@ public class SaplingHardiness {
         if (Biome.Category.SWAMP.getString(biomeType) || Biome.Category.RIVER.equals(biomeType)) {
             return false;
         }
+
+        public boolean needsRiverBiomeOrNearWater (example WeepingWillow) {
+        public boolean cannot grow in Beach
     }*/
 }
