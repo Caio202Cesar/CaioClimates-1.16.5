@@ -141,7 +141,7 @@ public class TemperateDeciduousLeaves  extends LeavesBlock implements IForgeShea
             }
 
             //Zone 8
-            if (temp > 0.75F && temp < 0.84F) {
+            if (temp > 0.75F && temp < 0.79F) {
                 if (("MID_FALL".equals(currentPhase) && random.nextInt(55) == 0)
                         || ("LATE_FALL".equals(currentPhase) && random.nextInt(35) == 0)
                         || ("WINTER".equals(currentSeason) && random.nextInt(5) == 0)) {
