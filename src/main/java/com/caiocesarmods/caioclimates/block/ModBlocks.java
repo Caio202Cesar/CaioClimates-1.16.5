@@ -73,6 +73,7 @@ public class ModBlocks {
                     .harvestTool(ToolType.HOE),
                     ModBlocks.SCORCHED_LARGE_BROAD_LEAVES,
                     (world, pos) -> HardinessZones.getZone(world, pos) < 4,
+                    SummerHeat.COOLER,
                     SummerHeat.SCORCHING));
     public static final RegistryObject<Block> BAMBOO_TREE_SAPLING = registerBlock("bamboo_tree_sapling",
             BambooTreeSapling::new);

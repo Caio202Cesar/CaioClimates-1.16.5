@@ -22,14 +22,16 @@ import java.util.function.Supplier;
 public class EvergreenLeaves extends LeavesBlock implements IForgeShearable {
     private final Supplier<Block> leafBurning;
     private final BiPredicate<ServerWorld, BlockPos> winterDamageZone;
+    private final SummerHeat minSummerHeat;
     private final SummerHeat maxSummerHeat;
 
     public EvergreenLeaves(Properties properties, Supplier<Block> leafBurning,
                            BiPredicate<ServerWorld, BlockPos> winterDamageZone,
-                           SummerHeat maxSummerHeat) {
+                           SummerHeat minSummerHeat, SummerHeat maxSummerHeat) {
         super(properties);
         this.leafBurning = leafBurning;
         this.winterDamageZone = winterDamageZone;
+        this.minSummerHeat = minSummerHeat;
         this.maxSummerHeat = maxSummerHeat;
 
     }
@@ -44,9 +46,11 @@ public class EvergreenLeaves extends LeavesBlock implements IForgeShearable {
         return maxSummerHeat != null && heat.ordinal() > maxSummerHeat.ordinal();
     }
 
-    private static boolean isSummerColdBurning(World world, BlockPos pos) {
+    private boolean isSummerColdBurning(World world, BlockPos pos) {
         SummerHeat heat = SummerHeat.fromTemperature(SummerHeatHelper.get(world, pos));
-        return heat == SummerHeat.ICY || heat == SummerHeat.TUNDRA_COLD;
+
+        return minSummerHeat != null && heat.ordinal() < minSummerHeat.ordinal();
+
     }
 
     public boolean ticksRandomly(BlockState state) {
@@ -67,8 +71,8 @@ public class EvergreenLeaves extends LeavesBlock implements IForgeShearable {
         //Leaf kill
         if (leafBurning != null) {
             //frost burn
-            if (("WINTER".equals(currentSeason) && doesWinterCauseFrostDamage(worldIn, pos) && random.nextInt(15) == 0)
-                    || (isSummerColdBurning(worldIn, pos)) && random.nextInt(2) == 0) {
+            if ((("WINTER".equals(currentSeason) && doesWinterCauseFrostDamage(worldIn, pos))
+                    || ((isSummerColdBurning(worldIn, pos)))) && random.nextInt(15) == 0) {
 
                 BlockState newState = leafBurning.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
                 worldIn.setBlockState(pos, newState, 2);
@@ -81,7 +85,7 @@ public class EvergreenLeaves extends LeavesBlock implements IForgeShearable {
                 worldIn.setBlockState(pos, newState, 2);
             }
 
-            if ("SUMMER".equals(currentSeason) && doesSummerCauseScorching(worldIn, pos) && (random.nextInt(25) == 0)) {
+            if ("SUMMER".equals(currentSeason) && doesSummerCauseScorching(worldIn, pos) && (random.nextInt(15) == 0)) {
 
                 BlockState newState = leafBurning.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
                 worldIn.setBlockState(pos, newState, 2);
