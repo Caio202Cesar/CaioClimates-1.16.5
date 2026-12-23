@@ -22,15 +22,15 @@ import java.util.function.Supplier;
 public class EvergreenLeaves extends LeavesBlock implements IForgeShearable {
     private final Supplier<Block> leafBurning;
     private final BiPredicate<ServerWorld, BlockPos> winterDamageZone;
-    private final BiPredicate<ServerWorld, BlockPos> summerDamageZone;
+    private final SummerHeat maxSummerHeat;
 
     public EvergreenLeaves(Properties properties, Supplier<Block> leafBurning,
                            BiPredicate<ServerWorld, BlockPos> winterDamageZone,
-                           BiPredicate<ServerWorld, BlockPos> summerDamageZone) {
+                           SummerHeat maxSummerHeat) {
         super(properties);
         this.leafBurning = leafBurning;
         this.winterDamageZone = winterDamageZone;
-        this.summerDamageZone = summerDamageZone;
+        this.maxSummerHeat = maxSummerHeat;
 
     }
 
@@ -39,17 +39,14 @@ public class EvergreenLeaves extends LeavesBlock implements IForgeShearable {
     }
 
     private boolean doesSummerCauseScorching(ServerWorld world, BlockPos pos) {
-        return summerDamageZone.test(world, pos);
+        SummerHeat heat = SummerHeat.fromTemperature(SummerHeatHelper.get(world, pos));
+
+        return maxSummerHeat != null && heat.ordinal() > maxSummerHeat.ordinal();
     }
 
     private static boolean isSummerColdBurning(World world, BlockPos pos) {
         SummerHeat heat = SummerHeat.fromTemperature(SummerHeatHelper.get(world, pos));
         return heat == SummerHeat.ICY || heat == SummerHeat.TUNDRA_COLD;
-    }
-
-    private static boolean isBiomeHeatUnbearable(World world, BlockPos pos) {
-        SummerHeat heat = SummerHeat.fromTemperature(SummerHeatHelper.get(world, pos));
-        return heat == SummerHeat.UNBEARABLE;
     }
 
     public boolean ticksRandomly(BlockState state) {
@@ -78,13 +75,13 @@ public class EvergreenLeaves extends LeavesBlock implements IForgeShearable {
             }
 
             //heat burn/scorching
-            else if ((nether || isBiomeHeatUnbearable(worldIn, pos)) && (random.nextInt(2) == 0)) {
+            else if ((nether && (random.nextInt(2) == 0))) {
 
                 BlockState newState = leafBurning.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
                 worldIn.setBlockState(pos, newState, 2);
             }
 
-            else if ("SUMMER".equals(currentSeason) && doesSummerCauseScorching(worldIn, pos) && (random.nextInt(25) == 0)) {
+            if ("SUMMER".equals(currentSeason) && doesSummerCauseScorching(worldIn, pos) && (random.nextInt(25) == 0)) {
 
                 BlockState newState = leafBurning.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
                 worldIn.setBlockState(pos, newState, 2);

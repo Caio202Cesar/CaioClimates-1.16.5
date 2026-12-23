@@ -7,6 +7,7 @@ import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.LeavesBlock;
+import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.item.Item;
 import net.minecraft.util.Direction;
 import net.minecraft.util.math.BlockPos;
@@ -28,12 +29,14 @@ public class TemperateDeciduousLeaves  extends LeavesBlock implements IForgeShea
     private final BiPredicate<ServerWorld, BlockPos> winterDamageZone;
     private final boolean doesDropFruit;
 
-    public TemperateDeciduousLeaves(Properties properties, Supplier<Block> fallStage, Supplier<Block> frostDamage,
-                                    BiPredicate<ServerWorld, BlockPos> winterDamageZone) {
+    public TemperateDeciduousLeaves(Properties properties, Supplier<Block> fallStage, Supplier<Item> fruitItem, Supplier<Block> frostDamage,
+                                    BiPredicate<ServerWorld, BlockPos> winterDamageZone, boolean doesDropFruit) {
         super(properties);
         this.fallStage = fallStage;
+        this.fruitItem = fruitItem;
         this.frostDamage = frostDamage;
         this.winterDamageZone = winterDamageZone;
+        this.doesDropFruit = doesDropFruit;
     }
 
     private boolean doesWinterCauseFrostDamage(ServerWorld world, BlockPos pos) {
@@ -78,6 +81,20 @@ public class TemperateDeciduousLeaves  extends LeavesBlock implements IForgeShea
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
                     worldIn.setBlockState(pos, newState, 2);
+
+                    if (doesDropFruit && fruitItem != null) {
+                        Item item = fruitItem.get();
+
+                        ItemEntity itemEntity = new ItemEntity(
+                                worldIn,
+                                pos.getX() + 0.5,
+                                pos.getY() + 1,
+                                pos.getZ() + 0.5,
+                                item.getDefaultInstance()
+                        );
+
+                        worldIn.addEntity(itemEntity);
+                    }
                 }
             }
 
@@ -90,6 +107,20 @@ public class TemperateDeciduousLeaves  extends LeavesBlock implements IForgeShea
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
                     worldIn.setBlockState(pos, newState, 2);
+
+                    if (doesDropFruit && fruitItem != null) {
+                        Item item = fruitItem.get();
+
+                        ItemEntity itemEntity = new ItemEntity(
+                                worldIn,
+                                pos.getX() + 0.5,
+                                pos.getY() + 1,
+                                pos.getZ() + 0.5,
+                                item.getDefaultInstance()
+                        );
+
+                        worldIn.addEntity(itemEntity);
+                    }
                 }
             }
 
@@ -103,6 +134,20 @@ public class TemperateDeciduousLeaves  extends LeavesBlock implements IForgeShea
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
                     worldIn.setBlockState(pos, newState, 2);
+
+                    if (doesDropFruit && fruitItem != null) {
+                        Item item = fruitItem.get();
+
+                        ItemEntity itemEntity = new ItemEntity(
+                                worldIn,
+                                pos.getX() + 0.5,
+                                pos.getY() + 1,
+                                pos.getZ() + 0.5,
+                                item.getDefaultInstance()
+                        );
+
+                        worldIn.addEntity(itemEntity);
+                    }
                 }
             }
 
@@ -117,6 +162,20 @@ public class TemperateDeciduousLeaves  extends LeavesBlock implements IForgeShea
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
                     worldIn.setBlockState(pos, newState, 2);
+
+                    if (doesDropFruit && fruitItem != null) {
+                        Item item = fruitItem.get();
+
+                        ItemEntity itemEntity = new ItemEntity(
+                                worldIn,
+                                pos.getX() + 0.5,
+                                pos.getY() + 1,
+                                pos.getZ() + 0.5,
+                                item.getDefaultInstance()
+                        );
+
+                        worldIn.addEntity(itemEntity);
+                    }
                 }
             }
 
@@ -131,6 +190,20 @@ public class TemperateDeciduousLeaves  extends LeavesBlock implements IForgeShea
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
                     worldIn.setBlockState(pos, newState, 2);
+
+                    if (doesDropFruit && fruitItem != null) {
+                        Item item = fruitItem.get();
+
+                        ItemEntity itemEntity = new ItemEntity(
+                                worldIn,
+                                pos.getX() + 0.5,
+                                pos.getY() + 1,
+                                pos.getZ() + 0.5,
+                                item.getDefaultInstance()
+                        );
+
+                        worldIn.addEntity(itemEntity);
+                    }
                 }
             }
 
@@ -145,6 +218,20 @@ public class TemperateDeciduousLeaves  extends LeavesBlock implements IForgeShea
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
                     worldIn.setBlockState(pos, newState, 2);
+
+                    if (doesDropFruit && fruitItem != null) {
+                        Item item = fruitItem.get();
+
+                        ItemEntity itemEntity = new ItemEntity(
+                                worldIn,
+                                pos.getX() + 0.5,
+                                pos.getY() + 1,
+                                pos.getZ() + 0.5,
+                                item.getDefaultInstance()
+                        );
+
+                        worldIn.addEntity(itemEntity);
+                    }
                 }
             }
 
@@ -157,6 +244,20 @@ public class TemperateDeciduousLeaves  extends LeavesBlock implements IForgeShea
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
                     worldIn.setBlockState(pos, newState, 2);
+
+                    if (doesDropFruit && fruitItem != null) {
+                        Item item = fruitItem.get();
+
+                        ItemEntity itemEntity = new ItemEntity(
+                                worldIn,
+                                pos.getX() + 0.5,
+                                pos.getY() + 1,
+                                pos.getZ() + 0.5,
+                                item.getDefaultInstance()
+                        );
+
+                        worldIn.addEntity(itemEntity);
+                    }
                 }
             }
         }
