@@ -21,11 +21,15 @@ import java.util.function.Supplier;
 
 public class EvergreenLeaves extends LeavesBlock implements IForgeShearable {
     private final Supplier<Block> leafBurning;
+    //private final Supplier<Block> moistureKilled;
     private final BiPredicate<ServerWorld, BlockPos> winterDamageZone;
     private final SummerHeat minSummerHeat;
     private final SummerHeat maxSummerHeat;
+    //private final float minDownfall;
 
-    public EvergreenLeaves(Properties properties, Supplier<Block> leafBurning,
+    public EvergreenLeaves(Properties properties,
+                           Supplier<Block> leafBurning,
+                           //Supplier<Block> moistureKilled,
                            BiPredicate<ServerWorld, BlockPos> winterDamageZone,
                            SummerHeat minSummerHeat, SummerHeat maxSummerHeat) {
         super(properties);
