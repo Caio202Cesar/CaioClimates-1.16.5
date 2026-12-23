@@ -40,7 +40,6 @@ public class ModBlocks {
                     () -> Blocks.BIRCH_LEAVES,
                     ModBlocks.DEAD_BRANCHES,
                     (world, pos) -> HardinessZones.getZone(world, pos) < 2));
-
     public static final RegistryObject<Block> OAK_FALL_LEAVES = registerBlock("oak_fall_leaves",
             () -> new OakFallLeaves(AbstractBlock.Properties.create(Material.LEAVES).hardnessAndResistance(0.2F).tickRandomly()
                     .notSolid().sound(SoundType.PLANT).harvestTool(ToolType.HOE), ModBlocks.OAK_BRANCHES));
@@ -74,9 +73,7 @@ public class ModBlocks {
                     .harvestTool(ToolType.HOE),
                     ModBlocks.SCORCHED_LARGE_BROAD_LEAVES,
                     (world, pos) -> HardinessZones.getZone(world, pos) < 4,
-                    (world, pos) -> {
-                        SummerHeat heat = SummerHeat.fromTemperature(world.getBiome(pos).getTemperature(pos));
-                        return heat == SummerHeat.SCORCHING || heat == SummerHeat.UNBEARABLE;}));
+                    SummerHeat.SCORCHING));
     public static final RegistryObject<Block> BAMBOO_TREE_SAPLING = registerBlock("bamboo_tree_sapling",
             BambooTreeSapling::new);
 
