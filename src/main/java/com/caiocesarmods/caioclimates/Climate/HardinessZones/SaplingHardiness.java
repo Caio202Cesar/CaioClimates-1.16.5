@@ -26,6 +26,9 @@ public class SaplingHardiness {
 
     private final Set<DroughtPattern> restrictedDroughtPatterns;
 
+    private final boolean canGrowUnderGlass;
+    private final boolean needsCanopySheltering;
+
     public SaplingHardiness(int minZone,
                             int maxZone,
                             int minSaplingWinterHardiness,
@@ -35,6 +38,8 @@ public class SaplingHardiness {
                             SummerHeat maxSummerHeat,
                             SummerHeat maxSaplingSummerHardiness,
                             Biome.RainType restrictedRainType,
+                            boolean canGrowUnderGlass,
+                            boolean needsCanopySheltering,
                             DroughtPattern[] restrictedDroughtPatterns) {
 
         this.minZone = minZone;
@@ -46,6 +51,8 @@ public class SaplingHardiness {
         this.maxSummerHeat = maxSummerHeat;
         this.maxSaplingSummerHardiness = maxSaplingSummerHardiness;
         this.restrictedRainType = restrictedRainType;
+        this.canGrowUnderGlass = canGrowUnderGlass;
+        this.needsCanopySheltering = needsCanopySheltering; //trees like yerba-mate, tea, imbuia, holly
         this.restrictedDroughtPatterns = EnumSet.noneOf(DroughtPattern.class);
 
         if (restrictedDroughtPatterns != null) {
