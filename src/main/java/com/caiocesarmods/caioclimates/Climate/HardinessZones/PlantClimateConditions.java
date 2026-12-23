@@ -415,9 +415,9 @@ public class PlantClimateConditions {
             return "This biome is too dry for this sapling.";
         }
 
-        //Canopy sheltering
+        ///Canopy sheltering
         if (doesSaplingNeedCanopySheltering(sapling, world, pos) && !isProtectedByLeaves((ServerWorld) world, pos)) {
-
+            return "This sapling needs shadow under a canopy to thrive.";
         }
 
         return null;
