@@ -134,6 +134,9 @@ public class PlantClimateConditions {
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "lychee_sapling"),
                 9, 12, 10,0.35F, 1F, SummerHeat.WARM, SummerHeat.VERY_HOT, SummerHeat.HOT,
             null, false, false);
+        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "mango_sapling"),
+                10, 12, 11,0.0F, 1F, SummerHeat.WARM, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
+                null, false, false); //Can only grow in desert with watering/near rivers or oasis
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "monkey_puzzle_sapling"),
                 6, 10, 7,0.7F, 1F, SummerHeat.COOLER, SummerHeat.WARM, SummerHeat.WARM,
             null, false, false);
