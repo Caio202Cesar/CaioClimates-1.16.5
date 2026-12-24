@@ -31,8 +31,9 @@ public class TemperateDeciduousBranches extends LeavesBlock implements IForgeShe
     private final SummerHeat maxSummerHeat;
     private final boolean doesDropFruit;
 
-    public TemperateDeciduousBranches(Properties properties, Supplier<Block> springStage, Supplier<Item> fruitItem, Supplier<Block> branchKill,
-                                      Supplier<Block> branchBurn, BiPredicate<ServerWorld, BlockPos> winterDamageZone,
+    public TemperateDeciduousBranches(Properties properties, Supplier<Block> springStage, Supplier<Item> fruitItem,
+                                      Supplier<Block> branchKill, Supplier<Block> branchBurn,
+                                      BiPredicate<ServerWorld, BlockPos> winterDamageZone,
                                       SummerHeat minSummerHeat, SummerHeat maxSummerHeat, boolean doesDropFruit) {
         super(properties);
         this.springStage = springStage;

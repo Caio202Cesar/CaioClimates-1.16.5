@@ -95,13 +95,17 @@ public class ModBlocks {
     public static final RegistryObject<Block> ACACIA_BRANCHES = registerBlock("acacia_branches",
             () -> new AcaciaBranches(AbstractBlock.Properties.create(Material.LEAVES)
                     .hardnessAndResistance(0.2F).tickRandomly().notSolid().sound(SoundType.PLANT)
-                    .harvestTool(ToolType.HOE), Blocks.ACACIA_LEAVES)); //Not replaced with TropicalSubtropicalDeciduousBranches!
+                    .harvestTool(ToolType.HOE),
+                    Blocks.ACACIA_LEAVES,
+                    ModBlocks.DEAD_BRANCHES,
+                    ModBlocks.CHARRED_BRANCHES,
+                    (world, pos) -> HardinessZones.getZone(world, pos) < 9,
+                    SummerHeat.MILD, SummerHeat.SCORCHING)); //Not replaced with TropicalSubtropicalDeciduousBranches!
 
     //Bamboo
     public static final RegistryObject<Block> BAMBOO_LEAVES = registerBlock("bamboo_leaves",
             () -> new EvergreenLeaves(AbstractBlock.Properties.create(Material.LEAVES)
-                    .hardnessAndResistance(0.2F).tickRandomly().notSolid().sound(SoundType.PLANT)
-                    .harvestTool(ToolType.HOE),
+                    .hardnessAndResistance(0.2F).tickRandomly().notSolid().sound(SoundType.PLANT).harvestTool(ToolType.HOE),
                     ModBlocks.SCORCHED_LARGE_BROAD_LEAVES,
                     (world, pos) -> HardinessZones.getZone(world, pos) < 4,
                     SummerHeat.COOLER,
