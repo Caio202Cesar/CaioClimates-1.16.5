@@ -20,7 +20,8 @@
     "FireBlockMixin",
     "CocoaBlockMixin",
     "JungleTreeMixin",
-    "SweetBerryBushBlockMixin"
+    "SweetBerryBushBlockMixin",
+    "ClimaticSaplingBlockMixin"
   ],
   "client": [],
   "server": [],

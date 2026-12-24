@@ -74,13 +74,9 @@ public class BambooSaplingBlockMixin {
             at = @At("HEAD"),
             cancellable = true
     )
-    private void restrictGrowth(
-            IBlockReader worldIn,
-            BlockPos pos,
-            BlockState state,
-            boolean isClient,
-            CallbackInfoReturnable<Boolean> cir
-    ) {
+    private void restrictGrowth(IBlockReader worldIn, BlockPos pos, BlockState state,
+                                boolean isClient, CallbackInfoReturnable<Boolean> cir) {
+
         ResourceLocation bambooSapling = state.getBlock().getRegistryName();
 
         if (!PlantClimateConditions.isRegistered(bambooSapling)) {
@@ -104,13 +100,7 @@ public class BambooSaplingBlockMixin {
             at = @At("HEAD"),
             cancellable = true
     )
-    private void restrictBonemeal(
-            World world,
-            Random random,
-            BlockPos pos,
-            BlockState state,
-            CallbackInfoReturnable<Boolean> cir
-    ) {
+    private void restrictBonemeal(World world, Random random, BlockPos pos, BlockState state, CallbackInfoReturnable<Boolean> cir) {
         ResourceLocation bambooSapling = state.getBlock().getRegistryName();
 
         if (!PlantClimateConditions.isRegistered(bambooSapling)) {
