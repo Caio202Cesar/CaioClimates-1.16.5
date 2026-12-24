@@ -51,22 +51,25 @@ public abstract class SaplingBlockMixin {
 
         boolean needsShelteringFromCanopy = PlantClimateConditions.doesSaplingNeedCanopySheltering(sapling, world, pos);
 
-        if (!PlantClimateConditions.isRegistered(sapling)) {
+        if (sapling == null || !PlantClimateConditions.isRegistered(sapling)) {
             return;
         }
 
         if (!PlantClimateConditions.isSuitable(sapling, world, pos)) {
             ci.cancel();
+            return;
         }
 
         //Sapling kill by frost
         if ("WINTER".equals(currentSeason) && tooColdWinter && tooColdWinterForUnshelteredSapling && random.nextInt(10) == 0) {
             world.setBlockState(pos, Blocks.DEAD_BUSH.getDefaultState());
+            return;
         }
 
         //Sapling kill by heat
         if ("SUMMER".equals(currentSeason) && tooHotSummerForUnshelteredSapling && random.nextInt(10) == 0) {
             world.setBlockState(pos, Blocks.DEAD_BUSH.getDefaultState());
+            return;
         }
 
         if (needsShelteringFromCanopy && !isProtectedByLeaves(world, pos)
@@ -90,7 +93,7 @@ public abstract class SaplingBlockMixin {
     ) {
         ResourceLocation sapling = state.getBlock().getRegistryName();
 
-        if (!PlantClimateConditions.isRegistered(sapling)) {
+        if (sapling == null || !PlantClimateConditions.isRegistered(sapling)) {
             return;
         }
 
@@ -111,13 +114,7 @@ public abstract class SaplingBlockMixin {
             at = @At("HEAD"),
             cancellable = true
     )
-    private void restrictBonemeal(
-            World world,
-            Random random,
-            BlockPos pos,
-            BlockState state,
-            CallbackInfoReturnable<Boolean> cir
-    ) {
+    private void restrictBonemeal(World world, Random random, BlockPos pos, BlockState state, CallbackInfoReturnable<Boolean> cir) {
         ResourceLocation sapling = state.getBlock().getRegistryName();
 
         if (!PlantClimateConditions.isRegistered(sapling)) {

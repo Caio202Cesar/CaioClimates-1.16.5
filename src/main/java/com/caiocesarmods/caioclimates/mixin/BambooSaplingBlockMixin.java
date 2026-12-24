@@ -50,17 +50,19 @@ public class BambooSaplingBlockMixin {
         boolean tooColdWinterForSapling = zone < minZoneSafeForSapling;
         boolean tooHotSummerForUnshelteredSapling = summerHeat.ordinal() > maxHeatForSapling.ordinal();
 
-        if (!PlantClimateConditions.isRegistered(bambooSapling)) {
+        if (bambooSapling == null || !PlantClimateConditions.isRegistered(bambooSapling)) {
             return;
         }
 
         if (!PlantClimateConditions.isSuitable(bambooSapling, world, pos)) {
             ci.cancel();
+            return;
         }
 
         //Bamboo shoot kill by frost
         if ("WINTER".equals(currentSeason) && tooColdWinter && tooColdWinterForSapling && random.nextInt(13) == 0) {
             world.setBlockState(pos, ModBlocks.DEAD_BAMBOO_SHOOT.get().getDefaultState());
+            return;
         }
 
         //Bamboo shoot kill by heat
@@ -79,7 +81,7 @@ public class BambooSaplingBlockMixin {
 
         ResourceLocation bambooSapling = state.getBlock().getRegistryName();
 
-        if (!PlantClimateConditions.isRegistered(bambooSapling)) {
+        if (bambooSapling == null || !PlantClimateConditions.isRegistered(bambooSapling)) {
             return;
         }
 

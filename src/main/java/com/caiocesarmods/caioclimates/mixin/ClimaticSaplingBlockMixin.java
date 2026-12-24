@@ -30,12 +30,7 @@ public class ClimaticSaplingBlockMixin {
             at = @At("HEAD"),
             cancellable = true
     )
-    private void restrictNaturalGrowth(
-            BlockState state,
-            ServerWorld world,
-            BlockPos pos,
-            Random random,
-            CallbackInfo ci) {
+    private void restrictNaturalGrowth(BlockState state, ServerWorld world, BlockPos pos, Random random, CallbackInfo ci) {
 
         ResourceLocation climaticSapling = state.getBlock().getRegistryName();
         String currentSeason = Season.getSeason(world.getDayTime());
@@ -51,17 +46,19 @@ public class ClimaticSaplingBlockMixin {
         boolean tooColdWinterForSapling = zone < minZoneSafeForSapling;
         boolean tooHotSummerForUnshelteredSapling = summerHeat.ordinal() > maxHeatForSapling.ordinal();
 
-        if (!PlantClimateConditions.isRegistered(climaticSapling)) {
+        if (climaticSapling == null || !PlantClimateConditions.isRegistered(climaticSapling)) {
             return;
         }
 
         if (!PlantClimateConditions.isSuitable(climaticSapling, world, pos)) {
             ci.cancel();
+            return;
         }
 
         //Bamboo shoot kill by frost
         if ("WINTER".equals(currentSeason) && tooColdWinter && tooColdWinterForSapling && random.nextInt(13) == 0) {
             world.setBlockState(pos, ModBlocks.DEAD_BAMBOO_SHOOT.get().getDefaultState());
+            return;
         }
 
         //Bamboo shoot kill by heat
@@ -80,7 +77,7 @@ public class ClimaticSaplingBlockMixin {
 
         ResourceLocation climaticSapling = state.getBlock().getRegistryName();
 
-        if (!PlantClimateConditions.isRegistered(climaticSapling)) {
+        if (climaticSapling == null || !PlantClimateConditions.isRegistered(climaticSapling)) {
             return;
         }
 
