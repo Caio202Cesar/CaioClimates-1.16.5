@@ -7,6 +7,7 @@ import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.LeavesBlock;
+import net.minecraft.item.Item;
 import net.minecraft.util.Direction;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockReader;
@@ -21,24 +22,43 @@ import java.util.function.Supplier;
 
 public class TemperateDeciduousBranches extends LeavesBlock implements IForgeShearable {
     private final Supplier<Block> springStage;
-    private final Supplier<Block> frostDamage;
+    private final Supplier<Item> fruitItem;
+    private final Supplier<Block> branchKill;
+    private final Supplier<Block> branchBurn;
     private final BiPredicate<ServerWorld, BlockPos> winterDamageZone;
+    private final SummerHeat minSummerHeat;
+    private final SummerHeat maxSummerHeat;
+    private final boolean doesDropFruit;
 
-    public TemperateDeciduousBranches(Properties properties, Supplier<Block> springStage, Supplier<Block> frostDamage,
-                                      BiPredicate<ServerWorld, BlockPos> winterDamageZone) {
+    public TemperateDeciduousBranches(Properties properties, Supplier<Block> springStage, Supplier<Item> fruitItem, Supplier<Block> branchKill,
+                                      Supplier<Block> branchBurn, BiPredicate<ServerWorld, BlockPos> winterDamageZone,
+                                      SummerHeat minSummerHeat, SummerHeat maxSummerHeat, boolean doesDropFruit) {
         super(properties);
         this.springStage = springStage;
-        this.frostDamage = frostDamage;
+        this.fruitItem = fruitItem;
+        this.branchKill = branchKill;
+        this.branchBurn = branchBurn;
         this.winterDamageZone = winterDamageZone;
+        this.minSummerHeat = minSummerHeat;
+        this.maxSummerHeat = maxSummerHeat;
+        this.doesDropFruit = doesDropFruit;
     }
 
     private boolean doesWinterCauseFrostDamage(ServerWorld world, BlockPos pos) {
         return winterDamageZone.test(world, pos);
     }
 
-    private static boolean isSummerColdBurning(World world, BlockPos pos) {
+    private boolean doesSummerCauseScorching(ServerWorld world, BlockPos pos) {
         SummerHeat heat = SummerHeat.fromTemperature(SummerHeatHelper.get(world, pos));
-        return heat == SummerHeat.ICY;
+
+        return maxSummerHeat != null && heat.ordinal() > maxSummerHeat.ordinal();
+    }
+
+    private boolean isSummerColdBurning(World world, BlockPos pos) {
+        SummerHeat heat = SummerHeat.fromTemperature(SummerHeatHelper.get(world, pos));
+
+        return minSummerHeat != null && heat.ordinal() < minSummerHeat.ordinal();
+
     }
 
     public boolean ticksRandomly(BlockState state) {
@@ -52,6 +72,8 @@ public class TemperateDeciduousBranches extends LeavesBlock implements IForgeShe
 
         Biome biome = worldIn.getBiome(pos);
         float temp = biome.getTemperature(pos);
+
+        boolean nether = biome.getCategory() == Biome.Category.NETHER;
 
         int distance = state.get(LeavesBlock.DISTANCE);
         boolean persistent = state.get(LeavesBlock.PERSISTENT);
@@ -122,12 +144,25 @@ public class TemperateDeciduousBranches extends LeavesBlock implements IForgeShe
             }
         }
 
-        if (frostDamage != null && ("WINTER".equals(currentSeason) &&
-                doesWinterCauseFrostDamage(worldIn, pos) || isSummerColdBurning(worldIn, pos))
-                && random.nextInt(15) == 0) {
+        if (branchKill != null) {
+            //frost burn
+            if ((("WINTER".equals(currentSeason) && doesWinterCauseFrostDamage(worldIn, pos))
+                    || ((isSummerColdBurning(worldIn, pos)))) && random.nextInt(15) == 0) {
 
-            BlockState newState = frostDamage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+                BlockState newState = branchKill.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+                worldIn.setBlockState(pos, newState, 2);
+            }
 
+            //heat burn/scorching
+            if ("SUMMER".equals(currentSeason) && doesSummerCauseScorching(worldIn, pos) && (random.nextInt(15) == 0)) {
+
+                BlockState newState = branchKill.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+                worldIn.setBlockState(pos, newState, 2);
+            }
+        }
+
+        if (branchBurn != null && nether && random.nextInt(2) == 0) {
+            BlockState newState = branchBurn.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
             worldIn.setBlockState(pos, newState, 2);
         }
     }
