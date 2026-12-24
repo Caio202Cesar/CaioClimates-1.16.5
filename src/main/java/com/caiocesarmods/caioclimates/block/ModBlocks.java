@@ -37,6 +37,7 @@ public class ModBlocks {
                     ModBlocks.BIRCH_BRANCHES,
                    null,
                     ModBlocks.DEAD_BRANCHES,
+                    ModBlocks.CHARRED_BRANCHES,
                     (world, pos) -> HardinessZones.getZone(world, pos) < 2,
                     SummerHeat.TUNDRA_COLD, SummerHeat.WARM, false));
     public static final RegistryObject<Block> BIRCH_BRANCHES = registerBlock("birch_branches",
@@ -56,16 +57,18 @@ public class ModBlocks {
                     ModBlocks.OAK_BRANCHES,
                     ModItems.OAK_ACORN,
                     ModBlocks.DEAD_BRANCHES,
+                    ModBlocks.CHARRED_BRANCHES,
                     (world, pos) -> HardinessZones.getZone(world, pos) < 3,
                     SummerHeat.COOLER, SummerHeat.SCORCHING, false));
     public static final RegistryObject<Block> OAK_BRANCHES = registerBlock("oak_branches",
-            () -> new TemperateDeciduousBranches(AbstractBlock.Properties.create(Material.LEAVES)
-                    .hardnessAndResistance(0.2F).tickRandomly().notSolid().sound(SoundType.PLANT)
-                    .harvestTool(ToolType.HOE),
+            () -> new TemperateDeciduousBranches(AbstractBlock.Properties.create(Material.LEAVES).hardnessAndResistance(0.2F).tickRandomly()
+                    .notSolid().sound(SoundType.PLANT).harvestTool(ToolType.HOE),
                     () -> Blocks.OAK_LEAVES,
-                    null
+                    ModItems.OAK_ACORN,
                     ModBlocks.DEAD_BRANCHES,
-                    (world, pos) -> HardinessZones.getZone(world, pos) < 3));
+                    ModBlocks.CHARRED_BRANCHES,
+                    (world, pos) -> HardinessZones.getZone(world, pos) < 3,
+                    SummerHeat.COOLER, SummerHeat.SCORCHING, false));
 
     //Dark Oak
     public static final RegistryObject<Block> DARK_OAK_FALL_LEAVES = registerBlock("dark_oak_fall_leaves",
@@ -74,15 +77,19 @@ public class ModBlocks {
                     ModBlocks.DARK_OAK_BRANCHES,
                     ModItems.DARK_OAK_ACORN,
                     ModBlocks.DEAD_BRANCHES,
+                    ModBlocks.CHARRED_BRANCHES,
                     (world, pos) -> HardinessZones.getZone(world, pos) < 3,
-                    SummerHeat.COOLER, SummerHeat.SCORCHING, false));
+                    SummerHeat.COOLER, SummerHeat.SCORCHING, true));
     public static final RegistryObject<Block> DARK_OAK_BRANCHES = registerBlock("dark_oak_branches",
             () -> new TemperateDeciduousBranches(AbstractBlock.Properties.create(Material.LEAVES)
                     .hardnessAndResistance(0.2F).tickRandomly().notSolid().sound(SoundType.PLANT)
                     .harvestTool(ToolType.HOE),
                     () -> Blocks.DARK_OAK_LEAVES,
+                    ModItems.DARK_OAK_ACORN,
                     ModBlocks.DEAD_BRANCHES,
-                    (world, pos) -> HardinessZones.getZone(world, pos) < 3));
+                    ModBlocks.CHARRED_BRANCHES,
+                    (world, pos) -> HardinessZones.getZone(world, pos) < 3,
+                    SummerHeat.COOLER, SummerHeat.SCORCHING, false));
 
     //Acacia
     public static final RegistryObject<Block> ACACIA_BRANCHES = registerBlock("acacia_branches",

@@ -218,28 +218,27 @@ public class TemperateDeciduousFallLeaves extends LeavesBlock implements IForgeS
             }
         }
 
-        //Leaf kill
-        if (leafBurning != null) {
+        if (branchKill != null) {
             //frost burn
             if ((("WINTER".equals(currentSeason) && doesWinterCauseFrostDamage(worldIn, pos))
                     || ((isSummerColdBurning(worldIn, pos)))) && random.nextInt(15) == 0) {
 
-                BlockState newState = leafBurning.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+                BlockState newState = branchKill.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
                 worldIn.setBlockState(pos, newState, 2);
             }
 
             //heat burn/scorching
-            else if ((nether && (random.nextInt(2) == 0))) {
-
-                BlockState newState = leafBurning.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
-                worldIn.setBlockState(pos, newState, 2);
-            }
-
             if ("SUMMER".equals(currentSeason) && doesSummerCauseScorching(worldIn, pos) && (random.nextInt(15) == 0)) {
 
-                BlockState newState = leafBurning.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+                BlockState newState = branchKill.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
                 worldIn.setBlockState(pos, newState, 2);
             }
+        }
+
+        if (branchBurn != null && nether && random.nextInt(2) == 0) {
+            BlockState newState = branchBurn.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+            worldIn.setBlockState(pos, newState, 2);
+
         }
     }
 
