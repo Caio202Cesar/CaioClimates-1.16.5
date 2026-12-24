@@ -240,7 +240,6 @@ public abstract class SeasonalLeavesRandomTickMixin {
             return;
         }
 
-        String currentSeason = Season.getSeason(world.getDayTime());
         String phase = SeasonalPhase.getPhase(world.getDayTime());
         float temp = biome.getTemperature(pos);
 
@@ -262,21 +261,6 @@ public abstract class SeasonalLeavesRandomTickMixin {
                         3
                 );
             }
-        }
-
-        //Pattern for zone 9 subtropical climates
-        if (temp < 0.89F && "WINTER".equals(currentSeason) && random.nextInt(151) == 0 ) {
-
-            int distance = state.get(LeavesBlock.DISTANCE);
-            boolean persistent = state.get(LeavesBlock.PERSISTENT);
-
-            world.setBlockState(
-                    pos,
-                    ModBlocks.ACACIA_BRANCHES.get().getDefaultState()
-                            .with(LeavesBlock.DISTANCE, distance)
-                            .with(LeavesBlock.PERSISTENT, persistent),
-                    3
-            );
         }
     }
 }
