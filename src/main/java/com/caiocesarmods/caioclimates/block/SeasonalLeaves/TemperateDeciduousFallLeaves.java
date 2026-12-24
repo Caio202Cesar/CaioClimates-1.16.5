@@ -25,20 +25,23 @@ import java.util.function.Supplier;
 public class TemperateDeciduousFallLeaves extends LeavesBlock implements IForgeShearable {
     private final Supplier<Block> dormantStage;
     private final Supplier<Item> fruitItem;
-    private final Supplier<Block> leafBurning;
+    private final Supplier<Block> branchKill;
+    private final Supplier<Block> branchBurn;
     private final BiPredicate<ServerWorld, BlockPos> winterDamageZone;
     private final SummerHeat minSummerHeat;
     private final SummerHeat maxSummerHeat;
     private final boolean doesDropFruit;
 
 
-    public TemperateDeciduousFallLeaves(Properties properties, Supplier<Block> dormantStage, Supplier<Item> fruitItem, Supplier<Block> leafBurning,
+    public TemperateDeciduousFallLeaves(Properties properties, Supplier<Block> dormantStage, Supplier<Item> fruitItem,
+                                        Supplier<Block> branchKill, Supplier<Block> branchBurn,
                                         BiPredicate<ServerWorld, BlockPos> winterDamageZone,
                                         SummerHeat minSummerHeat, SummerHeat maxSummerHeat, boolean doesDropFruit) {
         super(properties);
         this.dormantStage = dormantStage;
         this.fruitItem = fruitItem;
-        this.leafBurning = leafBurning;
+        this.branchKill = branchKill;
+        this.branchBurn = branchBurn;
         this.winterDamageZone = winterDamageZone;
         this.minSummerHeat = minSummerHeat;
         this.maxSummerHeat = maxSummerHeat;

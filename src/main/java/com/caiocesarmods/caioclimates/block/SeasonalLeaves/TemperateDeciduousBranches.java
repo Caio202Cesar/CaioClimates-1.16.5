@@ -7,6 +7,7 @@ import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.LeavesBlock;
+import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.item.Item;
 import net.minecraft.util.Direction;
 import net.minecraft.util.math.BlockPos;
@@ -90,6 +91,20 @@ public class TemperateDeciduousBranches extends LeavesBlock implements IForgeShe
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
                     worldIn.setBlockState(pos, newState, 2);
+
+                    if (doesDropFruit && fruitItem != null) {
+                        Item item = fruitItem.get();
+
+                        ItemEntity itemEntity = new ItemEntity(
+                                worldIn,
+                                pos.getX() + 0.5,
+                                pos.getY() + 1,
+                                pos.getZ() + 0.5,
+                                item.getDefaultInstance()
+                        );
+
+                        worldIn.addEntity(itemEntity);
+                    }
                 }
             }
 
@@ -103,6 +118,20 @@ public class TemperateDeciduousBranches extends LeavesBlock implements IForgeShe
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
                     worldIn.setBlockState(pos, newState, 2);
+
+                    if (doesDropFruit && fruitItem != null) {
+                        Item item = fruitItem.get();
+
+                        ItemEntity itemEntity = new ItemEntity(
+                                worldIn,
+                                pos.getX() + 0.5,
+                                pos.getY() + 1,
+                                pos.getZ() + 0.5,
+                                item.getDefaultInstance()
+                        );
+
+                        worldIn.addEntity(itemEntity);
+                    }
                 }
             }
 
@@ -115,6 +144,20 @@ public class TemperateDeciduousBranches extends LeavesBlock implements IForgeShe
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
                     worldIn.setBlockState(pos, newState, 2);
+
+                    if (doesDropFruit && fruitItem != null) {
+                        Item item = fruitItem.get();
+
+                        ItemEntity itemEntity = new ItemEntity(
+                                worldIn,
+                                pos.getX() + 0.5,
+                                pos.getY() + 1,
+                                pos.getZ() + 0.5,
+                                item.getDefaultInstance()
+                        );
+
+                        worldIn.addEntity(itemEntity);
+                    }
                 }
             }
 
@@ -128,6 +171,20 @@ public class TemperateDeciduousBranches extends LeavesBlock implements IForgeShe
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
                     worldIn.setBlockState(pos, newState, 2);
+
+                    if (doesDropFruit && fruitItem != null) {
+                        Item item = fruitItem.get();
+
+                        ItemEntity itemEntity = new ItemEntity(
+                                worldIn,
+                                pos.getX() + 0.5,
+                                pos.getY() + 1,
+                                pos.getZ() + 0.5,
+                                item.getDefaultInstance()
+                        );
+
+                        worldIn.addEntity(itemEntity);
+                    }
                 }
             }
 
@@ -140,6 +197,20 @@ public class TemperateDeciduousBranches extends LeavesBlock implements IForgeShe
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
                     worldIn.setBlockState(pos, newState, 2);
+
+                    if (doesDropFruit && fruitItem != null) {
+                        Item item = fruitItem.get();
+
+                        ItemEntity itemEntity = new ItemEntity(
+                                worldIn,
+                                pos.getX() + 0.5,
+                                pos.getY() + 1,
+                                pos.getZ() + 0.5,
+                                item.getDefaultInstance()
+                        );
+
+                        worldIn.addEntity(itemEntity);
+                    }
                 }
             }
         }
