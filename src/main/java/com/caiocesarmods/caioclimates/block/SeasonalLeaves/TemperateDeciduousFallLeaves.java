@@ -8,9 +8,11 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.LeavesBlock;
 import net.minecraft.entity.item.ItemEntity;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
-import net.minecraft.util.Direction;
+import net.minecraft.util.*;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.BlockRayTraceResult;
 import net.minecraft.world.IBlockReader;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
@@ -24,27 +26,33 @@ import java.util.function.Supplier;
 //Oaks drop the acorns when pass to next stage
 public class TemperateDeciduousFallLeaves extends LeavesBlock implements IForgeShearable {
     private final Supplier<Block> dormantStage;
+    private final Supplier<Block> fruitlessStage;
     private final Supplier<Item> fruitItem;
     private final Supplier<Block> branchKill;
     private final Supplier<Block> branchBurn;
     private final BiPredicate<ServerWorld, BlockPos> winterDamageZone;
     private final SummerHeat minSummerHeat;
     private final SummerHeat maxSummerHeat;
+    private final boolean isFruitBearing;
     private final boolean doesDropFruit;
 
-
-    public TemperateDeciduousFallLeaves(Properties properties, Supplier<Block> dormantStage, Supplier<Item> fruitItem,
+    public TemperateDeciduousFallLeaves(Properties properties,
+                                        Supplier<Block> dormantStage, Supplier<Block> fruitlessStage,
+                                        Supplier<Item> fruitItem,
                                         Supplier<Block> branchKill, Supplier<Block> branchBurn,
                                         BiPredicate<ServerWorld, BlockPos> winterDamageZone,
-                                        SummerHeat minSummerHeat, SummerHeat maxSummerHeat, boolean doesDropFruit) {
+                                        SummerHeat minSummerHeat, SummerHeat maxSummerHeat,
+                                        boolean isFruitBearing, boolean doesDropFruit) {
         super(properties);
         this.dormantStage = dormantStage;
+        this.fruitlessStage = fruitlessStage;
         this.fruitItem = fruitItem;
         this.branchKill = branchKill;
         this.branchBurn = branchBurn;
         this.winterDamageZone = winterDamageZone;
         this.minSummerHeat = minSummerHeat;
         this.maxSummerHeat = maxSummerHeat;
+        this.isFruitBearing = isFruitBearing;
         this.doesDropFruit = doesDropFruit;
     }
 
@@ -81,6 +89,16 @@ public class TemperateDeciduousFallLeaves extends LeavesBlock implements IForgeS
         boolean persistent = state.get(LeavesBlock.PERSISTENT);
 
         boolean nether = biome.getCategory() == Biome.Category.NETHER;
+
+        //In season fruit drop
+        /*
+        if (fruitlessStage != null && fruitItem != null && isFruitBearing && doesDropFruit && random.nextInt(100) == 0) {
+
+            BlockState newState = fruitlessStage.get().getDefaultState()
+                    .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+
+            worldIn.setBlockState(pos, newState, 2);
+        }*/
 
         if (dormantStage != null) {
             //Zone 9 to 10
@@ -240,6 +258,27 @@ public class TemperateDeciduousFallLeaves extends LeavesBlock implements IForgeS
             worldIn.setBlockState(pos, newState, 2);
 
         }
+    }
+
+    @Override
+    public ActionResultType onBlockActivated(BlockState state, World worldIn, BlockPos pos, PlayerEntity player, Hand handIn, BlockRayTraceResult hit) {
+        if (!worldIn.isRemote && isFruitBearing && fruitlessStage != null && fruitItem != null) {
+
+            int distance = state.get(LeavesBlock.DISTANCE);
+            boolean persistent = state.get(LeavesBlock.PERSISTENT);
+
+            Item item = fruitItem.get();
+            ItemEntity itemEntity = new ItemEntity(worldIn, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, item.getDefaultInstance());
+
+            worldIn.addEntity(itemEntity);
+
+            BlockState newState = fruitlessStage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+            worldIn.setBlockState(pos, newState, 2);
+
+            worldIn.playSound(null, pos, SoundEvents.BLOCK_GRASS_BREAK, SoundCategory.BLOCKS, 1.0F, 1.0F);
+
+        }
+        return ActionResultType.SUCCESS;
     }
 
     public int getFlammability(BlockState state, IBlockReader world, BlockPos pos, Direction face) {
