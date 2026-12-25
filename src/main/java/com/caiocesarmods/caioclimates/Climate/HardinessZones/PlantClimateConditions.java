@@ -187,7 +187,7 @@ public class PlantClimateConditions {
                 10, 12, 11, 0F, 1F, SummerHeat.WARM, SummerHeat.VERY_HOT, SummerHeat.VERY_HOT,
             null, false, false, DroughtPattern.ARID);
         PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "parana_pine_sapling"),
-                7, 10, 8, 0F, 1F, SummerHeat.MILD, SummerHeat.HOT, SummerHeat.WARM,
+                9, 10, 10, 0F, 1F, SummerHeat.MILD, SummerHeat.HOT, SummerHeat.WARM,
             null, false, false, DroughtPattern.SEMI_ARID_WINTER_RAIN,
                 DroughtPattern.SEMI_ARID_SUMMER_RAIN, DroughtPattern.ARID);
         PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "kapok_sapling"),

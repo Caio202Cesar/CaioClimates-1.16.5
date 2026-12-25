@@ -204,7 +204,7 @@ public class SummerTemperatureSetup {
         SummerTemperatureRegistry.register(new ResourceLocation("brbiomesmod", "araucaria_plateau"), 0.9F);
 
         SummerTemperatureRegistry.register(new ResourceLocation("brbiomesmod", "atlantic_forest"), 0.95F);
-        SummerTemperatureRegistry.register(new ResourceLocation("brbiomesmod", "atlantic_forest_hills"), 0.95F);
+        SummerTemperatureRegistry.register(new ResourceLocation("brbiomesmod", "atlantic_forest_hills"), 0.9F);
         SummerTemperatureRegistry.register(new ResourceLocation("brbiomesmod", "atlantic_forest_beach"), 0.95F);
         SummerTemperatureRegistry.register(new ResourceLocation("brbiomesmod", "atlantic_forest_river"), 0.95F);
 
