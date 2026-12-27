@@ -83,51 +83,51 @@ public class PlantClimateConditions {
                 2, 7, 3,0F, 1F, SummerHeat.COOLER, SummerHeat.WARM, SummerHeat.WARM,
             null, false, false);
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "avocado_sapling"),
-                8, 12, 10,0F, 1F, SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.HOT,
+                8, 12, 10, 8,0F, 1F, SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.HOT,
             null, false, false, DroughtPattern.SEMI_ARID_WINTER_RAIN,
                 DroughtPattern.SEMI_ARID_SUMMER_RAIN, DroughtPattern.ARID);
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "bald_cypress_sapling"),
-                4, 11, 5,0F, 1F, SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
+                4, 11, 5, 4,0F, 1F, SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
             null, false, false);
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "banana_sapling"),
-                9, 12, 10,0F, 1F, SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.VERY_HOT,
+                9, 12, 10, 9,0F, 1F, SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.VERY_HOT,
                 Biome.RainType.NONE, false, false);
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "baobab_sapling"),
-                10, 12, 11,0F, 1F, SummerHeat.HOT, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
-                Biome.RainType.RAIN, false, false);
+                10, 12, 11, 10,0F, 1F, SummerHeat.HOT, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
+                Biome.RainType.RAIN, false, false); //Leaf hardiness is 10 because it must suffer leaf damage when zone 10 gets too close to 9 (10a, equivalent, limiting it to the warmest sites in zone 10, equivalent to 10b)
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "beech_sapling"),
-                4, 8, 8,0.4F, 1F, SummerHeat.COOLER, SummerHeat.WARM, SummerHeat.WARM,
+                4, 8, 8, 4,0.4F, 1F, SummerHeat.COOLER, SummerHeat.WARM, SummerHeat.WARM,
                 Biome.RainType.NONE, false, false);
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "bismarck_palm_sapling"),
-                9, 12, 10,0F, 1F, SummerHeat.HOT, SummerHeat.SCORCHING, SummerHeat.SCORCHING,
+                9, 12, 10, 9,0F, 1F, SummerHeat.HOT, SummerHeat.SCORCHING, SummerHeat.SCORCHING,
             null, false, false);
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "black_poplar_sapling"),
-                2, 10, 4,0F, 1F, SummerHeat.COOLER, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
+                2, 10, 2, 4,0F, 1F, SummerHeat.COOLER, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
             null, false, false);
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "blackwood_acacia_sapling"),
-                8, 10, 9,0F, 1F, SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.HOT,
+                8, 10, 9, 8,0F, 1F, SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.HOT,
             null, false, false, DroughtPattern.SEMI_ARID_WINTER_RAIN,
                 DroughtPattern.SEMI_ARID_SUMMER_RAIN, DroughtPattern.ARID);
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "canary_date_sapling"),
-                8, 12, 9,0.0F, 1F, SummerHeat.HOT, SummerHeat.VERY_HOT, SummerHeat.HOT,
+                9, 12, 9, 8,0.0F, 1F, SummerHeat.HOT, SummerHeat.VERY_HOT, SummerHeat.HOT,
                 Biome.RainType.NONE, false, false);
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "cinnamon_sapling"),
-                10, 12, 11,0.8F, 1F, SummerHeat.HOT, SummerHeat.VERY_HOT, SummerHeat.HOT,
+                10, 12, 11, 10,0.8F, 1F, SummerHeat.HOT, SummerHeat.VERY_HOT, SummerHeat.HOT,
                 Biome.RainType.NONE, false, false);
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "crape_myrtle_red_sapling"),
-                5, 12, 7,0.0F, 1F, SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
+                5, 12, 7, 5, 0.0F, 1F, SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
             null, false, false);
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "crape_myrtle_purple_sapling"),
-                5, 12, 7,0.0F, 1F, SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
+                5, 12, 7, 5,0.0F, 1F, SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
             null, false, false);
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "crape_myrtle_white_sapling"),
-                5, 12, 7,0.0F, 1F, SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
+                5, 12, 7, 5,0.0F, 1F, SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
             null, false, false);
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "crape_myrtle_pink_sapling"),
-                5, 12, 7,0.0F, 1F, SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
+                5, 12, 7, 5,0.0F, 1F, SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
             null, false, false);
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "pohutukawa_sapling"),
-                9, 12, 10,0.0F, 1F, SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.HOT,
+                9, 12, 10, 8,0.0F, 1F, SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.HOT,
             null, false, false, DroughtPattern.ARID);
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "durian_sapling"),
                 11, 12, 11,0.7F, 1F, SummerHeat.HOT, SummerHeat.VERY_HOT, SummerHeat.HOT,
@@ -215,7 +215,7 @@ public class PlantClimateConditions {
                 DroughtPattern.SEMI_ARID_WINTER_RAIN, DroughtPattern.SEMI_ARID_SUMMER_RAIN);
 
         PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "imbuia_sapling"),
-                9, 10, 10, 0.76F, 1F, SummerHeat.HOT, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
+                9, 10, 10, 8, 0.76F, 1F, SummerHeat.HOT, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
                 Biome.RainType.NONE, false, true);
 
     }
