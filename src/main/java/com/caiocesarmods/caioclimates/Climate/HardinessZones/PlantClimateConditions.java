@@ -150,6 +150,14 @@ public class PlantClimateConditions {
                 SummerHeat.HOT, SummerHeat.SCORCHING, SummerHeat.VERY_HOT, SummerHeat.UNBEARABLE,
                 Biome.RainType.RAIN, false, false); //Leaf hardiness is 10 because it must suffer leaf damage when zone 10 gets too close to 9 (10a, equivalent, limiting it to the warmest sites in zone 10, equivalent to 10b)
 
+
+        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "blue_spruce_sapling"),
+                2, 7, 3, 2,
+                0.0F, 0.6F,
+                SummerHeat.TUNDRA_COLD, SummerHeat.WARM, SummerHeat.WARM, SummerHeat.HOT,
+                null, false, false);
+
+
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "european_beech_sapling"),
                 4, 8, 8, 4,
                 0.4F, 1F,
