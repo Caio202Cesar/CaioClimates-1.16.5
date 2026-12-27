@@ -21,28 +21,20 @@ public class PlantClimateConditions {
     private static final Map<ResourceLocation, SaplingHardiness> RANGES = new HashMap<>();
 
     public static void register(ResourceLocation sapling,
-                                int minZone,
-                                int maxZone,
-                                int minSaplingWinterHardiness,
-                                int leafColdHardiness,
-                                float minDownfall,
-                                float maxDownfall,
-                                SummerHeat minSummerHeat,
-                                SummerHeat maxSummerHeat,
-                                SummerHeat maxSaplingSummerHardiness,
-                                SummerHeat leafScorchingTemperature,
+                                int minZone, int maxZone, int minSaplingWinterHardiness, int leafColdHardiness,
+                                float minDownfall, float maxDownfall,
+                                SummerHeat minSummerHeat, SummerHeat maxSummerHeat, SummerHeat maxSaplingSummerHardiness, SummerHeat leafScorchingTemperature,
                                 Biome.RainType restrictedRainType,
-                                boolean canGrowUnderGlass,
-                                boolean needsCanopySheltering,
+                                boolean canGrowUnderGlass, boolean needsCanopySheltering,
                                 DroughtPattern... restrictedDroughtPatterns) {
+
         RANGES.put(sapling, new SaplingHardiness(
                 minZone, maxZone, minSaplingWinterHardiness, leafColdHardiness,
                 minDownfall, maxDownfall,
                 minSummerHeat, maxSummerHeat, maxSaplingSummerHardiness, leafScorchingTemperature,
                 restrictedRainType, canGrowUnderGlass, needsCanopySheltering, restrictedDroughtPatterns));
 
-        //If the species can grow in phoenix, it's leaf scorching is unbearable.
-
+        //If the species can grow in Phoenix, AZ, its leaf scorching is unbearable.
         /// Vanilla Minecraft
         PlantClimateConditions.register(new ResourceLocation("minecraft", "oak_sapling"),
                 3, 10, 5, 3,
@@ -392,7 +384,7 @@ public class PlantClimateConditions {
         PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "imbuia_sapling"),
                 9, 10, 10, 8,
                 0.76F, 1F,
-                SummerHeat.MILD, SummerHeat.WARM, SummerHeat.WARM, SummerHeat.VERY_HOT,
+                SummerHeat.MILD, SummerHeat.WARM, SummerHeat.WARM, SummerHeat.HOT,
                 Biome.RainType.NONE,
                 false, true);
 
