@@ -69,10 +69,12 @@ public class PlantClimateConditions {
 
     /// Caio Cesar's Biomes saplings
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "acerola_sapling"),
-                9, 12, 10, 9,0F, 1F, SummerHeat.HOT, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
+                9, 12, 10, 9,0F, 1F,
+                SummerHeat.HOT, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
             null, false, false);
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "agathis_sapling"),
-                8, 12, 10,0F, 1F, SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.HOT,
+                8, 12, 10, 7,0F, 1F,
+                SummerHeat.WARM, SummerHeat.VERY_HOT, SummerHeat.HOT,
                 Biome.RainType.NONE, false, false);
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "aleppo_pine_sapling"),
                 8, 10, 8,0F, 1F, SummerHeat.HOT, SummerHeat.SCORCHING, SummerHeat.SCORCHING,
