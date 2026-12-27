@@ -187,7 +187,7 @@ public class PlantClimateConditions {
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "canary_date_sapling"),
                 9, 12, 9, 8,
                 0.0F, 1F,
-                SummerHeat.HOT, SummerHeat.SCORCHING, SummerHeat.HOT, SummerHeat.UNBEARABLE,
+                SummerHeat.HOT, SummerHeat.SCORCHING, SummerHeat.VERY_HOT, SummerHeat.UNBEARABLE,
                 Biome.RainType.NONE, false, false);
 
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "cinnamon_sapling"),
