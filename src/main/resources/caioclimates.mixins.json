@@ -19,7 +19,7 @@
     "AbstractFireBlockMixin",
     "FireBlockMixin",
     "CocoaBlockMixin",
-    "JungleTreeMixin",
+    "BigTreeMixin",
     "SweetBerryBushBlockMixin",
     "ClimaticSaplingBlockMixin"
   ],

@@ -17,6 +17,7 @@ public class SaplingHardiness {
     private final int minZone;
     private final int maxZone;
     private final int minSaplingWinterHardiness;
+    private final int leafColdHardiness;
 
     private final float minDownfall;
     private final float maxDownfall;
@@ -24,6 +25,7 @@ public class SaplingHardiness {
     private final SummerHeat minSummerHeat;
     private final SummerHeat maxSummerHeat;
     private final SummerHeat maxSaplingSummerHardiness;
+    //private final SummerHeat leafHeatHardiness;
 
     private final Biome.RainType restrictedRainType;
     //private final Biome.RainType restrictedRainTypeForSapling;
@@ -36,6 +38,7 @@ public class SaplingHardiness {
     public SaplingHardiness(int minZone,
                             int maxZone,
                             int minSaplingWinterHardiness,
+                            int leafColdHardiness,
                             float minDownfall,
                             float maxDownfall,
                             SummerHeat minSummerHeat,
@@ -49,6 +52,7 @@ public class SaplingHardiness {
         this.minZone = minZone;
         this.maxZone = maxZone;
         this.minSaplingWinterHardiness = minSaplingWinterHardiness;
+        this.leafColdHardiness = leafColdHardiness;
         this.minDownfall = minDownfall;
         this.maxDownfall = maxDownfall;
         this.minSummerHeat = minSummerHeat;

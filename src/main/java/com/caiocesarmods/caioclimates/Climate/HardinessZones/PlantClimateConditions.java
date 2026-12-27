@@ -24,6 +24,7 @@ public class PlantClimateConditions {
                                 int minZone,
                                 int maxZone,
                                 int minSaplingWinterHardiness,
+                                int leafColdHardiness,
                                 float minDownfall,
                                 float maxDownfall,
                                 SummerHeat minSummerHeat,
@@ -33,24 +34,24 @@ public class PlantClimateConditions {
                                 boolean canGrowUnderGlass,
                                 boolean needsCanopySheltering,
                                 DroughtPattern... restrictedDroughtPatterns) {
-        RANGES.put(sapling, new SaplingHardiness(minZone, maxZone, minSaplingWinterHardiness, minDownfall, maxDownfall, minSummerHeat, maxSummerHeat,
+        RANGES.put(sapling, new SaplingHardiness(minZone, maxZone, minSaplingWinterHardiness, leafColdHardiness, minDownfall, maxDownfall, minSummerHeat, maxSummerHeat,
                 maxSaplingSummerHardiness, restrictedRainType, canGrowUnderGlass, needsCanopySheltering, restrictedDroughtPatterns));
 
     /// Vanilla Minecraft
         PlantClimateConditions.register(new ResourceLocation("minecraft", "oak_sapling"),
-                3, 10, 5, 0F, 1F, SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.HOT,
+                3, 10, 5, 3, 0F, 1F, SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.HOT,
             null, false, false);
         PlantClimateConditions.register(new ResourceLocation("minecraft", "spruce_sapling"),
-                1, 7, 1, 0F, 0.84F, SummerHeat.COOLER, SummerHeat.HOT, SummerHeat.HOT,
+                1, 7, 2, 1, 0F, 0.84F, SummerHeat.COOLER, SummerHeat.HOT, SummerHeat.HOT,
             null, false, false);
         PlantClimateConditions.register(new ResourceLocation("minecraft", "birch_sapling"),
-                2, 7, 3,0F, 1F, SummerHeat.COOLER, SummerHeat.WARM, SummerHeat.WARM,
+                2, 7, 3, 2,0F, 1F, SummerHeat.COOLER, SummerHeat.WARM, SummerHeat.WARM,
                 Biome.RainType.NONE, false, false);
         PlantClimateConditions.register(new ResourceLocation("minecraft", "jungle_sapling"), //Max zone 11 because of cacao
-                11, 12, 11,0F, 1F, SummerHeat.WARM, SummerHeat.VERY_HOT, SummerHeat.HOT,
+                11, 12, 11,10,0F, 1F, SummerHeat.WARM, SummerHeat.VERY_HOT, SummerHeat.HOT,
             null, false, false, DroughtPattern.SEMI_ARID_WINTER_RAIN, DroughtPattern.SEMI_ARID_SUMMER_RAIN, DroughtPattern.ARID);
         PlantClimateConditions.register(new ResourceLocation("minecraft", "acacia_sapling"),
-                9, 12, 10,0F, 1F, SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.SCORCHING,
+                9, 12, 10, 9, 0F, 1F, SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.SCORCHING,
                 Biome.RainType.RAIN, false, false);
         PlantClimateConditions.register(new ResourceLocation("minecraft", "dark_oak_sapling"),
                 3, 9, 5,0F, 1F, SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.HOT,
