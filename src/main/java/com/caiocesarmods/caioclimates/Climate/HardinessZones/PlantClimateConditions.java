@@ -54,18 +54,22 @@ public class PlantClimateConditions {
                 9, 12, 10, 9, 0F, 1F, SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.SCORCHING,
                 Biome.RainType.RAIN, false, false);
         PlantClimateConditions.register(new ResourceLocation("minecraft", "dark_oak_sapling"),
-                3, 9, 5,0F, 1F, SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.HOT,
+                3, 9, 5, 3,0F, 1F, SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.HOT,
                 Biome.RainType.NONE, false, false);
         PlantClimateConditions.register(new ResourceLocation("minecraft", "bamboo_sapling"),
-                4, 12, 7,0F, 1F, SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.VERY_HOT,
-            null, false, false);
-        PlantClimateConditions.register(new ResourceLocation("minecraft", "sweet_berry_bush"),
-                0, 6, 0,0F, 1F, SummerHeat.ICY, SummerHeat.MILD, SummerHeat.MILD,
-            null, false, false);
+                4, 12, 7, 4,0F, 1F, SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.VERY_HOT,
+            null, false, true);
+
+        PlantClimateConditions.register(new ResourceLocation("minecraft", "bamboo_tree_sapling"),
+                4, 12, 7, 4,0F, 1F, SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.VERY_HOT,
+                null, false, true);
+
+        //Use another register method, not aimed to trees;
+        //PlantClimateConditions.register(new ResourceLocation("minecraft", "sweet_berry_bush"), 0, 6, 0, 0, 0F, 1F, SummerHeat.ICY, SummerHeat.MILD, SummerHeat.MILD, null, false, false);
 
     /// Caio Cesar's Biomes saplings
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "acerola_sapling"),
-                9, 12, 10,0F, 1F, SummerHeat.HOT, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
+                9, 12, 10, 9,0F, 1F, SummerHeat.HOT, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
             null, false, false);
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "agathis_sapling"),
                 8, 12, 10,0F, 1F, SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.HOT,
@@ -98,12 +102,15 @@ public class PlantClimateConditions {
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "beech_sapling"),
                 4, 8, 8, 4,0.4F, 1F, SummerHeat.COOLER, SummerHeat.WARM, SummerHeat.WARM,
                 Biome.RainType.NONE, false, false);
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "bismarck_palm_sapling"),
-                9, 12, 10, 9,0F, 1F, SummerHeat.HOT, SummerHeat.SCORCHING, SummerHeat.SCORCHING,
-            null, false, false);
+
+        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "silver_bismarck_palm_sapling"),
+                9, 12, 10, 9,0F, 1F,
+                SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.SCORCHING, null, false, false);
+
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "black_poplar_sapling"),
-                2, 10, 2, 4,0F, 1F, SummerHeat.COOLER, SummerHeat.SCORCHING, SummerHeat.VERY_HOT,
-            null, false, false);
+                2, 10, 2, 4,0F, 1F,
+                SummerHeat.COOLER, SummerHeat.SCORCHING, SummerHeat.VERY_HOT, null, false, false);
+
         PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "blackwood_acacia_sapling"),
                 8, 10, 9, 8,0F, 1F, SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.HOT,
             null, false, false, DroughtPattern.SEMI_ARID_WINTER_RAIN,
