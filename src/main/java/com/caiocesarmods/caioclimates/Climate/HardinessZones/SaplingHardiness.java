@@ -25,7 +25,7 @@ public class SaplingHardiness {
     private final SummerHeat minSummerHeat;
     private final SummerHeat maxSummerHeat;
     private final SummerHeat maxSaplingSummerHardiness;
-    //private final SummerHeat leafHeatHardiness;
+    private final SummerHeat leafScorchingTemperature;
 
     private final Biome.RainType restrictedRainType;
     //private final Biome.RainType restrictedRainTypeForSapling;
@@ -44,6 +44,7 @@ public class SaplingHardiness {
                             SummerHeat minSummerHeat,
                             SummerHeat maxSummerHeat,
                             SummerHeat maxSaplingSummerHardiness,
+                            SummerHeat leafScorchingTemperature,
                             Biome.RainType restrictedRainType,
                             boolean canGrowUnderGlass,
                             boolean needsCanopySheltering,
@@ -58,6 +59,7 @@ public class SaplingHardiness {
         this.minSummerHeat = minSummerHeat;
         this.maxSummerHeat = maxSummerHeat;
         this.maxSaplingSummerHardiness = maxSaplingSummerHardiness;
+        this.leafScorchingTemperature = leafScorchingTemperature;
         this.restrictedRainType = restrictedRainType;
         this.canGrowUnderGlass = canGrowUnderGlass;
         this.needsCanopySheltering = needsCanopySheltering; //trees like yerba-mate, tea, imbuia

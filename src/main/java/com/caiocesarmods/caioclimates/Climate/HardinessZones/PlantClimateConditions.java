@@ -30,12 +30,16 @@ public class PlantClimateConditions {
                                 SummerHeat minSummerHeat,
                                 SummerHeat maxSummerHeat,
                                 SummerHeat maxSaplingSummerHardiness,
+                                SummerHeat leafScorchingTemperature,
                                 Biome.RainType restrictedRainType,
                                 boolean canGrowUnderGlass,
                                 boolean needsCanopySheltering,
                                 DroughtPattern... restrictedDroughtPatterns) {
-        RANGES.put(sapling, new SaplingHardiness(minZone, maxZone, minSaplingWinterHardiness, leafColdHardiness, minDownfall, maxDownfall, minSummerHeat, maxSummerHeat,
-                maxSaplingSummerHardiness, restrictedRainType, canGrowUnderGlass, needsCanopySheltering, restrictedDroughtPatterns));
+        RANGES.put(sapling, new SaplingHardiness(
+                minZone, maxZone, minSaplingWinterHardiness, leafColdHardiness,
+                minDownfall, maxDownfall,
+                minSummerHeat, maxSummerHeat, maxSaplingSummerHardiness, leafScorchingTemperature,
+                restrictedRainType, canGrowUnderGlass, needsCanopySheltering, restrictedDroughtPatterns));
 
     /// Vanilla Minecraft
         PlantClimateConditions.register(new ResourceLocation("minecraft", "oak_sapling"),
