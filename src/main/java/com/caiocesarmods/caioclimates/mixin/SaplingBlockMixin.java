@@ -36,7 +36,7 @@ public abstract class SaplingBlockMixin {
     private void restrictNaturalGrowth(BlockState state, ServerWorld world, BlockPos pos, Random random, CallbackInfo ci) {
 
         ResourceLocation sapling = state.getBlock().getRegistryName();
-        String currentSeason = Season.getSeason(world.getDayTime());
+        Season currentSeason = Season.getSeason(world.getDayTime());
 
         int zone = HardinessZones.getZone(world, pos);
         int minZone = PlantClimateConditions.getMinWinterHardinessForPlant(sapling);
@@ -61,19 +61,19 @@ public abstract class SaplingBlockMixin {
         }
 
         //Sapling kill by frost
-        if ("WINTER".equals(currentSeason) && tooColdWinter && tooColdWinterForUnshelteredSapling && random.nextInt(10) == 0) {
+        if (currentSeason == Season.WINTER && tooColdWinter && tooColdWinterForUnshelteredSapling && random.nextInt(10) == 0) {
             world.setBlockState(pos, Blocks.DEAD_BUSH.getDefaultState());
             return;
         }
 
         //Sapling kill by heat
-        if ("SUMMER".equals(currentSeason) && tooHotSummerForUnshelteredSapling && random.nextInt(10) == 0) {
+        if (currentSeason == Season.SUMMER && tooHotSummerForUnshelteredSapling && random.nextInt(10) == 0) {
             world.setBlockState(pos, Blocks.DEAD_BUSH.getDefaultState());
             return;
         }
 
         if (needsShelteringFromCanopy && !isProtectedByLeaves(world, pos)
-                && ("SUMMER".equals(currentSeason) || "WINTER".equals(currentSeason)) && random.nextInt(10) == 0) {
+                && (currentSeason == Season.SUMMER || currentSeason == Season.WINTER) && random.nextInt(10) == 0) {
 
             world.setBlockState(pos, Blocks.DEAD_BUSH.getDefaultState());
         }

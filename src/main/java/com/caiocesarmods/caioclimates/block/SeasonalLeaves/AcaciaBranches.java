@@ -77,7 +77,7 @@ public class AcaciaBranches extends LeavesBlock implements IForgeShearable {
         int distance = state.get(LeavesBlock.DISTANCE);
         boolean persistent = state.get(LeavesBlock.PERSISTENT);
 
-        String phase = SeasonalPhase.getPhase(worldIn.getDayTime());
+        SeasonalPhase phase = SeasonalPhase.getPhase(worldIn.getDayTime());
 
         if (nextStage != null) {
             DroughtPattern pattern = DroughtPatternRegistry.get(biome);
@@ -86,7 +86,7 @@ public class AcaciaBranches extends LeavesBlock implements IForgeShearable {
                 return;
             }
 
-            float rainChance = pattern.getRainChance(SeasonalPhase.valueOf(phase));
+            float rainChance = pattern.getRainChance(SeasonalPhase.valueOf(String.valueOf(phase)));
 
             if (rainChance > 0.50F && random.nextFloat() < rainChance) {
 
@@ -98,11 +98,11 @@ public class AcaciaBranches extends LeavesBlock implements IForgeShearable {
             }
         }
 
-        String currentSeason = Season.getSeason(worldIn.getDayTime());
+        Season currentSeason = Season.getSeason(worldIn.getDayTime());
 
         if (branchKill != null) {
             //frost burn
-            if ((("WINTER".equals(currentSeason) && doesWinterCauseFrostDamage(worldIn, pos))
+            if (((currentSeason == Season.WINTER && doesWinterCauseFrostDamage(worldIn, pos))
                     || ((isSummerColdBurning(worldIn, pos)))) && random.nextInt(15) == 0) {
 
                 BlockState newState = branchKill.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
@@ -110,7 +110,7 @@ public class AcaciaBranches extends LeavesBlock implements IForgeShearable {
             }
 
             //heat burn/scorching
-            if ("SUMMER".equals(currentSeason) && doesSummerCauseScorching(worldIn, pos) && (random.nextInt(15) == 0)) {
+            if (currentSeason == Season.SUMMER && doesSummerCauseScorching(worldIn, pos) && (random.nextInt(15) == 0)) {
 
                 BlockState newState = branchKill.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
                 worldIn.setBlockState(pos, newState, 2);

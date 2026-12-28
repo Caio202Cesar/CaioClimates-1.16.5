@@ -40,10 +40,7 @@ public class FrostSmeltingHandler {
          * 2. SEASON
          * --------------------------------
          */
-        String phase =
-                SeasonalPhase.getPhase(
-                        world.getDayTime()
-                );
+        String phase = String.valueOf(SeasonalPhase.getPhase(world.getDayTime()));
 
         boolean winter =
                 phase.equals("EARLY_WINTER")

@@ -65,8 +65,8 @@ public class TropicalSubtropicalDeciduousBranches extends LeavesBlock implements
 
     @Override
     public void randomTick(BlockState state, ServerWorld worldIn, BlockPos pos, Random random) {
-        String currentSeason = Season.getSeason(worldIn.getDayTime());
-        String phase = SeasonalPhase.getPhase(worldIn.getDayTime());
+        String currentSeason = String.valueOf(Season.getSeason(worldIn.getDayTime()));
+        String phase = String.valueOf(SeasonalPhase.getPhase(worldIn.getDayTime()));
 
         Biome biome = worldIn.getBiome(pos);
         float temp = biome.getTemperature(pos);

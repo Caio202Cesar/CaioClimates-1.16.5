@@ -77,10 +77,7 @@ public class FrostHandler {
          * --------------------------------
          */
 
-        String phase =
-                SeasonalPhase.getPhase(
-                        world.getDayTime()
-                );
+        String phase = String.valueOf(SeasonalPhase.getPhase(world.getDayTime()));
 
         /*
          * --------------------------------

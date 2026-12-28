@@ -101,9 +101,9 @@ public class BuddingLeavesBlock extends LeavesBlock implements IGrowable {
 
         }
 
-        String currentSeason = Season.getSeason(worldIn.getDayTime());
+        Season currentSeason = Season.getSeason(worldIn.getDayTime());
 
-        if (frostDamage != null && ("WINTER".equals(currentSeason) &&
+        if (frostDamage != null && (currentSeason == Season.WINTER &&
                 doesWinterCauseFrostDamage(worldIn, pos) || isSummerColdBurning(worldIn, pos))
                 && random.nextInt(15) == 0) {
 

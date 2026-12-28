@@ -29,8 +29,7 @@ public class DroughtHandler {
                     : 0.0F;
         }
 
-        SeasonalPhase phase = SeasonalPhase.valueOf(
-                SeasonalPhase.getPhase(world.getDayTime()));
+        SeasonalPhase phase = SeasonalPhase.getPhase(world.getDayTime());
 
         return pattern.getRainChance(phase);
     }

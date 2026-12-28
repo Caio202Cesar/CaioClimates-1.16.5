@@ -29,7 +29,7 @@ public class BiomeHUDHandler {
         BlockPos pos = player.getPosition();
         Biome biome = world.getBiome(pos);
 
-        String season = Season.getSeason(dayTime);
+        String season = String.valueOf(Season.getSeason(dayTime));
 
         String subSeason = String.valueOf(SeasonalPhase.getPhase(dayTime));
 

@@ -8,7 +8,7 @@ import net.minecraft.world.server.ServerWorld;
 public class SnowMeltHandler {
 
     public static boolean shouldMelt(ServerWorld world, BlockPos pos) {
-        String currentSeason = Season.getSeason(world.getDayTime());
+        String currentSeason = String.valueOf(Season.getSeason(world.getDayTime()));
 
         Biome biome = world.getBiome(pos);
         float temperature = biome.getTemperature(pos);

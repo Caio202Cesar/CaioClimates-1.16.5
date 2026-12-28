@@ -63,7 +63,7 @@ public class EvergreenLeaves extends LeavesBlock implements IForgeShearable {
 
     @Override
     public void randomTick(BlockState state, ServerWorld worldIn, BlockPos pos, Random random) {
-        String currentSeason = Season.getSeason(worldIn.getDayTime());
+        String currentSeason = String.valueOf(Season.getSeason(worldIn.getDayTime()));
 
         Biome biome = worldIn.getBiome(pos);
 

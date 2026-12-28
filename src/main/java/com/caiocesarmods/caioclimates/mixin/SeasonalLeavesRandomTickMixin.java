@@ -2,6 +2,7 @@ package com.caiocesarmods.caioclimates.mixin;
 
 import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPattern;
 import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPatternRegistry;
+import com.caiocesarmods.caioclimates.Climate.HardinessZones.HardinessZones;
 import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import com.caiocesarmods.caioclimates.block.ModBlocks;
 import com.caiocesarmods.caioclimates.Seasons.Season;
@@ -15,12 +16,16 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.server.ServerWorld;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Random;
+
+import static net.minecraft.block.LeavesBlock.DISTANCE;
+import static net.minecraft.block.LeavesBlock.PERSISTENT;
 
 @Mixin(LeavesBlock.class)
 public abstract class SeasonalLeavesRandomTickMixin {
@@ -44,38 +49,37 @@ public abstract class SeasonalLeavesRandomTickMixin {
             method = "randomTick",
             at = @At("HEAD")
     )
-    private void birchLeavesSeasonalTick(
-            BlockState state,
-            ServerWorld world,
-            BlockPos pos,
-            Random random,
-            CallbackInfo ci) {
+    private void birchLeavesSeasonalTick(BlockState state, ServerWorld worldIn,
+                                         BlockPos pos, Random random, CallbackInfo ci) {
 
         if (state.getBlock() != Blocks.BIRCH_LEAVES) {
             return;
         }
 
-        String season = Season.getSeason(world.getDayTime());
+        SeasonalPhase phase = SeasonalPhase.getPhase(worldIn.getDayTime());
 
-        if (season.equals("FALL")) {
+        int zone = HardinessZones.getZone(worldIn, pos);
 
-            if (random.nextInt(30) == 0) {
-                world.setBlockState(
-                        pos,
-                        ModBlocks.BIRCH_FALL_LEAVES.get().getDefaultState(),
-                        3
-                );
-            }
+        int distance = state.get(LeavesBlock.DISTANCE);
+        boolean persistent = state.get(LeavesBlock.PERSISTENT);
 
-        } else if (season.equals("WINTER")) {
+        Biome biome = worldIn.getBiome(pos);
+        boolean nether = biome.getCategory() == Biome.Category.NETHER;
 
-            if (random.nextInt(2) == 0) {
-                world.setBlockState(
-                        pos,
-                        ModBlocks.BIRCH_FALL_LEAVES.get().getDefaultState(),
-                        3
-                );
-            }
+        if (caioClimates_1_16_5$isSummerStageOutdated(worldIn, zone)) {
+
+            worldIn.setBlockState(pos, ModBlocks.BIRCH_FALL_LEAVES.get().getDefaultState()
+                            .with(DISTANCE, distance).with(PERSISTENT, persistent), 3);
+
+            return;
+        }
+
+        else if (caioClimates_1_16_5$shouldAdvanceToFall(phase, zone, random, true)) {
+
+            worldIn.setBlockState(pos, ModBlocks.BIRCH_FALL_LEAVES.get().getDefaultState()
+                    .with(DISTANCE, distance).with(PERSISTENT, persistent), 3);
+
+            return;
         }
     }
 
@@ -98,46 +102,45 @@ public abstract class SeasonalLeavesRandomTickMixin {
             method = "randomTick",
             at = @At("HEAD")
     )
-    private void darkOakLeavesSeasonalTick(
-            BlockState state,
-            ServerWorld world,
-            BlockPos pos,
-            Random random,
-            CallbackInfo ci) {
+    private void darkOakLeavesSeasonalTick(BlockState state, ServerWorld worldIn, BlockPos pos,
+                                           Random random, CallbackInfo ci) {
 
         if (state.getBlock() != Blocks.DARK_OAK_LEAVES) {
             return;
         }
 
-        String season = Season.getSeason(world.getDayTime());
+        SeasonalPhase phase = SeasonalPhase.getPhase(worldIn.getDayTime());
 
-        if (season.equals("FALL")) {
+        int zone = HardinessZones.getZone(worldIn, pos);
 
-            if (random.nextInt(30) == 0) {
+        int distance = state.get(LeavesBlock.DISTANCE);
+        boolean persistent = state.get(LeavesBlock.PERSISTENT);
 
-                int dropCount = random.nextInt(2);
+        Biome biome = worldIn.getBiome(pos);
+        boolean nether = biome.getCategory() == Biome.Category.NETHER;
 
-                ItemStack itemStack = new ItemStack(ModItems.DARK_OAK_ACORN.get(), dropCount);
-                ItemEntity itemEntity = new ItemEntity(world, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, itemStack);
+        if (caioClimates_1_16_5$isSummerStageOutdated(worldIn, zone)) {
 
-                world.addEntity(itemEntity);
+            //Without fruit drop
+            worldIn.setBlockState(pos, ModBlocks.DARK_OAK_FALL_LEAVES.get().getDefaultState()
+                    .with(DISTANCE, distance).with(PERSISTENT, persistent), 3);
 
-                world.setBlockState(
-                        pos,
-                        ModBlocks.DARK_OAK_FALL_LEAVES.get().getDefaultState(),
-                        3
-                );
-            }
+            return;
+        }
 
-        } else if (season.equals("WINTER")) {
+        else if (caioClimates_1_16_5$shouldAdvanceToFall(phase, zone, random, true)) {
 
-            if (random.nextInt(2) == 0) {
-                world.setBlockState(
-                        pos,
-                        ModBlocks.DARK_OAK_FALL_LEAVES.get().getDefaultState(),
-                        3
-                );
-            }
+            int dropCount = random.nextInt(2);
+
+            ItemStack itemStack = new ItemStack(ModItems.DARK_OAK_ACORN.get(), dropCount);
+            ItemEntity itemEntity = new ItemEntity(worldIn, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, itemStack);
+
+            worldIn.addEntity(itemEntity);
+
+            worldIn.setBlockState(pos, ModBlocks.DARK_OAK_FALL_LEAVES.get().getDefaultState()
+                    .with(DISTANCE, distance).with(PERSISTENT, persistent), 3);
+
+            return;
         }
     }
 
@@ -160,46 +163,45 @@ public abstract class SeasonalLeavesRandomTickMixin {
             method = "randomTick",
             at = @At("HEAD")
     )
-    private void oakLeavesSeasonalTick(
-            BlockState state,
-            ServerWorld world,
-            BlockPos pos,
-            Random random,
-            CallbackInfo ci) {
+    private void oakLeavesSeasonalTick(BlockState state, ServerWorld worldIn,
+                                       BlockPos pos, Random random, CallbackInfo ci) {
 
         if (state.getBlock() != Blocks.OAK_LEAVES) {
             return;
         }
 
-        String season = Season.getSeason(world.getDayTime());
+        SeasonalPhase phase = SeasonalPhase.getPhase(worldIn.getDayTime());
 
-        if (season.equals("FALL")) {
+        int zone = HardinessZones.getZone(worldIn, pos);
 
-            if (random.nextInt(30) == 0) {
+        int distance = state.get(LeavesBlock.DISTANCE);
+        boolean persistent = state.get(LeavesBlock.PERSISTENT);
 
-                int dropCount = random.nextInt(2);
+        Biome biome = worldIn.getBiome(pos);
+        boolean nether = biome.getCategory() == Biome.Category.NETHER;
 
-                ItemStack itemStack = new ItemStack(ModItems.OAK_ACORN.get(), dropCount);
-                ItemEntity itemEntity = new ItemEntity(world, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, itemStack);
+        if (caioClimates_1_16_5$isSummerStageOutdated(worldIn, zone)) {
 
-                world.addEntity(itemEntity);
+            //Without fruit drop
+            worldIn.setBlockState(pos, ModBlocks.OAK_FALL_LEAVES.get().getDefaultState()
+                    .with(DISTANCE, distance).with(PERSISTENT, persistent), 3);
 
-                world.setBlockState(
-                        pos,
-                        ModBlocks.OAK_FALL_LEAVES.get().getDefaultState(),
-                        3
-                );
-            }
+            return;
+        }
 
-        } else if (season.equals("WINTER")) {
+        else if (caioClimates_1_16_5$shouldAdvanceToFall(phase, zone, random, true)) {
 
-            if (random.nextInt(2) == 0) {
-                world.setBlockState(
-                        pos,
-                        ModBlocks.OAK_FALL_LEAVES.get().getDefaultState(),
-                        3
-                );
-            }
+            int dropCount = random.nextInt(2);
+
+            ItemStack itemStack = new ItemStack(ModItems.OAK_ACORN.get(), dropCount);
+            ItemEntity itemEntity = new ItemEntity(worldIn, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, itemStack);
+
+            worldIn.addEntity(itemEntity);
+
+            worldIn.setBlockState(pos, ModBlocks.OAK_FALL_LEAVES.get().getDefaultState()
+                    .with(DISTANCE, distance).with(PERSISTENT, persistent), 3);
+
+            return;
         }
     }
 
@@ -240,27 +242,122 @@ public abstract class SeasonalLeavesRandomTickMixin {
             return;
         }
 
-        String phase = SeasonalPhase.getPhase(world.getDayTime());
+        SeasonalPhase phase = SeasonalPhase.getPhase(world.getDayTime());
         float temp = biome.getTemperature(pos);
 
-        float rainChance = pattern.getRainChance(SeasonalPhase.valueOf(phase));
+        float rainChance = pattern.getRainChance(SeasonalPhase.valueOf(String.valueOf(phase)));
         float dryness = 1.0F - rainChance;
 
         //Pattern for tropical climates
         if (temp > 0.9F) {
             if (dryness > 0.90F && random.nextFloat() < dryness) {
 
-                int distance = state.get(LeavesBlock.DISTANCE);
-                boolean persistent = state.get(LeavesBlock.PERSISTENT);
+                int distance = state.get(DISTANCE);
+                boolean persistent = state.get(PERSISTENT);
 
                 world.setBlockState(
                         pos,
                         ModBlocks.ACACIA_BRANCHES.get().getDefaultState()
-                            .with(LeavesBlock.DISTANCE, distance)
-                            .with(LeavesBlock.PERSISTENT, persistent),
+                            .with(DISTANCE, distance)
+                            .with(PERSISTENT, persistent),
                         3
                 );
             }
+        }
+    }
+
+    @Unique
+    private boolean caioClimates_1_16_5$isSummerStageOutdated(ServerWorld worldIn, int zone) {
+        SeasonalPhase phase = SeasonalPhase.getPhase(worldIn.getDayTime());
+
+        switch (zone) {
+            case 10:
+            case 9:
+                return phase.ordinal() >= SeasonalPhase.EARLY_WINTER.ordinal();
+            case 8:
+                return phase.ordinal() >= SeasonalPhase.LATE_FALL.ordinal();
+            case 7:
+            case 6:
+            case 5:
+                return phase.ordinal() >= SeasonalPhase.MID_FALL.ordinal();
+            default:
+                return phase.ordinal() >= SeasonalPhase.EARLY_FALL.ordinal();
+        }
+    }
+
+    @Unique
+    private boolean caioClimates_1_16_5$chance(Random random,
+                                               boolean useRandomChance,
+                                               int odds) {
+
+        return !useRandomChance || random.nextInt(odds) == 0;
+
+    }
+
+    @Unique
+    private boolean caioClimates_1_16_5$shouldAdvanceToFall(SeasonalPhase phase,
+                                                            int zone,
+                                                            Random random,
+                                                            boolean useRandomChance) {
+
+        switch (zone) {
+
+            case 10:
+                return (phase == SeasonalPhase.LATE_FALL
+                        && caioClimates_1_16_5$chance(random, useRandomChance, 65))
+                        || (phase.getSeason() == Season.WINTER
+                        && caioClimates_1_16_5$chance(random, useRandomChance, 25));
+
+            case 9:
+                return (phase == SeasonalPhase.LATE_FALL
+                        && caioClimates_1_16_5$chance(random, useRandomChance, 45))
+                        || (phase.getSeason() == Season.WINTER
+                        && caioClimates_1_16_5$chance(random, useRandomChance, 15));
+
+            case 8:
+                return (phase == SeasonalPhase.MID_FALL
+                        && caioClimates_1_16_5$chance(random, useRandomChance, 55))
+                        || (phase == SeasonalPhase.LATE_FALL
+                        && caioClimates_1_16_5$chance(random, useRandomChance, 35))
+                        || (phase.getSeason() == Season.WINTER
+                        && caioClimates_1_16_5$chance(random, useRandomChance, 5));
+
+            case 7:
+            case 6:
+                return (phase == SeasonalPhase.EARLY_FALL
+                        && caioClimates_1_16_5$chance(random, useRandomChance, 55))
+                        || (phase == SeasonalPhase.MID_FALL
+                        && caioClimates_1_16_5$chance(random, useRandomChance, 35))
+                        || (phase == SeasonalPhase.LATE_FALL
+                        && caioClimates_1_16_5$chance(random, useRandomChance, 15))
+                        || (phase.getSeason() == Season.WINTER
+                        && caioClimates_1_16_5$chance(random, useRandomChance, 5));
+
+            case 5:
+                return (phase == SeasonalPhase.EARLY_FALL
+                        && caioClimates_1_16_5$chance(random, useRandomChance, 35))
+                        || (phase == SeasonalPhase.MID_FALL
+                        && caioClimates_1_16_5$chance(random, useRandomChance, 25))
+                        || (phase == SeasonalPhase.LATE_FALL
+                        && caioClimates_1_16_5$chance(random, useRandomChance, 5))
+                        || (phase.getSeason() == Season.WINTER
+                        && caioClimates_1_16_5$chance(random, useRandomChance, 2));
+
+            case 4:
+                return (phase == SeasonalPhase.EARLY_FALL
+                        && caioClimates_1_16_5$chance(random, useRandomChance, 15))
+                        || (phase == SeasonalPhase.MID_FALL
+                        && caioClimates_1_16_5$chance(random, useRandomChance, 5))
+                        || ((phase == SeasonalPhase.LATE_FALL
+                        || phase.getSeason() == Season.WINTER)
+                        && caioClimates_1_16_5$chance(random, useRandomChance, 2));
+
+            //Boreal
+            default:
+                return (phase.getSeason() == Season.FALL
+                        && caioClimates_1_16_5$chance(random, useRandomChance, 5))
+                        || (phase.getSeason() == Season.WINTER
+                        && caioClimates_1_16_5$chance(random, useRandomChance, 2));
         }
     }
 }

@@ -37,7 +37,7 @@ public class BambooSaplingBlockMixin {
             CallbackInfo ci) {
 
         ResourceLocation bambooSapling = state.getBlock().getRegistryName();
-        String currentSeason = Season.getSeason(world.getDayTime());
+        Season currentSeason = Season.getSeason(world.getDayTime());
 
         int zone = HardinessZones.getZone(world, pos);
         int minZone = PlantClimateConditions.getMinWinterHardinessForPlant(bambooSapling);
@@ -60,13 +60,13 @@ public class BambooSaplingBlockMixin {
         }
 
         //Bamboo shoot kill by frost
-        if ("WINTER".equals(currentSeason) && tooColdWinter && tooColdWinterForSapling && random.nextInt(13) == 0) {
+        if (currentSeason == Season.WINTER && tooColdWinter && tooColdWinterForSapling && random.nextInt(13) == 0) {
             world.setBlockState(pos, ModBlocks.DEAD_BAMBOO_SHOOT.get().getDefaultState());
             return;
         }
 
         //Bamboo shoot kill by heat
-        if ("SUMMER".equals(currentSeason) && tooHotSummerForUnshelteredSapling && random.nextInt(10) == 0) {
+        if (currentSeason == Season.SUMMER && tooHotSummerForUnshelteredSapling && random.nextInt(10) == 0) {
             world.setBlockState(pos, ModBlocks.DEAD_BAMBOO_SHOOT.get().getDefaultState());
         }
     }

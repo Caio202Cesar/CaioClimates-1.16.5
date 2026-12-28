@@ -1,5 +1,6 @@
 package com.caiocesarmods.caioclimates.block.SeasonalLeaves;
 
+import com.caiocesarmods.caioclimates.Climate.HardinessZones.HardinessZones;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeatHelper;
 import com.caiocesarmods.caioclimates.Seasons.Season;
@@ -66,6 +67,7 @@ public class TemperateDeciduousLeaves extends LeavesBlock implements IForgeShear
         return true;
     }
 
+    /*
     @Override
     public void randomTick(BlockState state, ServerWorld worldIn, BlockPos pos, Random random) {
         String currentSeason = Season.getSeason(worldIn.getDayTime());
@@ -288,6 +290,179 @@ public class TemperateDeciduousLeaves extends LeavesBlock implements IForgeShear
             }
 
             if ("SUMMER".equals(currentSeason) && doesSummerCauseScorching(worldIn, pos) && (random.nextInt(15) == 0)) {
+
+                BlockState newState = leafBurning.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+                worldIn.setBlockState(pos, newState, 2);
+            }
+        }
+    }*/
+
+    private boolean shouldAdvanceToFall(SeasonalPhase phase,
+                                        int zone,
+                                        Random random,
+                                        boolean useRandomChance) {
+
+        switch (zone) {
+
+            case 10:
+                return (phase == SeasonalPhase.LATE_FALL
+                        && chance(random, useRandomChance, 65))
+                        || (phase.getSeason() == Season.WINTER
+                        && chance(random, useRandomChance, 25));
+
+            case 9:
+                return (phase == SeasonalPhase.LATE_FALL
+                        && chance(random, useRandomChance, 45))
+                        || (phase.getSeason() == Season.WINTER
+                        && chance(random, useRandomChance, 15));
+
+            case 8:
+                return (phase == SeasonalPhase.MID_FALL
+                        && chance(random, useRandomChance, 55))
+                        || (phase == SeasonalPhase.LATE_FALL
+                        && chance(random, useRandomChance, 35))
+                        || (phase.getSeason() == Season.WINTER
+                        && chance(random, useRandomChance, 5));
+
+            case 7:
+            case 6:
+                return (phase == SeasonalPhase.EARLY_FALL
+                        && chance(random, useRandomChance, 55))
+                        || (phase == SeasonalPhase.MID_FALL
+                        && chance(random, useRandomChance, 35))
+                        || (phase == SeasonalPhase.LATE_FALL
+                        && chance(random, useRandomChance, 15))
+                        || (phase.getSeason() == Season.WINTER
+                        && chance(random, useRandomChance, 5));
+
+            case 5:
+                return (phase == SeasonalPhase.EARLY_FALL
+                        && chance(random, useRandomChance, 35))
+                        || (phase == SeasonalPhase.MID_FALL
+                        && chance(random, useRandomChance, 25))
+                        || (phase == SeasonalPhase.LATE_FALL
+                        && chance(random, useRandomChance, 5))
+                        || (phase.getSeason() == Season.WINTER
+                        && chance(random, useRandomChance, 2));
+
+            case 4:
+                return (phase == SeasonalPhase.EARLY_FALL
+                        && chance(random, useRandomChance, 15))
+                        || (phase == SeasonalPhase.MID_FALL
+                        && chance(random, useRandomChance, 5))
+                        || ((phase == SeasonalPhase.LATE_FALL
+                        || phase.getSeason() == Season.WINTER)
+                        && chance(random, useRandomChance, 2));
+
+                //Boreal
+            default:
+                return (phase.getSeason() == Season.FALL
+                        && chance(random, useRandomChance, 5))
+                        || (phase.getSeason() == Season.WINTER
+                        && chance(random, useRandomChance, 2));
+        }
+    }
+
+    private boolean chance(Random random,
+                           boolean useRandomChance,
+                           int odds) {
+
+        return !useRandomChance || random.nextInt(odds) == 0;
+
+    }
+
+    private void advanceToFall(BlockState state,
+                               ServerWorld world,
+                               BlockPos pos) {
+
+        BlockState newState = fallStage.get().getDefaultState()
+                .with(DISTANCE, state.get(DISTANCE))
+                .with(PERSISTENT, state.get(PERSISTENT));
+
+        world.setBlockState(pos, newState, 2);
+
+        dropFruit(world, pos);
+
+    }
+
+    private void dropFruit(ServerWorld world,
+                           BlockPos pos) {
+
+        if (!doesDropFruit || fruitItem == null)
+            return;
+
+        ItemEntity entity = new ItemEntity(
+                world,
+                pos.getX() + 0.5,
+                pos.getY() + 1,
+                pos.getZ() + 0.5,
+                fruitItem.get().getDefaultInstance());
+
+        world.addEntity(entity);
+
+    }
+
+    private boolean isSummerStageOutdated(ServerWorld worldIn, int zone) {
+        SeasonalPhase phase = SeasonalPhase.getPhase(worldIn.getDayTime());
+
+        switch (zone) {
+            case 10:
+            case 9:
+                return phase.ordinal() >= SeasonalPhase.EARLY_WINTER.ordinal();
+            case 8:
+                return phase.ordinal() >= SeasonalPhase.LATE_FALL.ordinal();
+            case 7:
+            case 6:
+            case 5:
+                return phase.ordinal() >= SeasonalPhase.MID_FALL.ordinal();
+            default:
+                return phase.ordinal() >= SeasonalPhase.EARLY_FALL.ordinal();
+        }
+    }
+
+    @Override
+    public void randomTick(BlockState state, ServerWorld worldIn, BlockPos pos, Random random) {
+
+        SeasonalPhase phase = SeasonalPhase.getPhase(worldIn.getDayTime());
+
+        int zone = HardinessZones.getZone(worldIn, pos);
+
+        int distance = state.get(LeavesBlock.DISTANCE);
+        boolean persistent = state.get(LeavesBlock.PERSISTENT);
+
+        Biome biome = worldIn.getBiome(pos);
+        boolean nether = biome.getCategory() == Biome.Category.NETHER;
+
+        if (isSummerStageOutdated(worldIn, zone)) {
+            advanceToFall(state, worldIn, pos);
+            return;
+        }
+
+        else if (shouldAdvanceToFall(phase, zone, random, true)) {
+            advanceToFall(state, worldIn, pos);
+            return;
+        }
+
+        //Leaf kill
+        if (leafBurning != null) {
+            Season currentSeason = Season.getSeason(worldIn.getDayTime());
+
+            //frost burn
+            if (((currentSeason == Season.WINTER && doesWinterCauseFrostDamage(worldIn, pos))
+                    || ((isSummerColdBurning(worldIn, pos)))) && random.nextInt(15) == 0) {
+
+                BlockState newState = leafBurning.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+                worldIn.setBlockState(pos, newState, 2);
+            }
+
+            //heat burn/scorching
+            else if ((nether && (random.nextInt(2) == 0))) {
+
+                BlockState newState = leafBurning.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+                worldIn.setBlockState(pos, newState, 2);
+            }
+
+            if (currentSeason == Season.SUMMER && doesSummerCauseScorching(worldIn, pos) && (random.nextInt(15) == 0)) {
 
                 BlockState newState = leafBurning.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
                 worldIn.setBlockState(pos, newState, 2);

@@ -44,8 +44,8 @@ public class SummerTemperatureEvents {
         Biome biome = world.getBiome(pos);
         float temp = biome.getTemperature(pos);
 
-        String season = Season.getSeason(world.getDayTime());
-        String phase = SeasonalPhase.getPhase(world.getDayTime());
+        String season = String.valueOf(Season.getSeason(world.getDayTime()));
+        String phase = String.valueOf(SeasonalPhase.getPhase(world.getDayTime()));
 
         SummerHeat heat = SummerHeat.fromTemperature(SummerHeatHelper.get(world, pos));
         long time = world.getDayTime() % 24000L;

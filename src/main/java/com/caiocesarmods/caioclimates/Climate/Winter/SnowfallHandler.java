@@ -101,10 +101,7 @@ public class SnowfallHandler {
         // 3. SEASONAL PHASE
         // ============================================================
 
-        String phase =
-                SeasonalPhase.getPhase(
-                        world.getDayTime()
-                );
+        String phase = String.valueOf(SeasonalPhase.getPhase(world.getDayTime()));
 
 
         /*

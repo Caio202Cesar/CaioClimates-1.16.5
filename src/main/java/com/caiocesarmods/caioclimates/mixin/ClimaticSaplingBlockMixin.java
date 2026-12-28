@@ -33,7 +33,7 @@ public class ClimaticSaplingBlockMixin {
     private void restrictNaturalGrowth(BlockState state, ServerWorld world, BlockPos pos, Random random, CallbackInfo ci) {
 
         ResourceLocation climaticSapling = state.getBlock().getRegistryName();
-        String currentSeason = Season.getSeason(world.getDayTime());
+        String currentSeason = String.valueOf(Season.getSeason(world.getDayTime()));
 
         int zone = HardinessZones.getZone(world, pos);
         int minZone = PlantClimateConditions.getMinWinterHardinessForPlant(climaticSapling);

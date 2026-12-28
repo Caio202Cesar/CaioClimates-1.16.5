@@ -73,7 +73,7 @@ public class TemperateCropLeavesBlock extends LeavesBlock implements IGrowable {
         int distance = state.get(LeavesBlock.DISTANCE);
         boolean persistent = state.get(LeavesBlock.PERSISTENT);
 
-        String currentSeason = Season.getSeason(worldIn.getDayTime());
+        String currentSeason = String.valueOf(Season.getSeason(worldIn.getDayTime()));
 
         Biome biome = worldIn.getBiome(pos);
         float temp = biome.getTemperature(pos);

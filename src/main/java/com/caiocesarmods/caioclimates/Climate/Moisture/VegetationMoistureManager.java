@@ -16,9 +16,7 @@ public final class VegetationMoistureManager {
 
     public static void tick(ServerWorld world) {
 
-        SeasonalPhase phase =
-                SeasonalPhase.valueOf(
-                        SeasonalPhase.getPhase(world.getDayTime()));
+        SeasonalPhase phase = SeasonalPhase.getPhase(world.getDayTime());
 
         world.getCapability(MoistureProvider.MOISTURE_CAPABILITY).ifPresent(data -> {
 
