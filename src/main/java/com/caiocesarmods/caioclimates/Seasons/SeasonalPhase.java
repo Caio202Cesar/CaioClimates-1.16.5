@@ -2,6 +2,8 @@ package com.caiocesarmods.caioclimates.Seasons;
 
 import java.util.Locale;
 
+import static com.caiocesarmods.caioclimates.Seasons.SeasonCalendar.DAYS_PER_PHASE;
+
 public enum SeasonalPhase {
     EARLY_SPRING,
     MID_SPRING,
@@ -21,42 +23,9 @@ public enum SeasonalPhase {
 
     public static SeasonalPhase getPhase(long dayTime) {
         int day = SeasonCalendar.getDayOfYear(dayTime);
+        int phase = day / DAYS_PER_PHASE;
 
-        if (day < 8) {
-            return EARLY_SPRING;
-        }
-        else if (day < 16) {
-            return MID_SPRING;
-        }
-        else if (day < 24) {
-            return LATE_SPRING;
-        }
-        else if (day < 32) {
-            return EARLY_SUMMER;
-        }
-        else if (day < 40) {
-            return MID_SUMMER;
-        }
-        else if (day < 48) {
-            return LATE_SUMMER;
-        }
-        else if (day < 56) {
-            return EARLY_FALL;
-        }
-        else if (day < 64) {
-            return MID_FALL;
-        }
-        else if (day < 72) {
-            return LATE_FALL;
-        }
-        else if (day < 80) {
-            return EARLY_WINTER;
-        }
-        else if (day < 88) {
-            return MID_WINTER;
-        } else {
-        return LATE_WINTER;
-        }
+        return values()[phase];
     }
 
     public Season getSeason() {
