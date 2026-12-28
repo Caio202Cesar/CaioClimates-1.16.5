@@ -9,7 +9,7 @@ public enum Season {
     WINTER;
 
     public static Season getSeason(long dayTime) {
-        int day = Calendar.getDayOfYear(dayTime);
+        int day = SeasonCalendar.getDayOfYear(dayTime);
 
             if (day < 24) {
                 return SPRING;

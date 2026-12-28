@@ -20,7 +20,7 @@ public enum SeasonalPhase {
     LATE_WINTER;
 
     public static SeasonalPhase getPhase(long dayTime) {
-        int day = Calendar.getDayOfYear(dayTime);
+        int day = SeasonCalendar.getDayOfYear(dayTime);
 
         if (day < 8) {
             return EARLY_SPRING;
