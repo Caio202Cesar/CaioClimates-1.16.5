@@ -19,44 +19,44 @@ public enum SeasonalPhase {
     MID_WINTER,
     LATE_WINTER;
 
-    public static String getPhase(long dayTime) {
-        long days = dayTime / 24000;
-        long cycle = days % 96;
+    public static SeasonalPhase getPhase(long dayTime) {
+        int day = Calendar.getDayOfYear(dayTime);
 
-        if (cycle < 8) {
-            return "EARLY_SPRING";
+        if (day < 8) {
+            return EARLY_SPRING;
         }
-        else if (cycle < 16) {
-            return "MID_SPRING";
+        else if (day < 16) {
+            return MID_SPRING;
         }
-        else if (cycle < 24) {
-            return "LATE_SPRING";
+        else if (day < 24) {
+            return LATE_SPRING;
         }
-        else if (cycle < 32) {
-            return "EARLY_SUMMER";
+        else if (day < 32) {
+            return EARLY_SUMMER;
         }
-        else if (cycle < 40) {
-            return "MID_SUMMER";
+        else if (day < 40) {
+            return MID_SUMMER;
         }
-        else if (cycle < 48) {
-            return "LATE_SUMMER";
+        else if (day < 48) {
+            return LATE_SUMMER;
         }
-        else if (cycle < 56) {
-            return "EARLY_FALL";
+        else if (day < 56) {
+            return EARLY_FALL;
         }
-        else if (cycle < 64) {
-            return "MID_FALL";
+        else if (day < 64) {
+            return MID_FALL;
         }
-        else if (cycle < 72) {
-            return "LATE_FALL";
+        else if (day < 72) {
+            return LATE_FALL;
         }
-        else if (cycle < 80) {
-            return "EARLY_WINTER";
+        else if (day < 80) {
+            return EARLY_WINTER;
         }
-        else if (cycle < 88) {
-            return "MID_WINTER";
+        else if (day < 88) {
+            return MID_WINTER;
         } else {
-        return "LATE_WINTER";}
+        return LATE_WINTER;
+        }
     }
 
     public Season getSeason() {
