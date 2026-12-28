@@ -1,9 +1,11 @@
 {
   "replace": false,
   "values": [
-    "caiocesarbiomes:sabal_leaves",
-    "caiocesarbiomes:bismarck_palm_leaves",
-    "brbiomesmod:carnauba_leaves",
-    "brbiomesmod:buriti_leaves"
-  ]
+
+  ],
+  "optional": [
+  "caiocesarbiomes:sabal_leaves",
+  "caiocesarbiomes:bismarck_palm_leaves",
+  "brbiomesmod:carnauba_leaves",
+  "brbiomesmod:buriti_leaves"]
 }
