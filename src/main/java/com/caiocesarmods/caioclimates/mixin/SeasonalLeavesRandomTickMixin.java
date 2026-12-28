@@ -3,10 +3,13 @@ package com.caiocesarmods.caioclimates.mixin;
 import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPattern;
 import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPatternRegistry;
 import com.caiocesarmods.caioclimates.Climate.HardinessZones.HardinessZones;
+import com.caiocesarmods.caioclimates.Seasons.ISeasonalLeaves;
+import com.caiocesarmods.caioclimates.Seasons.SeasonTransitionManager;
 import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import com.caiocesarmods.caioclimates.block.ModBlocks;
 import com.caiocesarmods.caioclimates.Seasons.Season;
 import com.caiocesarmods.caioclimates.item.ModItems;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.LeavesBlock;
@@ -28,7 +31,7 @@ import static net.minecraft.block.LeavesBlock.DISTANCE;
 import static net.minecraft.block.LeavesBlock.PERSISTENT;
 
 @Mixin(LeavesBlock.class)
-public abstract class SeasonalLeavesRandomTickMixin {
+public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
 
     @Inject(
             method = "ticksRandomly",
@@ -359,5 +362,53 @@ public abstract class SeasonalLeavesRandomTickMixin {
                         || (phase.getSeason() == Season.WINTER
                         && caioClimates_1_16_5$chance(random, useRandomChance, 2));
         }
+    }
+
+    @Override
+    public void synchronizeSeason(BlockState state, ServerWorld world, BlockPos pos, SeasonalPhase phase) {
+        if (state.getBlock() == Blocks.BIRCH_LEAVES) {
+
+            int zone = HardinessZones.getZone(world, pos);
+
+            if (SeasonTransitionManager.isSummerStageOutdated(phase, zone)) {
+
+                replaceLeaves(state, world, pos, ModBlocks.BIRCH_FALL_LEAVES.get());
+            }
+
+            return;
+        }
+
+        if (state.getBlock() == Blocks.OAK_LEAVES) {
+
+            int zone = HardinessZones.getZone(world, pos);
+
+            if (SeasonTransitionManager.isSummerStageOutdated(phase, zone)) {
+
+                replaceLeaves(state, world, pos, ModBlocks.OAK_FALL_LEAVES.get());
+            }
+
+            return;
+        }
+
+        if (state.getBlock() == Blocks.DARK_OAK_LEAVES) {
+
+            int zone = HardinessZones.getZone(world, pos);
+
+            if (SeasonTransitionManager.isSummerStageOutdated(phase, zone)) {
+
+                replaceLeaves(state, world, pos, ModBlocks.DARK_OAK_FALL_LEAVES.get());
+            }
+
+            return;
+        }
+    }
+
+    @Unique
+    private void replaceLeaves(BlockState state, ServerWorld world,
+                               BlockPos pos, Block replacement) {
+
+        world.setBlockState(pos, replacement.getDefaultState()
+                        .with(DISTANCE, state.get(DISTANCE)).with(PERSISTENT, state.get(PERSISTENT)), 3);
+
     }
 }
