@@ -12,8 +12,11 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = CaioClimates.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class SeasonChunkLoadHandler {
 
+
     @SubscribeEvent
     public static void onChunkLoad(ChunkEvent.Load event) {
+
+        System.out.println("Chunk loaded: " + event.getChunk().getPos());
 
         if (!(event.getWorld() instanceof ServerWorld))
             return;
