@@ -18,6 +18,7 @@ public class SeasonWorldTickHandler {
     public static void onWorldTick(TickEvent.WorldTickEvent event) {
 
         System.out.println("World Tick");
+        System.out.println("Queue size = " + SeasonChunkQueue.size());
 
         if (event.phase != TickEvent.Phase.END)
             return;
@@ -30,15 +31,15 @@ public class SeasonWorldTickHandler {
         if (SeasonChunkQueue.isEmpty())
             return;
 
-        ChunkPos pos = SeasonChunkQueue.poll();
+        PendingChunk pending = SeasonChunkQueue.poll();
 
-        if (pos == null)
+        if (pending == null)
             return;
 
-        if (!world.chunkExists(pos.x, pos.z))
+        if (!pending.dimension.equals(world.getDimensionKey()))
             return;
 
-        Chunk chunk = world.getChunk(pos.x, pos.z);
+        Chunk chunk = world.getChunk(pending.pos.x, pending.pos.z);
 
         SeasonalPhase phase = SeasonalPhase.getPhase(world.getDayTime());
 

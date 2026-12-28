@@ -30,9 +30,9 @@ public class SeasonTransitionManager {
         }
     }
 
-    public static void synchronizeChunk(ServerWorld world,
-                                        Chunk chunk,
-                                        SeasonalPhase phase) {
+    public static void synchronizeChunk(ServerWorld world, Chunk chunk, SeasonalPhase phase) {
+
+        System.out.println("Synchronizing chunk " + chunk.getPos());
 
         ChunkPos chunkPos = chunk.getPos();
 
@@ -78,5 +78,7 @@ public class SeasonTransitionManager {
                 }
             }
         }
+
+        System.out.println("Finished " + chunk.getPos());
     }
 }

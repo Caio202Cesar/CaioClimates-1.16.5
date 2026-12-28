@@ -14,13 +14,18 @@ public class SeasonChunkLoadHandler {
     @SubscribeEvent
     public static void onChunkLoad(ChunkEvent.Load event) {
 
-        System.out.println("Chunk loaded: " + event.getChunk().getPos());
-
         if (!(event.getWorld() instanceof ServerWorld))
+            return;
+
+        if (!(event.getChunk() instanceof Chunk))
             return;
 
         Chunk chunk = (Chunk) event.getChunk();
 
-        SeasonChunkQueue.add(chunk.getPos());
+        System.out.println("Queueing chunk " + chunk.getPos());
+
+        ServerWorld world = (ServerWorld) event.getWorld();
+
+        SeasonChunkQueue.add(new PendingChunk(world.getDimensionKey(), chunk.getPos()));
     }
 }
