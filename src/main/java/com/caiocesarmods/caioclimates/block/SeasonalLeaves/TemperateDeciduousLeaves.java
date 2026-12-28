@@ -3,6 +3,7 @@ package com.caiocesarmods.caioclimates.block.SeasonalLeaves;
 import com.caiocesarmods.caioclimates.Climate.HardinessZones.HardinessZones;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeatHelper;
+import com.caiocesarmods.caioclimates.Seasons.ISeasonalLeaves;
 import com.caiocesarmods.caioclimates.Seasons.Season;
 import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import net.minecraft.block.Block;
@@ -25,7 +26,7 @@ import java.util.function.Supplier;
 import static com.caiocesarmods.caioclimates.Seasons.SeasonTransitionManager.isSummerStageOutdated;
 
 //Oaks drop the acorns when pass to next stage
-public class TemperateDeciduousLeaves extends LeavesBlock implements IForgeShearable {
+public class TemperateDeciduousLeaves extends LeavesBlock implements IForgeShearable, ISeasonalLeaves {
     private final Supplier<Block> fallStage;
     private final Supplier<Item> fruitItem;
     private final Supplier<Block> leafBurning;
