@@ -66,23 +66,11 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
         int distance = state.get(LeavesBlock.DISTANCE);
         boolean persistent = state.get(LeavesBlock.PERSISTENT);
 
-        Biome biome = worldIn.getBiome(pos);
-        boolean nether = biome.getCategory() == Biome.Category.NETHER;
-
-        if (caioClimates_1_16_5$isSummerStageOutdated(worldIn, zone)) {
-
-            worldIn.setBlockState(pos, ModBlocks.BIRCH_FALL_LEAVES.get().getDefaultState()
-                            .with(DISTANCE, distance).with(PERSISTENT, persistent), 3);
-
-            return;
-        }
-
-        else if (caioClimates_1_16_5$shouldAdvanceToFall(phase, zone, random, true)) {
+        if (caioClimates_1_16_5$shouldAdvanceToFall(phase, zone, random, true)) {
 
             worldIn.setBlockState(pos, ModBlocks.BIRCH_FALL_LEAVES.get().getDefaultState()
                     .with(DISTANCE, distance).with(PERSISTENT, persistent), 3);
 
-            return;
         }
     }
 
@@ -119,19 +107,7 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
         int distance = state.get(LeavesBlock.DISTANCE);
         boolean persistent = state.get(LeavesBlock.PERSISTENT);
 
-        Biome biome = worldIn.getBiome(pos);
-        boolean nether = biome.getCategory() == Biome.Category.NETHER;
-
-        if (caioClimates_1_16_5$isSummerStageOutdated(worldIn, zone)) {
-
-            //Without fruit drop
-            worldIn.setBlockState(pos, ModBlocks.DARK_OAK_FALL_LEAVES.get().getDefaultState()
-                    .with(DISTANCE, distance).with(PERSISTENT, persistent), 3);
-
-            return;
-        }
-
-        else if (caioClimates_1_16_5$shouldAdvanceToFall(phase, zone, random, true)) {
+        if (caioClimates_1_16_5$shouldAdvanceToFall(phase, zone, random, true)) {
 
             int dropCount = random.nextInt(2);
 
@@ -180,19 +156,7 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
         int distance = state.get(LeavesBlock.DISTANCE);
         boolean persistent = state.get(LeavesBlock.PERSISTENT);
 
-        Biome biome = worldIn.getBiome(pos);
-        boolean nether = biome.getCategory() == Biome.Category.NETHER;
-
-        if (caioClimates_1_16_5$isSummerStageOutdated(worldIn, zone)) {
-
-            //Without fruit drop
-            worldIn.setBlockState(pos, ModBlocks.OAK_FALL_LEAVES.get().getDefaultState()
-                    .with(DISTANCE, distance).with(PERSISTENT, persistent), 3);
-
-            return;
-        }
-
-        else if (caioClimates_1_16_5$shouldAdvanceToFall(phase, zone, random, true)) {
+        if (caioClimates_1_16_5$shouldAdvanceToFall(phase, zone, random, true)) {
 
             int dropCount = random.nextInt(2);
 
@@ -204,7 +168,6 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
             worldIn.setBlockState(pos, ModBlocks.OAK_FALL_LEAVES.get().getDefaultState()
                     .with(DISTANCE, distance).with(PERSISTENT, persistent), 3);
 
-            return;
         }
     }
 
@@ -270,25 +233,6 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
     }
 
     @Unique
-    private boolean caioClimates_1_16_5$isSummerStageOutdated(ServerWorld worldIn, int zone) {
-        SeasonalPhase phase = SeasonalPhase.getPhase(worldIn.getDayTime());
-
-        switch (zone) {
-            case 10:
-            case 9:
-                return phase.ordinal() >= SeasonalPhase.EARLY_WINTER.ordinal();
-            case 8:
-                return phase.ordinal() >= SeasonalPhase.LATE_FALL.ordinal();
-            case 7:
-            case 6:
-            case 5:
-                return phase.ordinal() >= SeasonalPhase.MID_FALL.ordinal();
-            default:
-                return phase.ordinal() >= SeasonalPhase.EARLY_FALL.ordinal();
-        }
-    }
-
-    @Unique
     private boolean caioClimates_1_16_5$chance(Random random,
                                                boolean useRandomChance,
                                                int odds) {
@@ -298,10 +242,8 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
     }
 
     @Unique
-    private boolean caioClimates_1_16_5$shouldAdvanceToFall(SeasonalPhase phase,
-                                                            int zone,
-                                                            Random random,
-                                                            boolean useRandomChance) {
+    private boolean caioClimates_1_16_5$shouldAdvanceToFall(SeasonalPhase phase, int zone,
+                                                            Random random, boolean useRandomChance) {
 
         switch (zone) {
 
