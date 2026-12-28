@@ -51,15 +51,11 @@ public class SeasonTransitionManager {
                     BlockPos pos = new BlockPos(worldX, y, worldZ);
 
                     BlockState state = chunk.getBlockState(pos);
-
-                    if (!(state.getBlock() instanceof LeavesBlock)) {
-
-                    }
                     Block block = state.getBlock();
 
-                    if (block instanceof TemperateDeciduousLeaves) {
+                    if (block instanceof ISeasonalLeaves) {
 
-                        ((TemperateDeciduousLeaves) block)
+                        ((ISeasonalLeaves) block)
                                 .synchronizeSeason(state, world, pos, phase);
                     }
                 }

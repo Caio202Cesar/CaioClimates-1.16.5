@@ -5,6 +5,7 @@ import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeatHelper;
 import com.caiocesarmods.caioclimates.Seasons.ISeasonalLeaves;
 import com.caiocesarmods.caioclimates.Seasons.Season;
+import com.caiocesarmods.caioclimates.Seasons.SeasonTransitionManager;
 import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -237,10 +238,11 @@ public class TemperateDeciduousLeaves extends LeavesBlock implements IForgeShear
         }
     }
 
+    @Override
     public void synchronizeSeason(BlockState state, ServerWorld world, BlockPos pos, SeasonalPhase phase) {
         int zone = HardinessZones.getZone(world, pos);
 
-        if (isSummerStageOutdated(phase, zone)) {
+        if (SeasonTransitionManager.isSummerStageOutdated(phase, zone)) {
             advanceToFallWithoutFruit(state, world, pos);
         }
     }
