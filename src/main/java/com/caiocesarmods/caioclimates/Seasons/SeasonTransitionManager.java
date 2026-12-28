@@ -1,6 +1,7 @@
 package com.caiocesarmods.caioclimates.Seasons;
 
 import com.caiocesarmods.caioclimates.Climate.HardinessZones.HardinessZones;
+import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.server.ServerWorld;
 
 public class SeasonTransitionManager {
@@ -24,46 +25,8 @@ public class SeasonTransitionManager {
         }
     }
 
-
-   /*
-    private static SeasonalPhase lastPhase;
-
-    public static void tick(ServerWorld world) {
-        SeasonalPhase current = SeasonalPhase.getPhase(world.getDayTime());
-
-        if (world.getDimensionKey() != World.OVERWORLD) {
-            return;
-        }
-
-        if (lastPhase == null) {
-            lastPhase = current;
-            return;
-        }
-
-        if (lastPhase != current) {
-            onPhaseChanged(world, lastPhase, current);
-            lastPhase = current;
-        }
-    }
-
-    private static void processOutdatedSummerStage(ServerWorld world, int zone) {
-
-        ServerChunkProvider chunkProvider = world.getChunkProvider();
-
+    public static void synchronizeChunk(ServerWorld world, Chunk chunk, SeasonalPhase phase) {
 
     }
-
-    private static void onPhaseChanged(ServerWorld world, SeasonalPhase previous, SeasonalPhase current) {
-
-        if (previous == current)
-            return;
-
-        processOutdatedSummerStage(world, zone);
-
-    }
-
-    public static void synchronizeChunk(ServerWorld world, Chunk chunk) {
-
-    }*/
 
 }
