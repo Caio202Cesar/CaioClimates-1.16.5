@@ -2,9 +2,11 @@ package com.caiocesarmods.caioclimates.Seasons;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
+import net.minecraft.block.LeavesBlock;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.chunk.Chunk;
+import net.minecraft.world.chunk.ChunkSection;
 import net.minecraft.world.server.ServerWorld;
 
 public class SeasonTransitionManager {
@@ -16,9 +18,9 @@ public class SeasonTransitionManager {
                 return phase.ordinal() >= SeasonalPhase.EARLY_WINTER.ordinal();
 
             case 8:
+            case 7:
                 return phase.ordinal() >= SeasonalPhase.LATE_FALL.ordinal();
 
-            case 7:
             case 6:
             case 5:
                 return phase.ordinal() >= SeasonalPhase.MID_FALL.ordinal();
@@ -37,24 +39,41 @@ public class SeasonTransitionManager {
         int startX = chunkPos.getXStart();
         int startZ = chunkPos.getZStart();
 
-        for (int localX = 0; localX < 16; localX++) {
+        ChunkSection[] sections = chunk.getSections();
 
-            for (int localZ = 0; localZ < 16; localZ++) {
+        for (int sectionIndex = 0; sectionIndex < sections.length; sectionIndex++) {
+
+            ChunkSection section = sections[sectionIndex];
+
+            if (ChunkSection.isEmpty(section)) {
+                continue;
+            }
+
+            int baseY = sectionIndex << 4; // sectionIndex * 16
+
+            for (int localX = 0; localX < 16; localX++) {
 
                 int worldX = startX + localX;
-                int worldZ = startZ + localZ;
 
-                for (int y = 255; y >= 0; y--) {
+                for (int localZ = 0; localZ < 16; localZ++) {
 
-                    BlockPos pos = new BlockPos(worldX, y, worldZ);
+                    int worldZ = startZ + localZ;
 
-                    BlockState state = chunk.getBlockState(pos);
-                    Block block = state.getBlock();
+                    for (int localY = 0; localY < 16; localY++) {
 
-                    if (block instanceof ISeasonalLeaves) {
+                        int worldY = baseY + localY;
 
-                        ((ISeasonalLeaves) block)
-                                .synchronizeSeason(state, world, pos, phase);
+                        BlockPos pos = new BlockPos(worldX, worldY, worldZ);
+
+                        BlockState state = section.getBlockState(localX, localY, localZ);
+
+                        Block block = state.getBlock();
+
+                        if (block instanceof ISeasonalLeaves) {
+
+                            ((ISeasonalLeaves) block)
+                                    .synchronizeSeason(state, world, pos, phase);
+                        }
                     }
                 }
             }

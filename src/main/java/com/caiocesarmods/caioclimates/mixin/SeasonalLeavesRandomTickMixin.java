@@ -248,69 +248,47 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
         switch (zone) {
 
             case 10:
-                return (phase == SeasonalPhase.LATE_FALL
-                        && caioClimates_1_16_5$chance(random, useRandomChance, 65))
-                        || (phase.getSeason() == Season.WINTER
-                        && caioClimates_1_16_5$chance(random, useRandomChance, 25));
+                return (phase == SeasonalPhase.LATE_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 65))
+                        //|| (phase.getSeason() == Season.WINTER && caioClimates_1_16_5$chance(random, useRandomChance, 25))
+            ;
 
             case 9:
-                return (phase == SeasonalPhase.LATE_FALL
-                        && caioClimates_1_16_5$chance(random, useRandomChance, 45))
-                        || (phase.getSeason() == Season.WINTER
-                        && caioClimates_1_16_5$chance(random, useRandomChance, 15));
+                return (phase == SeasonalPhase.LATE_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 45))
+                        //|| (phase.getSeason() == Season.WINTER && caioClimates_1_16_5$chance(random, useRandomChance, 15))
+            ;
 
             case 8:
-                return (phase == SeasonalPhase.MID_FALL
-                        && caioClimates_1_16_5$chance(random, useRandomChance, 55))
-                        || (phase == SeasonalPhase.LATE_FALL
-                        && caioClimates_1_16_5$chance(random, useRandomChance, 35))
-                        || (phase.getSeason() == Season.WINTER
-                        && caioClimates_1_16_5$chance(random, useRandomChance, 5));
+                return (phase == SeasonalPhase.MID_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 55));
+                        //|| (phase == SeasonalPhase.LATE_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 35))
+                        //|| (phase.getSeason() == Season.WINTER && caioClimates_1_16_5$chance(random, useRandomChance, 5))
 
             case 7:
+                return (phase == SeasonalPhase.MID_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 35));
+
             case 6:
-                return (phase == SeasonalPhase.EARLY_FALL
-                        && caioClimates_1_16_5$chance(random, useRandomChance, 55))
-                        || (phase == SeasonalPhase.MID_FALL
-                        && caioClimates_1_16_5$chance(random, useRandomChance, 35))
-                        || (phase == SeasonalPhase.LATE_FALL
-                        && caioClimates_1_16_5$chance(random, useRandomChance, 15))
-                        || (phase.getSeason() == Season.WINTER
-                        && caioClimates_1_16_5$chance(random, useRandomChance, 5));
+                return (phase == SeasonalPhase.EARLY_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 55));
+                        //|| (phase == SeasonalPhase.MID_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 35))
+                        //|| (phase == SeasonalPhase.LATE_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 15))
 
             case 5:
-                return (phase == SeasonalPhase.EARLY_FALL
-                        && caioClimates_1_16_5$chance(random, useRandomChance, 35))
-                        || (phase == SeasonalPhase.MID_FALL
-                        && caioClimates_1_16_5$chance(random, useRandomChance, 25))
-                        || (phase == SeasonalPhase.LATE_FALL
-                        && caioClimates_1_16_5$chance(random, useRandomChance, 5))
-                        || (phase.getSeason() == Season.WINTER
-                        && caioClimates_1_16_5$chance(random, useRandomChance, 2));
+                return (phase == SeasonalPhase.EARLY_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 25));
 
             case 4:
-                return (phase == SeasonalPhase.EARLY_FALL
-                        && caioClimates_1_16_5$chance(random, useRandomChance, 15))
-                        || (phase == SeasonalPhase.MID_FALL
-                        && caioClimates_1_16_5$chance(random, useRandomChance, 5))
-                        || ((phase == SeasonalPhase.LATE_FALL
-                        || phase.getSeason() == Season.WINTER)
-                        && caioClimates_1_16_5$chance(random, useRandomChance, 2));
+                return (phase == SeasonalPhase.EARLY_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 15));
 
             //Boreal
             default:
-                return (phase.getSeason() == Season.FALL
-                        && caioClimates_1_16_5$chance(random, useRandomChance, 5))
-                        || (phase.getSeason() == Season.WINTER
-                        && caioClimates_1_16_5$chance(random, useRandomChance, 2));
+                return (phase == SeasonalPhase.EARLY_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 5));
         }
     }
 
     @Override
     public void synchronizeSeason(BlockState state, ServerWorld world, BlockPos pos, SeasonalPhase phase) {
-        if (state.getBlock() == Blocks.BIRCH_LEAVES) {
+        int zone = HardinessZones.getZone(world, pos);
 
-            int zone = HardinessZones.getZone(world, pos);
+        System.out.println("Entered synchronizeSeason");
+
+        if (state.getBlock() == Blocks.BIRCH_LEAVES) {
 
             if (SeasonTransitionManager.isSummerStageOutdated(phase, zone)) {
 
@@ -322,9 +300,19 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
 
         if (state.getBlock() == Blocks.OAK_LEAVES) {
 
-            int zone = HardinessZones.getZone(world, pos);
+            System.out.println("Oak detected");
 
-            if (SeasonTransitionManager.isSummerStageOutdated(phase, zone)) {
+            System.out.println(zone);
+
+            System.out.println(phase);
+
+            boolean outdated =
+                    SeasonTransitionManager.isSummerStageOutdated(phase, zone);
+
+            System.out.println(outdated);
+
+            if (outdated) {
+                System.out.println("Replacing oak");
 
                 replaceLeaves(state, world, pos, ModBlocks.OAK_FALL_LEAVES.get());
             }
@@ -333,8 +321,6 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
         }
 
         if (state.getBlock() == Blocks.DARK_OAK_LEAVES) {
-
-            int zone = HardinessZones.getZone(world, pos);
 
             if (SeasonTransitionManager.isSummerStageOutdated(phase, zone)) {
 
@@ -349,8 +335,7 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
     private void replaceLeaves(BlockState state, ServerWorld world,
                                BlockPos pos, Block replacement) {
 
-        world.setBlockState(pos, replacement.getDefaultState()
-                        .with(DISTANCE, state.get(DISTANCE)).with(PERSISTENT, state.get(PERSISTENT)), 3);
-
+        world.setBlockState(pos, replacement.getDefaultState().with(DISTANCE, state.get(DISTANCE)).with(PERSISTENT, state.get(PERSISTENT)), 3);
+        //return;
     }
 }
