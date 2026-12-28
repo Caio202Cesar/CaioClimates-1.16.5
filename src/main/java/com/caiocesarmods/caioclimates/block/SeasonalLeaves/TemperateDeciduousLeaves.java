@@ -22,6 +22,8 @@ import java.util.Random;
 import java.util.function.BiPredicate;
 import java.util.function.Supplier;
 
+import static com.caiocesarmods.caioclimates.Seasons.SeasonTransitionManager.isSummerStageOutdated;
+
 //Oaks drop the acorns when pass to next stage
 public class TemperateDeciduousLeaves extends LeavesBlock implements IForgeShearable {
     private final Supplier<Block> fallStage;
@@ -385,6 +387,18 @@ public class TemperateDeciduousLeaves extends LeavesBlock implements IForgeShear
 
     }
 
+    private void advanceToFallWithoutFruit(BlockState state,
+                               ServerWorld world,
+                               BlockPos pos) {
+
+        BlockState newState = fallStage.get().getDefaultState()
+                .with(DISTANCE, state.get(DISTANCE))
+                .with(PERSISTENT, state.get(PERSISTENT));
+
+        world.setBlockState(pos, newState, 2);
+
+    }
+
     private void dropFruit(ServerWorld world,
                            BlockPos pos) {
 
@@ -402,24 +416,6 @@ public class TemperateDeciduousLeaves extends LeavesBlock implements IForgeShear
 
     }
 
-    private boolean isSummerStageOutdated(ServerWorld worldIn, int zone) {
-        SeasonalPhase phase = SeasonalPhase.getPhase(worldIn.getDayTime());
-
-        switch (zone) {
-            case 10:
-            case 9:
-                return phase.ordinal() >= SeasonalPhase.EARLY_WINTER.ordinal();
-            case 8:
-                return phase.ordinal() >= SeasonalPhase.LATE_FALL.ordinal();
-            case 7:
-            case 6:
-            case 5:
-                return phase.ordinal() >= SeasonalPhase.MID_FALL.ordinal();
-            default:
-                return phase.ordinal() >= SeasonalPhase.EARLY_FALL.ordinal();
-        }
-    }
-
     @Override
     public void randomTick(BlockState state, ServerWorld worldIn, BlockPos pos, Random random) {
 
@@ -433,8 +429,8 @@ public class TemperateDeciduousLeaves extends LeavesBlock implements IForgeShear
         Biome biome = worldIn.getBiome(pos);
         boolean nether = biome.getCategory() == Biome.Category.NETHER;
 
-        if (isSummerStageOutdated(worldIn, zone)) {
-            advanceToFall(state, worldIn, pos);
+        if (isSummerStageOutdated(phase, zone)) {
+            advanceToFallWithoutFruit(state, worldIn, pos);
             return;
         }
 
