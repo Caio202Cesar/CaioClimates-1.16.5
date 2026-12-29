@@ -10,9 +10,11 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = CaioClimates.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class SeasonChunkLoadHandler {
+    private static int queuedChunks = 0;
 
     @SubscribeEvent
     public static void onChunkLoad(ChunkEvent.Load event) {
+
 
         if (!(event.getWorld() instanceof ServerWorld))
             return;
@@ -27,5 +29,11 @@ public class SeasonChunkLoadHandler {
         ServerWorld world = (ServerWorld) event.getWorld();
 
         SeasonChunkQueue.add(new PendingChunk(world.getDimensionKey(), chunk.getPos()));
+
+        queuedChunks++;
+
+        if (queuedChunks % 100 == 0) {
+            System.out.println("Queued = " + queuedChunks);
+        }
     }
 }

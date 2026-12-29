@@ -9,7 +9,6 @@ import net.minecraft.world.chunk.ChunkSection;
 import net.minecraft.world.server.ServerWorld;
 
 public class SeasonTransitionManager {
-
     public static boolean isSummerStageOutdated(SeasonalPhase phase, int zone) {
         switch (zone) {
             case 10:
@@ -29,10 +28,14 @@ public class SeasonTransitionManager {
         }
     }
 
+    private static int synchronizedChunks = 0;
+
     public static void synchronizeChunk(ServerWorld world, Chunk chunk, SeasonalPhase phase) {
 
-        if (chunk.getPos().x == -16 && chunk.getPos().z == -3) {
-            System.out.println("Synchronizing " + chunk.getPos());
+        synchronizedChunks++;
+
+        if (synchronizedChunks % 100 == 0) {
+            System.out.println("Synchronized = " + synchronizedChunks);
         }
 
         ChunkPos chunkPos = chunk.getPos();
