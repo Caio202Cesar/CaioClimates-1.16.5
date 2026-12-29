@@ -3,9 +3,12 @@ package com.caiocesarmods.caioclimates.event;
 import com.caiocesarmods.caioclimates.CaioClimates;
 import com.caiocesarmods.caioclimates.Seasons.SeasonChunkQueue;
 import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
+import com.caiocesarmods.caioclimates.mixin.ChunkManagerAccessor;
+import it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap;
 import net.minecraft.util.RegistryKey;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
+import net.minecraft.world.server.ChunkHolder;
 import net.minecraft.world.server.ChunkManager;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.event.TickEvent;
@@ -58,12 +61,18 @@ public class SeasonTransitionHandler {
                 + previousPhase + " -> " + currentPhase);
 
         ChunkManager manager = world.getChunkProvider().chunkManager;
-        manager.field_219252_f
 
-        for (Chunk chunk : field_219252_f) {
-            SeasonChunkQueue.add(
-                    new PendingChunk(world.getDimensionKey(), chunk.getPos())
-            );
+        Long2ObjectLinkedOpenHashMap<ChunkHolder> loadedChunks =
+                ((ChunkManagerAccessor) manager).getLoadedChunks();
+
+        for (ChunkHolder holder : loadedChunks.values()) {
+            Chunk chunk = holder.getChunkIfComplete();
+
+            if (chunk != null) {
+                SeasonChunkQueue.add(
+                        new PendingChunk(world.getDimensionKey(), chunk.getPos())
+                );
+            }
         }
     }
 }
