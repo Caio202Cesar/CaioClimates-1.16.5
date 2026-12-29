@@ -68,11 +68,13 @@ public class SeasonTransitionHandler {
         for (ChunkHolder holder : loadedChunks.values()) {
             Chunk chunk = holder.getChunkIfComplete();
 
-            if (chunk != null) {
-                SeasonChunkQueue.add(
-                        new PendingChunk(world.getDimensionKey(), chunk.getPos())
-                );
+            if (chunk == null) {
+                continue;
             }
+
+            SeasonChunkQueue.add(
+                    new PendingChunk(world.getDimensionKey(), chunk.getPos())
+            );
         }
     }
 }
