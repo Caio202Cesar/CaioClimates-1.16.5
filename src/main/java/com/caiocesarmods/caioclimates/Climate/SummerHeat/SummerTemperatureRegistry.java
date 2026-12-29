@@ -12,7 +12,6 @@ import java.util.Map;
 public class SummerTemperatureRegistry {
     private static final Map<ResourceLocation, Float> SUMMER_TEMPERATURES = new HashMap<>();
 
-
     public static void register(ResourceLocation biome, float temperature) {
         System.out.println("REGISTER: " + biome + " -> " + temperature);
         SUMMER_TEMPERATURES.put(biome, temperature);

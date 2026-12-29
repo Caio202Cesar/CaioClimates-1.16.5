@@ -25,10 +25,7 @@ public class PrecipitationHandler {
              * location currently has a rainfall event.
              */
 
-            if (!DroughtHandler.shouldRain(
-                    biome,
-                    world
-            )) {
+            if (!DroughtHandler.shouldRain(biome, world)) {
                 return Biome.RainType.NONE;
             }
 
@@ -39,11 +36,8 @@ public class PrecipitationHandler {
              * falls as rain or snow.
              */
 
-            if (SnowfallHandler.shouldSnow(
-                    biome,
-                    pos,
-                    world
-            )) {
+            if (SnowfallHandler.shouldSnow(biome, pos, world)) {
+
                 return Biome.RainType.SNOW;
             }
 

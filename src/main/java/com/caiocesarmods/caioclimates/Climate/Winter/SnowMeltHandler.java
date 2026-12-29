@@ -8,7 +8,7 @@ import net.minecraft.world.server.ServerWorld;
 public class SnowMeltHandler {
 
     public static boolean shouldMelt(ServerWorld world, BlockPos pos) {
-        String currentSeason = String.valueOf(Season.getSeason(world.getDayTime()));
+        Season currentSeason = Season.getSeason(world.getDayTime());
 
         Biome biome = world.getBiome(pos);
         float temperature = biome.getTemperature(pos);
@@ -16,20 +16,18 @@ public class SnowMeltHandler {
         boolean iceCapClimate = temperature < 0.0F;
         boolean taigaClimate = temperature < 0.4F;
         boolean mesothermalClimate = temperature >= 0.7F;
+        boolean transitionalSeason = currentSeason == Season.SPRING || currentSeason == Season.FALL;
 
         //If it is not raining
         if (!world.isRaining()) {
-            if ("SUMMER".equals(currentSeason) && !iceCapClimate) {
+            if (currentSeason == Season.SUMMER && !iceCapClimate) {
                 return true;
             }
-            else if ("SPRING".equals(currentSeason) && !iceCapClimate && !taigaClimate) {
-                return true;
-            }
-            else if ("FALL".equals(currentSeason) && !iceCapClimate && !taigaClimate) {
+            else if (transitionalSeason && !iceCapClimate && !taigaClimate) {
                 return true;
             }
 
-            else if ("WINTER".equals(currentSeason) && mesothermalClimate) {
+            else if (currentSeason == Season.WINTER && mesothermalClimate) {
                 return true;
             }
 
@@ -38,11 +36,7 @@ public class SnowMeltHandler {
 
         // If precipitation at this location is snow,
         // existing snow should remain.
-        if (SnowfallHandler.shouldSnow(
-                biome,
-                pos,
-                world
-        )) {
+        if (SnowfallHandler.shouldSnow(biome, pos, world)) {
             return false;
         }
 
