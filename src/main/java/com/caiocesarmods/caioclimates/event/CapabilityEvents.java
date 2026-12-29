@@ -5,6 +5,7 @@ import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPattern;
 import com.caiocesarmods.caioclimates.Climate.Moisture.MoistureProvider;
 import com.caiocesarmods.caioclimates.Climate.Moisture.VegetationMoistureManager;
 import com.caiocesarmods.caioclimates.Seasons.SeasonChangeManager;
+import com.caiocesarmods.caioclimates.Seasons.SeasonChunkQueue;
 import com.caiocesarmods.caioclimates.Seasons.SeasonState;
 import net.minecraft.world.World;
 import net.minecraft.world.server.ServerWorld;
@@ -59,6 +60,8 @@ public class CapabilityEvents {
 
     }
 
+    private static boolean queueWasRunning = false;
+
     @SubscribeEvent
     public static void onWorldTick(TickEvent.WorldTickEvent event) {
 
@@ -81,5 +84,22 @@ public class CapabilityEvents {
         if (SeasonState.hasChanged(world)) {
             SeasonChangeManager.onSeasonChanged(world);
         }
+
+        if (!SeasonChunkQueue.isEmpty()) {
+            queueWasRunning = true;
+        }
+
+        if (SeasonChunkQueue.isEmpty()) {
+
+            if (queueWasRunning) {
+                System.out.println("Season queue finished.");
+                queueWasRunning = false;
+            }
+
+            return;
+        }
+
+        PendingChunk pending = SeasonChunkQueue.poll();
+
     }
 }

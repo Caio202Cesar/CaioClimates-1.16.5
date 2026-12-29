@@ -297,8 +297,6 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
     public void synchronizeSeason(BlockState state, ServerWorld world, BlockPos pos, SeasonalPhase phase) {
         int zone = HardinessZones.getZone(world, pos);
 
-        System.out.println("Entered synchronizeSeason");
-
         if (state.getBlock() == Blocks.BIRCH_LEAVES) {
 
             if (SeasonTransitionManager.isSummerStageOutdated(phase, zone)) {
@@ -311,19 +309,12 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
 
         if (state.getBlock() == Blocks.OAK_LEAVES) {
 
-            System.out.println("Oak detected");
-
-            System.out.println(zone);
-
-            System.out.println(phase);
-
             boolean outdated =
                     SeasonTransitionManager.isSummerStageOutdated(phase, zone);
 
             System.out.println(outdated);
 
             if (outdated) {
-                System.out.println("Replacing oak");
 
                 replaceLeaves(state, world, pos, ModBlocks.OAK_FALL_LEAVES.get());
             }
@@ -345,10 +336,6 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
     @Unique
     private void replaceLeaves(BlockState state, ServerWorld world,
                                BlockPos pos, Block replacement) {
-
-        if (new ChunkPos(pos).x == -16 && new ChunkPos(pos).z == -3) {
-            System.out.println("Replacing at " + pos);
-        }
 
         world.setBlockState(pos, replacement.getDefaultState().with(DISTANCE, state.get(DISTANCE)).with(PERSISTENT, state.get(PERSISTENT)), 3);
     }

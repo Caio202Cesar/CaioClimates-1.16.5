@@ -16,9 +16,6 @@ public class SeasonWorldTickHandler {
     @SubscribeEvent
     public static void onWorldTick(TickEvent.WorldTickEvent event) {
 
-        System.out.println("World Tick");
-        System.out.println("Queue size = " + SeasonChunkQueue.size());
-
         if (event.phase != TickEvent.Phase.END)
             return;
 
@@ -34,10 +31,6 @@ public class SeasonWorldTickHandler {
 
         if (pending == null)
             return;
-
-        if (pending.pos.x == -16 && pending.pos.z == -3) {
-            System.out.println("Processing " + pending.pos);
-        }
 
         if (!pending.dimension.equals(world.getDimensionKey()))
             return;

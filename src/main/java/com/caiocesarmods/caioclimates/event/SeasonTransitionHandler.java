@@ -4,6 +4,7 @@ import com.caiocesarmods.caioclimates.CaioClimates;
 import com.caiocesarmods.caioclimates.Seasons.SeasonChunkQueue;
 import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import com.caiocesarmods.caioclimates.mixin.ChunkManagerAccessor;
+import com.mojang.datafixers.util.Either;
 import it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap;
 import net.minecraft.util.RegistryKey;
 import net.minecraft.world.World;
@@ -66,7 +67,15 @@ public class SeasonTransitionHandler {
                 ((ChunkManagerAccessor) manager).getLoadedChunks();
 
         for (ChunkHolder holder : loadedChunks.values()) {
-            Chunk chunk = holder.getChunkIfComplete();
+
+            Either<Chunk, ChunkHolder.IChunkLoadingError> either =
+                    holder.getBorderFuture().getNow(null);
+
+            if (either == null) {
+                continue;
+            }
+
+            Chunk chunk = either.left().orElse(null);
 
             if (chunk == null) {
                 continue;

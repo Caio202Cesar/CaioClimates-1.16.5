@@ -69,7 +69,7 @@ public class SeasonTransitionManager {
 
                         BlockPos pos = new BlockPos(worldX, worldY, worldZ);
 
-                        BlockState state = section.getBlockState(localX, localY, localZ);
+                        BlockState state = world.getBlockState(pos);
 
                         Block block = state.getBlock();
 
