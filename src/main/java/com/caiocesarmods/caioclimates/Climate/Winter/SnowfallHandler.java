@@ -2,6 +2,7 @@ package com.caiocesarmods.caioclimates.Climate.Winter;
 
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeatHelper;
+import com.caiocesarmods.caioclimates.Seasons.Season;
 import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
@@ -101,8 +102,8 @@ public class SnowfallHandler {
         // 3. SEASONAL PHASE
         // ============================================================
 
-        String phase = String.valueOf(SeasonalPhase.getPhase(world.getDayTime()));
-
+        Season season = Season.getSeason(world.getDayTime());
+        SeasonalPhase seasonalPhase =SeasonalPhase.getPhase(world.getDayTime());
 
         /*
          * ========================================================
@@ -113,18 +114,7 @@ public class SnowfallHandler {
          * remains a permanent snow climate.
          */
         if (iceCapClimate) {
-            if (phase.equals("EARLY_SPRING")
-                    || phase.equals("MID_SPRING")
-                    || phase.equals("LATE_SPRING")
-                    || phase.equals("EARLY_SUMMER")
-                    || phase.equals("MID_SUMMER")
-                    || phase.equals("LATE_SUMMER")
-                    || phase.equals("EARLY_FALL")
-                    || phase.equals("MID_FALL")
-                    || phase.equals("LATE_FALL")) {
-
                 return 1.0F;
-            }
         }
 
         /*
@@ -135,7 +125,7 @@ public class SnowfallHandler {
          * Use the normal winter snow curve.
          */
 
-        if (phase.equals("EARLY_WINTER")) {
+        if (seasonalPhase == SeasonalPhase.EARLY_WINTER) {
 
                 winterSnowChance *= 0.50F;
 
@@ -146,7 +136,7 @@ public class SnowfallHandler {
                 );
         }
 
-        if (phase.equals("MID_WINTER")) {
+        if (seasonalPhase == SeasonalPhase.MID_WINTER) {
 
                 winterSnowChance *= 1.00F;
 
@@ -157,9 +147,9 @@ public class SnowfallHandler {
                 );
         }
 
-        if (phase.equals("LATE_WINTER")) {
+        if (seasonalPhase == SeasonalPhase.LATE_WINTER) {
 
-                winterSnowChance *= 0.70F;
+                winterSnowChance *= 0.70F;//será que é por isso que tem chuva no bioma de bétula nessa época?
 
                 return MathHelper.clamp(
                         winterSnowChance,
@@ -193,7 +183,7 @@ public class SnowfallHandler {
 
         float shoulderSnowChance = 0.0F;
 
-        if (temperature <= 0.64F && !iceCapClimate) {
+        if (temperature <= 0.64F) {
 
             float normalized =
                     (0.64F - temperature)
@@ -231,7 +221,7 @@ public class SnowfallHandler {
         // 9. FALL
         // ============================================================
 
-        if (phase.equals("EARLY_FALL")) {
+        if (seasonalPhase == SeasonalPhase.EARLY_FALL) {
 
             shoulderSnowChance *= 0.15F;
 
@@ -242,7 +232,7 @@ public class SnowfallHandler {
             );
         }
 
-        if (phase.equals("MID_FALL")) {
+        if (seasonalPhase == SeasonalPhase.MID_FALL) {
 
             shoulderSnowChance *= 0.50F;
 
@@ -253,7 +243,7 @@ public class SnowfallHandler {
             );
         }
 
-        if (phase.equals("LATE_FALL")) {
+        if (seasonalPhase == SeasonalPhase.LATE_FALL) {
 
             shoulderSnowChance *= 0.80F;
 
@@ -268,7 +258,7 @@ public class SnowfallHandler {
         // 10. SPRING
         // ============================================================
 
-        if (phase.equals("EARLY_SPRING")) {
+        if (seasonalPhase == SeasonalPhase.EARLY_SPRING) {
 
             shoulderSnowChance *= 0.80F;
 
@@ -279,7 +269,7 @@ public class SnowfallHandler {
             );
         }
 
-        if (phase.equals("MID_SPRING")) {
+        if (seasonalPhase == SeasonalPhase.MID_SPRING) {
 
             shoulderSnowChance *= 0.50F;
 
@@ -290,7 +280,7 @@ public class SnowfallHandler {
             );
         }
 
-        if (phase.equals("LATE_SPRING")) {
+        if (seasonalPhase == SeasonalPhase.LATE_SPRING) {
 
             shoulderSnowChance *= 0.15F;
 
