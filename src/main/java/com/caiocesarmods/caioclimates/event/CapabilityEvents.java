@@ -1,8 +1,11 @@
-package com.caiocesarmods.caioclimates;
+package com.caiocesarmods.caioclimates.event;
 
+import com.caiocesarmods.caioclimates.CaioClimates;
 import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPattern;
 import com.caiocesarmods.caioclimates.Climate.Moisture.MoistureProvider;
 import com.caiocesarmods.caioclimates.Climate.Moisture.VegetationMoistureManager;
+import com.caiocesarmods.caioclimates.Seasons.SeasonChangeManager;
+import com.caiocesarmods.caioclimates.Seasons.SeasonState;
 import net.minecraft.world.World;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
@@ -73,6 +76,10 @@ public class CapabilityEvents {
 
         if (world.getDayTime() % 24000L == 0L) {
             VegetationMoistureManager.tick(world);
+        }
+
+        if (SeasonState.hasChanged(world)) {
+            SeasonChangeManager.onSeasonChanged(world);
         }
     }
 }

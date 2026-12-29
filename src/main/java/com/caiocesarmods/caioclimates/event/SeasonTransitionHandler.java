@@ -1,0 +1,69 @@
+package com.caiocesarmods.caioclimates.event;
+
+import com.caiocesarmods.caioclimates.CaioClimates;
+import com.caiocesarmods.caioclimates.Seasons.SeasonChunkQueue;
+import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
+import net.minecraft.util.RegistryKey;
+import net.minecraft.world.World;
+import net.minecraft.world.chunk.Chunk;
+import net.minecraft.world.server.ChunkManager;
+import net.minecraft.world.server.ServerWorld;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+import java.util.HashMap;
+import java.util.Map;
+
+@Mod.EventBusSubscriber(modid = CaioClimates.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+public class SeasonTransitionHandler {
+    private static final Map<RegistryKey<World>, SeasonalPhase> LAST_PHASE = new HashMap<>();
+
+    @SubscribeEvent
+    public static void onWorldTick(TickEvent.WorldTickEvent event) {
+
+        if (event.phase != TickEvent.Phase.END)
+            return;
+
+        if (!(event.world instanceof ServerWorld))
+            return;
+
+        ServerWorld world = (ServerWorld) event.world;
+
+        if (world.getDimensionKey() != World.OVERWORLD)
+            return;
+
+        SeasonalPhase currentPhase = SeasonalPhase.getPhase(world.getDayTime());
+
+        SeasonalPhase previousPhase = LAST_PHASE.get(world.getDimensionKey());
+
+        if (previousPhase == null) {
+            LAST_PHASE.put(world.getDimensionKey(), currentPhase);
+            return;
+        }
+
+        if (previousPhase == currentPhase)
+            return;
+
+        LAST_PHASE.put(world.getDimensionKey(), currentPhase);
+
+        onSeasonChanged(world, previousPhase, currentPhase);
+    }
+
+    private static void onSeasonChanged(ServerWorld world,
+                                        SeasonalPhase previousPhase,
+                                        SeasonalPhase currentPhase) {
+
+        System.out.println("Season changed: "
+                + previousPhase + " -> " + currentPhase);
+
+        ChunkManager manager = world.getChunkProvider().chunkManager;
+        manager.field_219252_f
+
+        for (Chunk chunk : field_219252_f) {
+            SeasonChunkQueue.add(
+                    new PendingChunk(world.getDimensionKey(), chunk.getPos())
+            );
+        }
+    }
+}
