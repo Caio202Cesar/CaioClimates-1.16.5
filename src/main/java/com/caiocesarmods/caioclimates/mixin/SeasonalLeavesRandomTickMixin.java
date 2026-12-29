@@ -242,43 +242,53 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
     }
 
     @Unique
-    private boolean caioClimates_1_16_5$shouldAdvanceToFall(SeasonalPhase phase, int zone,
-                                                            Random random, boolean useRandomChance) {
-
+    private boolean caioClimates_1_16_5$shouldAdvanceToFall(SeasonalPhase phase, int zone, Random random, boolean useRandomChance) {
         switch (zone) {
 
             case 10:
                 return (phase == SeasonalPhase.LATE_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 65))
-                        //|| (phase.getSeason() == Season.WINTER && caioClimates_1_16_5$chance(random, useRandomChance, 25))
+                        || (phase.getSeason() == Season.WINTER && caioClimates_1_16_5$chance(random, useRandomChance, 5))
             ;
 
             case 9:
                 return (phase == SeasonalPhase.LATE_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 45))
-                        //|| (phase.getSeason() == Season.WINTER && caioClimates_1_16_5$chance(random, useRandomChance, 15))
+                        || (phase.getSeason() == Season.WINTER && caioClimates_1_16_5$chance(random, useRandomChance, 5))
             ;
 
             case 8:
-                return (phase == SeasonalPhase.MID_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 55));
-                        //|| (phase == SeasonalPhase.LATE_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 35))
-                        //|| (phase.getSeason() == Season.WINTER && caioClimates_1_16_5$chance(random, useRandomChance, 5))
+                return (phase == SeasonalPhase.MID_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 45))
+                        || (phase == SeasonalPhase.LATE_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 25))
+                        || (phase.getSeason() == Season.WINTER && caioClimates_1_16_5$chance(random, useRandomChance, 5))
+            ;
 
             case 7:
-                return (phase == SeasonalPhase.MID_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 35));
+                return (phase == SeasonalPhase.EARLY_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 55))
+                        || (phase == SeasonalPhase.MID_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 25))
+                        || (phase == SeasonalPhase.LATE_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 15))
+                        || (phase.getSeason() == Season.WINTER && caioClimates_1_16_5$chance(random, useRandomChance, 2))
+            ;
 
             case 6:
-                return (phase == SeasonalPhase.EARLY_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 55));
-                        //|| (phase == SeasonalPhase.MID_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 35))
-                        //|| (phase == SeasonalPhase.LATE_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 15))
+                return (phase == SeasonalPhase.EARLY_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 35))
+                        || (phase == SeasonalPhase.MID_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 15))
+                        || ((phase == SeasonalPhase.LATE_FALL || phase.getSeason() == Season.WINTER)
+                        && caioClimates_1_16_5$chance(random, useRandomChance, 2));
 
             case 5:
-                return (phase == SeasonalPhase.EARLY_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 25));
+                return (phase == SeasonalPhase.EARLY_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 15))
+                        || (phase == SeasonalPhase.MID_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 5))
+                        || ((phase == SeasonalPhase.LATE_FALL || phase.getSeason() == Season.WINTER)
+                        && caioClimates_1_16_5$chance(random, useRandomChance, 2));
 
             case 4:
-                return (phase == SeasonalPhase.EARLY_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 15));
+                return (phase == SeasonalPhase.EARLY_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 5))
+                        || ((phase == SeasonalPhase.MID_FALL || phase == SeasonalPhase.LATE_FALL || phase.getSeason() == Season.WINTER)
+                        && caioClimates_1_16_5$chance(random, useRandomChance, 2));
 
             //Boreal
             default:
-                return (phase == SeasonalPhase.EARLY_FALL && caioClimates_1_16_5$chance(random, useRandomChance, 5));
+                return ((phase.getSeason() == Season.FALL || phase.getSeason() == Season.WINTER)
+                        && caioClimates_1_16_5$chance(random, useRandomChance, 2));
         }
     }
 
