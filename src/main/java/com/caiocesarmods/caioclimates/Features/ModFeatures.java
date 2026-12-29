@@ -33,13 +33,15 @@ public class ModFeatures {
                     .withPlacement(Features.Placements.HEIGHTMAP_PLACEMENT).withPlacement(Placement.COUNT_EXTRA
                             .configure(new AtSurfaceWithExtraConfig(1, 0.1F, 1))));
 
-    public static final ConfiguredFeature<?, ?> TREES_MOUNTAIN_EDGE_NO_OAK = register("trees_mountain_edge_no_oak",
-            Feature.RANDOM_SELECTOR.withConfiguration(new MultipleRandomFeatureConfig(ImmutableList.of(SPRUCE.withChance(0.666F)), MEGA_SPRUCE))
+    public static final ConfiguredFeature<?, ?> TREES_MOUNTAIN_EDGE_NO_BIG_OAK = register("trees_mountain_edge_no_big_oak",
+            Feature.RANDOM_SELECTOR.withConfiguration(new MultipleRandomFeatureConfig(ImmutableList.of(SPRUCE.withChance(0.666F),
+                            OAK_SHRUB.withChance(0.23F), OAK.withChance(0.09F)), MEGA_SPRUCE))
                     .withPlacement(Features.Placements.HEIGHTMAP_PLACEMENT).withPlacement(Placement.COUNT_EXTRA
                             .configure(new AtSurfaceWithExtraConfig(3, 0.1F, 1))));
 
-    public static final ConfiguredFeature<?, ?> TREES_MOUNTAIN_NO_OAK = register("trees_mountain_no_oak",
-            Feature.RANDOM_SELECTOR.withConfiguration(new MultipleRandomFeatureConfig(ImmutableList.of(SPRUCE.withChance(0.666F)), MEGA_SPRUCE))
+    public static final ConfiguredFeature<?, ?> TREES_MOUNTAIN_NO_BIG_OAK = register("trees_mountain_no_big_oak",
+            Feature.RANDOM_SELECTOR.withConfiguration(new MultipleRandomFeatureConfig(ImmutableList.of(SPRUCE.withChance(0.666F),
+                            OAK_SHRUB.withChance(0.23F), OAK.withChance(0.09F)), MEGA_SPRUCE))
                     .withPlacement(Features.Placements.HEIGHTMAP_PLACEMENT).withPlacement(Placement.COUNT_EXTRA
                             .configure(new AtSurfaceWithExtraConfig(0, 0.1F, 1))));
 

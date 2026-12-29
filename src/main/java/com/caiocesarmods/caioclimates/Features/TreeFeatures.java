@@ -47,6 +47,15 @@ public class TreeFeatures {
                     new TwoLayerFeature(1, 0, 1)))
                     .setDecorators(ImmutableList.of(TrunkVineTreeDecorator.INSTANCE, LeaveVineTreeDecorator.field_236871_b_)).setIgnoreVines().build()));
 
+    //Oak
+    public static final ConfiguredFeature<BaseTreeFeatureConfig, ?> OAK_SHRUB = register("oak_shrub",
+            Feature.TREE.withConfiguration((new BaseTreeFeatureConfig.Builder(new SimpleBlockStateProvider(States.OAK_LOG),
+                    new SimpleBlockStateProvider(States.OAK_LEAVES),
+                    new BushFoliagePlacer(FeatureSpread.create(2), FeatureSpread.create(1), 2),
+                    new StraightTrunkPlacer(1, 0, 0),
+                    new TwoLayerFeature(0, 0, 0))).setIgnoreVines()
+                    .setHeightmap(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES).build()));
+
     //Bamboo
     public static final ConfiguredFeature<BaseTreeFeatureConfig, ?> BAMBOO_TREE = register("bamboo_tree",
             Feature.TREE.withConfiguration((new BaseTreeFeatureConfig.Builder(new SimpleBlockStateProvider(States.BAMBOO_LOG),
@@ -70,6 +79,9 @@ public class TreeFeatures {
 
         protected static final BlockState JUNGLE_LOG = Blocks.JUNGLE_LOG.getDefaultState();
         protected static final BlockState JUNGLE_LEAVES = Blocks.JUNGLE_LEAVES.getDefaultState();
+
+        protected static final BlockState OAK_LOG = Blocks.OAK_LOG.getDefaultState();
+        protected static final BlockState OAK_LEAVES = Blocks.OAK_LEAVES.getDefaultState();
 
         protected static final BlockState BAMBOO_LOG = Blocks.BAMBOO.getDefaultState();
         protected static final BlockState BAMBOO_LEAVES = ModBlocks.BAMBOO_LEAVES.get().getDefaultState();

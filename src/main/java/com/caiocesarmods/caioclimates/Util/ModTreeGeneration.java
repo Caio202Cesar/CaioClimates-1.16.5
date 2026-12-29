@@ -93,7 +93,7 @@ public class ModTreeGeneration {
             List<Supplier<ConfiguredFeature<?, ?>>> base =
                     event.getGeneration().getFeatures(GenerationStage.Decoration.VEGETAL_DECORATION);
 
-            base.add(() -> ModFeatures.TREES_MOUNTAIN_EDGE_NO_OAK
+            base.add(() -> ModFeatures.TREES_MOUNTAIN_EDGE_NO_BIG_OAK
                     .withPlacement(Features.Placements.HEIGHTMAP_PLACEMENT)
                     .withPlacement(Placement.COUNT_EXTRA.configure(
                             new AtSurfaceWithExtraConfig(3, 0.1F, 1))));
@@ -109,7 +109,7 @@ public class ModTreeGeneration {
             List<Supplier<ConfiguredFeature<?, ?>>> base =
                     event.getGeneration().getFeatures(GenerationStage.Decoration.VEGETAL_DECORATION);
 
-            base.add(() -> ModFeatures.TREES_MOUNTAIN_NO_OAK
+            base.add(() -> ModFeatures.TREES_MOUNTAIN_NO_BIG_OAK
                     .withPlacement(Features.Placements.HEIGHTMAP_PLACEMENT)
                     .withPlacement(Placement.COUNT_EXTRA.configure(
                             new AtSurfaceWithExtraConfig(3, 0.1F, 1))));
