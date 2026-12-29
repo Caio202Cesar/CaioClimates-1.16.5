@@ -43,7 +43,7 @@ public class SnowfallHandler {
 
         SummerHeat summerHeat = SummerHeat.fromTemperature(SummerHeatHelper.get(world, pos));
 
-        boolean iceCapClimate = temperature < 0.0F || summerHeat == SummerHeat.ICY;
+        boolean iceCapClimate = temperature <= 0.0F && summerHeat == SummerHeat.ICY;
 
         /*
          * ============================================================
