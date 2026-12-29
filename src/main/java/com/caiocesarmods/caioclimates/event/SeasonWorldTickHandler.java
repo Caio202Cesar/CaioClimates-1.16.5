@@ -36,6 +36,10 @@ public class SeasonWorldTickHandler {
         if (pending == null)
             return;
 
+        if (pending.pos.x == -16 && pending.pos.z == -3) {
+            System.out.println("Processing " + pending.pos);
+        }
+
         if (!pending.dimension.equals(world.getDimensionKey()))
             return;
 

@@ -16,6 +16,7 @@ import net.minecraft.block.LeavesBlock;
 import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.server.ServerWorld;
 import org.spongepowered.asm.mixin.Mixin;
@@ -345,7 +346,10 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
     private void replaceLeaves(BlockState state, ServerWorld world,
                                BlockPos pos, Block replacement) {
 
+        if (new ChunkPos(pos).x == -16 && new ChunkPos(pos).z == -3) {
+            System.out.println("Replacing at " + pos);
+        }
+
         world.setBlockState(pos, replacement.getDefaultState().with(DISTANCE, state.get(DISTANCE)).with(PERSISTENT, state.get(PERSISTENT)), 3);
-        //return;
     }
 }

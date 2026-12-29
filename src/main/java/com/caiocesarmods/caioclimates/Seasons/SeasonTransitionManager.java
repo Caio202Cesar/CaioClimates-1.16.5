@@ -2,7 +2,6 @@ package com.caiocesarmods.caioclimates.Seasons;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
-import net.minecraft.block.LeavesBlock;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.chunk.Chunk;
@@ -32,7 +31,9 @@ public class SeasonTransitionManager {
 
     public static void synchronizeChunk(ServerWorld world, Chunk chunk, SeasonalPhase phase) {
 
-        System.out.println("Synchronizing chunk " + chunk.getPos());
+        if (chunk.getPos().x == -16 && chunk.getPos().z == -3) {
+            System.out.println("Synchronizing " + chunk.getPos());
+        }
 
         ChunkPos chunkPos = chunk.getPos();
 

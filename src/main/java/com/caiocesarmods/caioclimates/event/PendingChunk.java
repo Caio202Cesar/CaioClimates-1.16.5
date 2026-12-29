@@ -12,4 +12,24 @@ public class PendingChunk {
         this.dimension = dimension;
         this.pos = pos;
     }
+
+    @Override
+    public boolean equals(Object obj) {
+
+        if (this == obj)
+            return true;
+
+        if (!(obj instanceof PendingChunk))
+            return false;
+
+        PendingChunk other = (PendingChunk) obj;
+
+        return dimension.equals(other.dimension)
+                && pos.equals(other.pos);
+    }
+
+    @Override
+    public int hashCode() {
+        return 31 * dimension.hashCode() + pos.hashCode();
+    }
 }
