@@ -72,10 +72,10 @@ public class CapabilityEvents {
 
         if (world.getDayTime() % 24000L == 0L) {
             VegetationMoistureManager.tick(world);
+            SeasonManager.tick(world);
 
         }
 
-        SeasonManager.tick(world);
     }
 }
         /*

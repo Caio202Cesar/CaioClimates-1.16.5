@@ -70,6 +70,10 @@ public class SetSeasonCommand {
                                     long ticks = seasonDay * 24000L;
                                     world.setDayTime(ticks);
 
+                                    world.getCapability(SeasonCapability.SEASON_DATA).ifPresent(ISeasonData::incrementRevision);
+
+                                    SeasonChangeManager.onSeasonChanged(world);
+
                                     ctx.getSource().sendFeedback(
                                             new StringTextComponent("Season set to " + season),
                                             true
