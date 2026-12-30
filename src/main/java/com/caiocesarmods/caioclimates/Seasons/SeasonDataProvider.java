@@ -24,7 +24,7 @@ public class SeasonDataProvider implements ICapabilitySerializable<INBT> {
     @Nonnull
     @Override
     public <T> LazyOptional<T> getCapability(@Nonnull Capability<T> cap, @Nullable Direction side) {
-        return null;
+        return cap == SeasonCapability.SEASON_DATA ? optional.cast() : LazyOptional.empty();
     }
 
     @Override
