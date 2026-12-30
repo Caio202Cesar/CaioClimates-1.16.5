@@ -5,6 +5,8 @@ import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPattern;
 import com.caiocesarmods.caioclimates.Climate.Moisture.MoistureProvider;
 import com.caiocesarmods.caioclimates.Climate.Moisture.VegetationMoistureManager;
 import com.caiocesarmods.caioclimates.Seasons.ISeasonData;
+import com.caiocesarmods.caioclimates.Seasons.SeasonCapability;
+import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import com.caiocesarmods.caioclimates.Seasons.WorldSeasonData;
 import net.minecraft.util.text.NBTTextComponent;
 import net.minecraft.world.World;
@@ -86,6 +88,26 @@ public class CapabilityEvents {
         if (world.getDayTime() % 24000L == 0L) {
             VegetationMoistureManager.tick(world);
         }
+
+        world.getCapability(SeasonCapability.SEASON_DATA).ifPresent(data -> {
+
+            SeasonalPhase before = data.getPhase();
+
+            data.updateSeason(SeasonalPhase.getPhase(world.getDayTime()));
+
+            if (before != data.getPhase()) {
+                System.out.println(
+                        "Season changed: " +
+                                before + " -> " +
+                                data.getPhase() +
+                                " | revision = " +
+                                data.getRevision()
+                );
+            }
+
+            //SeasonalPhase current = SeasonalPhase.getPhase(world.getDayTime());
+            //data.updateSeason(current);
+        });
 
         /*
         if (SeasonState.hasChanged(world)) {
