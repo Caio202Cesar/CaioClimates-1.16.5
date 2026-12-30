@@ -4,11 +4,14 @@ import com.caiocesarmods.caioclimates.CaioClimates;
 import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPattern;
 import com.caiocesarmods.caioclimates.Climate.Moisture.MoistureProvider;
 import com.caiocesarmods.caioclimates.Climate.Moisture.VegetationMoistureManager;
-import com.caiocesarmods.caioclimates.Seasons.SeasonChangeManager;
-import com.caiocesarmods.caioclimates.Seasons.SeasonChunkQueue;
-import com.caiocesarmods.caioclimates.Seasons.SeasonState;
+import com.caiocesarmods.caioclimates.Seasons.ISeasonData;
+import com.caiocesarmods.caioclimates.Seasons.WorldSeasonData;
+import net.minecraft.util.text.NBTTextComponent;
 import net.minecraft.world.World;
 import net.minecraft.world.server.ServerWorld;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.CapabilityInject;
+import net.minecraftforge.common.capabilities.CapabilityManager;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -16,6 +19,9 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = CaioClimates.MOD_ID)
 public class CapabilityEvents {
+
+    @CapabilityInject(ISeasonData.class)
+    public static Capability<ISeasonData> SEASON_DATA = null;
 
     @SubscribeEvent
     public static void attachCapabilities(AttachCapabilitiesEvent<World> event) {
@@ -81,6 +87,7 @@ public class CapabilityEvents {
             VegetationMoistureManager.tick(world);
         }
 
+        /*
         if (SeasonState.hasChanged(world)) {
             SeasonChangeManager.onSeasonChanged(world);
         }
@@ -99,7 +106,8 @@ public class CapabilityEvents {
             return;
         }
 
-        PendingChunk pending = SeasonChunkQueue.poll();
+        PendingChunk pending = SeasonChunkQueue.poll();*/
 
     }
+
 }

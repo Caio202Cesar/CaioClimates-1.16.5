@@ -6,6 +6,7 @@ import com.caiocesarmods.caioclimates.Climate.Moisture.IMoistureData;
 import com.caiocesarmods.caioclimates.Climate.Moisture.MoistureData;
 import com.caiocesarmods.caioclimates.Climate.Moisture.MoistureStorage;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerTemperatureSetup;
+import com.caiocesarmods.caioclimates.Seasons.SeasonCapability;
 import com.caiocesarmods.caioclimates.Util.BiomeClimateHUD;
 import com.caiocesarmods.caioclimates.Util.ModKeybinds;
 import com.caiocesarmods.caioclimates.block.ModBlocks;
@@ -67,6 +68,8 @@ public class CaioClimates {
                 new MoistureStorage(),
                 MoistureData::new
         );
+
+        SeasonCapability.register();
 
         event.enqueueWork(() -> {
 

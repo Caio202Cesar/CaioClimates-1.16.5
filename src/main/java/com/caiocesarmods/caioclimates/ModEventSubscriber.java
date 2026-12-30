@@ -1,11 +1,7 @@
 package com.caiocesarmods.caioclimates;
 
 import com.caiocesarmods.caioclimates.Seasons.SetSeasonCommand;
-import com.caiocesarmods.caioclimates.Util.BiomeClimateHUD;
 import com.caiocesarmods.caioclimates.Util.BiomeHUDHandler;
-import com.caiocesarmods.caioclimates.Util.ModKeybinds;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.entity.player.ClientPlayerEntity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.biome.Biome;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
