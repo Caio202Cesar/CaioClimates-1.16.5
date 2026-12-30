@@ -36,12 +36,13 @@ public class SeasonDataStorage implements Capability.IStorage<ISeasonData> {
         CompoundNBT tag = (CompoundNBT) nbt;
 
         SeasonalPhase phase = null;
+
         if (tag.contains("Phase")) {
             phase = SeasonalPhase.valueOf(tag.getString("Phase"));
         }
 
         long revision = tag.getLong("Revision");
 
-        // <-- aqui precisamos conversar
+        instance.load(phase, revision);
     }
 }
