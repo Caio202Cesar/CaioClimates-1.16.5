@@ -1,12 +1,9 @@
 package com.caiocesarmods.caioclimates.event;
 
 import com.caiocesarmods.caioclimates.CaioClimates;
-import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPattern;
 import com.caiocesarmods.caioclimates.Climate.Moisture.MoistureProvider;
 import com.caiocesarmods.caioclimates.Climate.Moisture.VegetationMoistureManager;
-import com.caiocesarmods.caioclimates.Seasons.api.ChunkSeasonProvider;
-import com.caiocesarmods.caioclimates.Seasons.api.ISeasonData;
-import com.caiocesarmods.caioclimates.Seasons.api.SeasonManager;
+import com.caiocesarmods.caioclimates.Seasons.api.*;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.server.ServerWorld;
@@ -19,9 +16,6 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = CaioClimates.MOD_ID)
 public class CapabilityEvents {
-
-    @CapabilityInject(ISeasonData.class)
-    public static Capability<ISeasonData> SEASON_DATA = null;
 
     @SubscribeEvent
     public static void attachCapabilities(AttachCapabilitiesEvent<World> event) {
@@ -37,6 +31,7 @@ public class CapabilityEvents {
         }
 
         event.addCapability(MoistureProvider.ID, new MoistureProvider());
+        event.addCapability(SeasonDataProvider.ID, new SeasonDataProvider());
     }
 
     @SubscribeEvent
@@ -92,7 +87,7 @@ public class CapabilityEvents {
         if (SeasonChunkQueue.isEmpty()) {
 
             return;
-        }
+        }*/
 
 
 
