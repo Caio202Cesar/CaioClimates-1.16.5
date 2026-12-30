@@ -29,11 +29,26 @@ public class SeasonDataProvider implements ICapabilitySerializable<INBT> {
 
     @Override
     public INBT serializeNBT() {
-        return null;
+
+        return SeasonCapability.SEASON_DATA
+                .getStorage()
+                .writeNBT(
+                        SeasonCapability.SEASON_DATA,
+                        instance,
+                        null
+                );
     }
 
     @Override
     public void deserializeNBT(INBT nbt) {
 
+        SeasonCapability.SEASON_DATA
+                .getStorage()
+                .readNBT(
+                        SeasonCapability.SEASON_DATA,
+                        instance,
+                        null,
+                        nbt
+                );
     }
 }
