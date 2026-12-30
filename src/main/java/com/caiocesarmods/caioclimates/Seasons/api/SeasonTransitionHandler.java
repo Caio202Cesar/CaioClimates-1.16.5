@@ -91,4 +91,23 @@ public class SeasonTransitionHandler {
         System.out.println("Loaded holders = " + holders
                 + ", queued = " + queued); // <-- e isto
     }
+
+    public static void forceSeasonChange(ServerWorld world) {
+
+        SeasonalPhase current =
+                SeasonalPhase.getPhase(world.getDayTime());
+
+        SeasonalPhase previous =
+                LAST_PHASE.get(world.getDimensionKey());
+
+        if (current == previous) {
+            return;
+        }
+
+        LAST_PHASE.put(world.getDimensionKey(), current);
+
+        SeasonManager.notifySeasonChanged(world);
+
+        onSeasonChanged(world, previous, current);
+    }
 }

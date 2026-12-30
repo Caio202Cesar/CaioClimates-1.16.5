@@ -73,7 +73,7 @@ public class SetSeasonCommand {
                                     long ticks = seasonDay * 24000L;
                                     world.setDayTime(ticks);
 
-                                    SeasonManager.notifySeasonChanged(world);
+                                    SeasonTransitionHandler.forceSeasonChange(world);
 
                                     ctx.getSource().sendFeedback(
                                             new StringTextComponent("Season set to " + season),
