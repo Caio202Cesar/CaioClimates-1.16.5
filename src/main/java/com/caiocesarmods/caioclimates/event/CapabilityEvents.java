@@ -4,9 +4,11 @@ import com.caiocesarmods.caioclimates.CaioClimates;
 import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPattern;
 import com.caiocesarmods.caioclimates.Climate.Moisture.MoistureProvider;
 import com.caiocesarmods.caioclimates.Climate.Moisture.VegetationMoistureManager;
+import com.caiocesarmods.caioclimates.Seasons.api.ChunkSeasonProvider;
 import com.caiocesarmods.caioclimates.Seasons.api.ISeasonData;
 import com.caiocesarmods.caioclimates.Seasons.api.SeasonManager;
 import net.minecraft.world.World;
+import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.CapabilityInject;
@@ -34,9 +36,15 @@ public class CapabilityEvents {
             return;
         }
 
+        event.addCapability(MoistureProvider.ID, new MoistureProvider());
+    }
+
+    @SubscribeEvent
+    public static void attachChunkCapabilities(AttachCapabilitiesEvent<Chunk> event) {
+
         event.addCapability(
-                MoistureProvider.ID,
-                new MoistureProvider()
+                ChunkSeasonProvider.ID,
+                new ChunkSeasonProvider()
         );
     }
 
