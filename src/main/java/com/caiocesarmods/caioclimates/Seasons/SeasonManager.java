@@ -14,6 +14,8 @@ public class SeasonManager {
 
             if (data.updateSeason(current)) {
 
+                SeasonChangeManager.onSeasonChanged(world);
+
                 System.out.println(
                         "Season changed to " +
                                 current +
