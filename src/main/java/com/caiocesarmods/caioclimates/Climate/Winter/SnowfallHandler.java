@@ -92,7 +92,7 @@ public class SnowfallHandler {
 
             // Maximum +10%
             altitudeBonus =
-                    Math.min(0.10F, altitudeBonus);
+                    Math.min(0.30F, altitudeBonus);
 
             winterSnowChance += altitudeBonus;
         }
@@ -127,7 +127,7 @@ public class SnowfallHandler {
 
         if (seasonalPhase == SeasonalPhase.EARLY_WINTER) {
 
-                winterSnowChance *= 0.50F;
+                winterSnowChance *= 1.00F;
 
                 return MathHelper.clamp(
                         winterSnowChance,
@@ -149,7 +149,7 @@ public class SnowfallHandler {
 
         if (seasonalPhase == SeasonalPhase.LATE_WINTER) {
 
-                winterSnowChance *= 0.70F;//será que é por isso que tem chuva no bioma de bétula nessa época?
+                winterSnowChance *= 1.00F;//será que é por isso que tem chuva no bioma de bétula nessa época?
 
                 return MathHelper.clamp(
                         winterSnowChance,
@@ -200,8 +200,7 @@ public class SnowfallHandler {
              * Start at 2% at 0.64F and increase smoothly
              * toward 90% at 0.40F.
              */
-            shoulderSnowChance =
-                    0.02F
+            shoulderSnowChance = 0.02F
                             + 0.88F
                             * (float) Math.pow(
                             normalized,
@@ -223,7 +222,7 @@ public class SnowfallHandler {
 
         if (seasonalPhase == SeasonalPhase.EARLY_FALL) {
 
-            shoulderSnowChance *= 0.15F;
+            shoulderSnowChance *= 0.25F;
 
             return MathHelper.clamp(
                     shoulderSnowChance,
@@ -245,7 +244,7 @@ public class SnowfallHandler {
 
         if (seasonalPhase == SeasonalPhase.LATE_FALL) {
 
-            shoulderSnowChance *= 0.80F;
+            shoulderSnowChance *= 0.95F;
 
             return MathHelper.clamp(
                     shoulderSnowChance,
@@ -260,7 +259,7 @@ public class SnowfallHandler {
 
         if (seasonalPhase == SeasonalPhase.EARLY_SPRING) {
 
-            shoulderSnowChance *= 0.80F;
+            shoulderSnowChance *= 0.90F;
 
             return MathHelper.clamp(
                     shoulderSnowChance,
@@ -271,7 +270,7 @@ public class SnowfallHandler {
 
         if (seasonalPhase == SeasonalPhase.MID_SPRING) {
 
-            shoulderSnowChance *= 0.50F;
+            shoulderSnowChance *= 0.42F;
 
             return MathHelper.clamp(
                     shoulderSnowChance,
@@ -310,16 +309,9 @@ public class SnowfallHandler {
     // ALTITUDE
     // ================================================================
 
-    private static int getAltitude(
-            World world,
-            BlockPos pos
-    ) {
+    private static int getAltitude(World world, BlockPos pos) {
 
-        BlockPos terrainPos =
-                world.getHeight(
-                        Heightmap.Type.MOTION_BLOCKING,
-                        pos
-                );
+        BlockPos terrainPos = world.getHeight(Heightmap.Type.MOTION_BLOCKING, pos);
 
         return terrainPos.getY() - 63;
     }
