@@ -1,6 +1,6 @@
 package com.caiocesarmods.caioclimates;
 
-import com.caiocesarmods.caioclimates.Seasons.SetSeasonCommand;
+import com.caiocesarmods.caioclimates.Seasons.api.SetSeasonCommand;
 import com.caiocesarmods.caioclimates.Util.BiomeHUDHandler;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.biome.Biome;

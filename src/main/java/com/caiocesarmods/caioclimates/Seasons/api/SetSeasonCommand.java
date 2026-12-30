@@ -1,4 +1,4 @@
-package com.caiocesarmods.caioclimates.Seasons;
+package com.caiocesarmods.caioclimates.Seasons.api;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;

@@ -1,9 +1,8 @@
-package com.caiocesarmods.caioclimates.event;
+package com.caiocesarmods.caioclimates.Seasons.api;
 
 import com.caiocesarmods.caioclimates.CaioClimates;
-import com.caiocesarmods.caioclimates.Seasons.SeasonChunkQueue;
-import com.caiocesarmods.caioclimates.Seasons.SeasonTransitionManager;
 import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
+import com.caiocesarmods.caioclimates.event.PendingChunk;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.event.TickEvent;

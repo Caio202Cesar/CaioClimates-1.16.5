@@ -1,4 +1,4 @@
-package com.caiocesarmods.caioclimates.Seasons;
+package com.caiocesarmods.caioclimates.Seasons.api;
 
 public interface IChunkSeasonData {
 

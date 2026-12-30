@@ -1,4 +1,4 @@
-package com.caiocesarmods.caioclimates.Seasons;
+package com.caiocesarmods.caioclimates.Seasons.api;
 
 import com.caiocesarmods.caioclimates.CaioClimates;
 import net.minecraft.nbt.INBT;
