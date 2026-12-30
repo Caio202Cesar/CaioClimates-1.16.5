@@ -2,7 +2,6 @@ package com.caiocesarmods.caioclimates.Seasons.api;
 
 import com.caiocesarmods.caioclimates.CaioClimates;
 import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
-import com.caiocesarmods.caioclimates.event.PendingChunk;
 import com.caiocesarmods.caioclimates.mixin.ChunkManagerAccessor;
 import com.mojang.datafixers.util.Either;
 import it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap;
@@ -83,10 +82,6 @@ public class SeasonTransitionHandler {
             if (chunk == null) {
                 continue;
             }
-
-            SeasonChunkQueue.add(
-                    new PendingChunk(world.getDimensionKey(), chunk.getPos())
-            );
 
             queued++; // <-- faltou isto
         }

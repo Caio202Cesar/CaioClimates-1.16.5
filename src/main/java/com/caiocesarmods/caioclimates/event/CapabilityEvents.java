@@ -95,27 +95,16 @@ public class CapabilityEvents {
             SeasonManager.tick(world);
         }
     }
-
+}
         /*
         if (SeasonState.hasChanged(world)) {
             SeasonChangeManager.onSeasonChanged(world);
         }
 
-        if (!SeasonChunkQueue.isEmpty()) {
-            queueWasRunning = true;
-        }
-
         if (SeasonChunkQueue.isEmpty()) {
-
-            if (queueWasRunning) {
-                System.out.println("Season queue finished.");
-                queueWasRunning = false;
-            }
 
             return;
         }
 
-        PendingChunk pending = SeasonChunkQueue.poll();*/
 
 
-}
