@@ -1,14 +1,12 @@
 package com.caiocesarmods.caioclimates;
 
-import com.caiocesarmods.caioclimates.Climate.ClimateSetup;
 import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPatternRegistry;
 import com.caiocesarmods.caioclimates.Climate.Moisture.IMoistureData;
 import com.caiocesarmods.caioclimates.Climate.Moisture.MoistureData;
 import com.caiocesarmods.caioclimates.Climate.Moisture.MoistureStorage;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerTemperatureSetup;
+import com.caiocesarmods.caioclimates.Seasons.ChunkSeasonCapability;
 import com.caiocesarmods.caioclimates.Seasons.SeasonCapability;
-import com.caiocesarmods.caioclimates.Util.BiomeClimateHUD;
-import com.caiocesarmods.caioclimates.Util.ModKeybinds;
 import com.caiocesarmods.caioclimates.block.ModBlocks;
 import com.caiocesarmods.caioclimates.effect.ModEffects;
 import com.caiocesarmods.caioclimates.item.ModItems;
@@ -70,6 +68,7 @@ public class CaioClimates {
         );
 
         SeasonCapability.register();
+        ChunkSeasonCapability.register();
 
         event.enqueueWork(() -> {
 
