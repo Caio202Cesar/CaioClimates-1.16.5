@@ -7,8 +7,6 @@ import com.caiocesarmods.caioclimates.Seasons.api.*;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.server.ServerWorld;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.CapabilityInject;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -75,8 +73,9 @@ public class CapabilityEvents {
         if (world.getDayTime() % 24000L == 0L) {
             VegetationMoistureManager.tick(world);
 
-            SeasonManager.tick(world);
         }
+
+        SeasonManager.tick(world);
     }
 }
         /*
