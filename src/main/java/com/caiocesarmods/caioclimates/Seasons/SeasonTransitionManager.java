@@ -73,6 +73,18 @@ public class SeasonTransitionManager {
 
                         Block block = state.getBlock();
 
+                        BlockPos target = new BlockPos(410.700, 66, -333.371);
+
+                        if (pos.equals(target)) {
+                            throw new RuntimeException("Cheguei na folha verde");
+                        }
+
+                        ChunkPos targetChunk = new ChunkPos(target);
+
+                        if (chunk.getPos().equals(targetChunk)) {
+                            System.out.println("Estou sincronizando o chunk da folha.");
+                        }
+
                         if (block instanceof ISeasonalLeaves) {
 
                             ((ISeasonalLeaves) block)

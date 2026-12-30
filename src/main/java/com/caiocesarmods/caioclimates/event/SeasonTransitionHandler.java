@@ -66,6 +66,9 @@ public class SeasonTransitionHandler {
         Long2ObjectLinkedOpenHashMap<ChunkHolder> loadedChunks =
                 ((ChunkManagerAccessor) manager).getLoadedChunks();
 
+        int holders = loadedChunks.size();
+        int queued = 0;
+
         for (ChunkHolder holder : loadedChunks.values()) {
 
             Either<Chunk, ChunkHolder.IChunkLoadingError> either =
@@ -84,6 +87,11 @@ public class SeasonTransitionHandler {
             SeasonChunkQueue.add(
                     new PendingChunk(world.getDimensionKey(), chunk.getPos())
             );
+
+            queued++; // <-- faltou isto
         }
+
+        System.out.println("Loaded holders = " + holders
+                + ", queued = " + queued); // <-- e isto
     }
 }
