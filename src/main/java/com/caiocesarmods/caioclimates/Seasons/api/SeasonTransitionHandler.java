@@ -50,6 +50,8 @@ public class SeasonTransitionHandler {
 
         LAST_PHASE.put(world.getDimensionKey(), currentPhase);
 
+        SeasonManager.notifySeasonChanged(world);
+
         onSeasonChanged(world, previousPhase, currentPhase);
     }
 

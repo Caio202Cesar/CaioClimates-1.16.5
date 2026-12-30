@@ -10,30 +10,20 @@ import java.util.Map;
 
 public class SeasonManager {
 
-    private static final Map<RegistryKey<World>, SeasonalPhase> LAST_PHASE = new HashMap<>();
+    public static final Map<RegistryKey<World>, SeasonalPhase> LAST_PHASE = new HashMap<>();
 
     private SeasonManager() {}
 
-    public static void tick(ServerWorld world) {
+    public static void notifySeasonChanged(ServerWorld world) {
 
-        SeasonalPhase current =
-                SeasonalPhase.getPhase(world.getDayTime());
+        world.getCapability(SeasonCapability.SEASON_DATA).ifPresent(data -> {
+            data.incrementRevision();
 
-        SeasonalPhase previous =
-                LAST_PHASE.get(world.getDimensionKey());
+            System.out.println(
+                    "Season revision = " + data.getRevision()
+            );
+        });
 
-        if (previous == null) {
-            LAST_PHASE.put(world.getDimensionKey(), current);
-            return;
-        }
-
-        if (current != previous) {
-
-            world.getCapability(SeasonCapability.SEASON_DATA).ifPresent(ISeasonData::incrementRevision);
-
-            LAST_PHASE.put(world.getDimensionKey(), current);
-
-            SeasonChangeManager.onSeasonChanged(world);
-        }
+        SeasonChangeManager.onSeasonChanged(world);
     }
 }

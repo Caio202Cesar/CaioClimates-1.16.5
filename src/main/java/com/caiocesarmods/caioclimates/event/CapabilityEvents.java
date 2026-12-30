@@ -72,21 +72,9 @@ public class CapabilityEvents {
 
         if (world.getDayTime() % 24000L == 0L) {
             VegetationMoistureManager.tick(world);
-            SeasonManager.tick(world);
-
         }
 
     }
 }
-        /*
-        if (SeasonState.hasChanged(world)) {
-            SeasonChangeManager.onSeasonChanged(world);
-        }
-
-        if (SeasonChunkQueue.isEmpty()) {
-
-            return;
-        }*/
-
 
 

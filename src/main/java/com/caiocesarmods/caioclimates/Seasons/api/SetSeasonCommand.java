@@ -1,11 +1,14 @@
 package com.caiocesarmods.caioclimates.Seasons.api;
 
+import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
 import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.world.server.ServerWorld;
+
+import static com.caiocesarmods.caioclimates.Seasons.api.SeasonManager.LAST_PHASE;
 
 public class SetSeasonCommand {
     public static void register(CommandDispatcher<CommandSource> dispatcher) {
@@ -70,9 +73,7 @@ public class SetSeasonCommand {
                                     long ticks = seasonDay * 24000L;
                                     world.setDayTime(ticks);
 
-                                    world.getCapability(SeasonCapability.SEASON_DATA).ifPresent(ISeasonData::incrementRevision);
-
-                                    SeasonChangeManager.onSeasonChanged(world);
+                                    SeasonManager.notifySeasonChanged(world);
 
                                     ctx.getSource().sendFeedback(
                                             new StringTextComponent("Season set to " + season),
