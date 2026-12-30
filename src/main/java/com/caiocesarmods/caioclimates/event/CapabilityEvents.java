@@ -58,21 +58,9 @@ public class CapabilityEvents {
 
         world.getCapability(MoistureProvider.MOISTURE_CAPABILITY).ifPresent(data -> {
 
-            System.out.println("===== Moisture Capability =====");
-
-            for (DroughtPattern pattern : DroughtPattern.values()) {
-
-                System.out.println(
-                        pattern.name() + " = " +
-                                data.getMoisture(pattern));
-            }
-
-            System.out.println("===============================");
         });
 
     }
-
-    private static boolean queueWasRunning = false;
 
     @SubscribeEvent
     public static void onWorldTick(TickEvent.WorldTickEvent event) {

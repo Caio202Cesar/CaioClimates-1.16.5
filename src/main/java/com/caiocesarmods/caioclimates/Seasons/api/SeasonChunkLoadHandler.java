@@ -1,6 +1,7 @@
 package com.caiocesarmods.caioclimates.Seasons.api;
 
 import com.caiocesarmods.caioclimates.CaioClimates;
+import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.server.ServerWorld;
@@ -34,7 +35,9 @@ public class SeasonChunkLoadHandler {
                 if (chunkData.getRevision() == worldData.getRevision())
                     return;
 
-                SeasonChunkSynchronizer.synchronize(world, chunk);
+                SeasonalPhase phase = SeasonalPhase.getPhase(world.getDayTime());
+
+                SeasonTransitionManager.synchronizeChunk(world, chunk, phase);
 
                 chunkData.setRevision(worldData.getRevision());
 
