@@ -17,14 +17,18 @@ public class WorldSeasonData implements ISeasonData {
 
     public void updateSeason(SeasonalPhase newPhase) {
 
+        if (phase == null) {
+            phase = newPhase;
+            return;
+        }
+
         if (phase != newPhase) {
             phase = newPhase;
             revision++;
         }
     }
 
-    public void load(SeasonalPhase phase, long revision) {
-        this.phase = phase;
+    public void load(long revision) {
         this.revision = revision;
     }
 }
