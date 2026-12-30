@@ -4,7 +4,7 @@ public interface ISeasonData {
 
     SeasonalPhase getPhase();
 
-    void updateSeason(SeasonalPhase newPhase);
+    boolean updateSeason(SeasonalPhase newPhase);
 
     long getRevision();
 

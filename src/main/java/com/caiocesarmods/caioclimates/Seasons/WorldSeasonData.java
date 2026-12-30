@@ -15,17 +15,21 @@ public class WorldSeasonData implements ISeasonData {
         return revision;
     }
 
-    public void updateSeason(SeasonalPhase newPhase) {
+    @Override
+    public boolean updateSeason(SeasonalPhase newPhase) {
 
         if (phase == null) {
             phase = newPhase;
-            return;
+            return false;
         }
 
         if (phase != newPhase) {
             phase = newPhase;
             revision++;
+            return true;
         }
+
+        return false;
     }
 
     public void load(long revision) {

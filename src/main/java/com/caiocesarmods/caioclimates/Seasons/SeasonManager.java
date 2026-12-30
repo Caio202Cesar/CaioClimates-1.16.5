@@ -9,9 +9,18 @@ public class SeasonManager {
 
         world.getCapability(SeasonCapability.SEASON_DATA).ifPresent(data -> {
 
-            SeasonalPhase current = SeasonalPhase.getPhase(world.getDayTime());
+            SeasonalPhase current =
+                    SeasonalPhase.getPhase(world.getDayTime());
 
-            data.updateSeason(current);
+            if (data.updateSeason(current)) {
+
+                System.out.println(
+                        "Season changed to " +
+                                current +
+                                " (revision " +
+                                data.getRevision() +
+                                ")");
+            }
         });
     }
 }
