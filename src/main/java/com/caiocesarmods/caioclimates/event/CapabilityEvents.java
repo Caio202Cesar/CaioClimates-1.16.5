@@ -3,7 +3,7 @@ package com.caiocesarmods.caioclimates.event;
 import com.caiocesarmods.caioclimates.CaioClimates;
 import com.caiocesarmods.caioclimates.Climate.Moisture.MoistureProvider;
 import com.caiocesarmods.caioclimates.Climate.Moisture.VegetationMoistureManager;
-import com.caiocesarmods.caioclimates.Climate.Seasons.api.SeasonTransitionManager;
+import com.caiocesarmods.caioclimates.Climate.Seasons.SeasonTransitionManager;
 import net.minecraft.world.World;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.event.AttachCapabilitiesEvent;

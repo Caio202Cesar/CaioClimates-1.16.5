@@ -1,6 +1,5 @@
-package com.caiocesarmods.caioclimates.Climate.Seasons.api;
+package com.caiocesarmods.caioclimates.Climate.Seasons;
 
-import com.caiocesarmods.caioclimates.Climate.Seasons.SeasonalPhase;
 import net.minecraft.world.server.ServerWorld;
 
 public class SeasonTransitionManager {

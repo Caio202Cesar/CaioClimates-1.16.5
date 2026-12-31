@@ -4,7 +4,7 @@ import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPattern;
 import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPatternRegistry;
 import com.caiocesarmods.caioclimates.Climate.HardinessZones.HardinessZones;
 import com.caiocesarmods.caioclimates.Climate.Seasons.ISeasonalLeaves;
-import com.caiocesarmods.caioclimates.Climate.Seasons.api.SeasonTransitionManager;
+import com.caiocesarmods.caioclimates.Climate.Seasons.SeasonTransitionManager;
 import com.caiocesarmods.caioclimates.Climate.Seasons.SeasonalPhase;
 import com.caiocesarmods.caioclimates.block.ModBlocks;
 import com.caiocesarmods.caioclimates.Climate.Seasons.Season;
@@ -25,7 +25,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import java.util.Objects;
 import java.util.Random;
 
 import static net.minecraft.block.LeavesBlock.DISTANCE;
