@@ -58,22 +58,12 @@ public abstract class SaplingBlockMixin {
             return;
         }
 
-
-
         SummerHeat summerHeat = SummerHeat.fromTemperature(SummerHeatHelper.get(world, pos));
         SummerHeat maxHeatForSapling = TreeClimateConditions.getMaxSummerHeatForSapling(sapling);
 
-        boolean tooColdWinter = zone < minZone;
         boolean tooHotSummerForUnshelteredSapling = summerHeat.ordinal() > maxHeatForSapling.ordinal();
 
         boolean needsShelteringFromCanopy = TreeClimateConditions.doesSaplingNeedCanopySheltering(sapling, world, pos);
-
-
-
-        if (!TreeClimateConditions.isSuitable(sapling, world, pos)) {
-            ci.cancel();
-            return;
-        }
 
         //Sapling kill by heat
         if (currentSeason == Season.SUMMER && tooHotSummerForUnshelteredSapling && random.nextInt(10) == 0) {
@@ -85,6 +75,11 @@ public abstract class SaplingBlockMixin {
                 && (currentSeason == Season.SUMMER || currentSeason == Season.WINTER) && random.nextInt(10) == 0) {
 
             world.setBlockState(pos, Blocks.DEAD_BUSH.getDefaultState());
+        }
+
+        if (!TreeClimateConditions.isSuitable(sapling, world, pos)) {
+            ci.cancel();
+            return;
         }
     }
 
