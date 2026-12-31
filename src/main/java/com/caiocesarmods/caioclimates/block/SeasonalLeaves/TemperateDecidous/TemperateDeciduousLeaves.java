@@ -25,8 +25,8 @@ import java.util.function.BiPredicate;
 import java.util.function.Supplier;
 
 import static com.caiocesarmods.caioclimates.Climate.Seasons.SeasonTransitionManager.isSummerStageOutdated;
+import static com.caiocesarmods.caioclimates.Climate.Seasons.SeasonTransitionManager.shouldAdvanceToFall;
 
-//Oaks drop the acorns when pass to next stage
 public class TemperateDeciduousLeaves extends LeavesBlock implements IForgeShearable, ISeasonalLeaves {
     private final Supplier<Block> fallStage;
     private final Supplier<Item> fruitItem;
@@ -71,83 +71,7 @@ public class TemperateDeciduousLeaves extends LeavesBlock implements IForgeShear
         return true;
     }
 
-    private boolean shouldAdvanceToFall(SeasonalPhase phase,
-                                        int zone,
-                                        Random random,
-                                        boolean useRandomChance) {
-
-        switch (zone) {
-
-            case 10:
-                return (phase == SeasonalPhase.LATE_FALL
-                        && chance(random, useRandomChance, 65))
-                        || (phase.getSeason() == Season.WINTER
-                        && chance(random, useRandomChance, 25));
-
-            case 9:
-                return (phase == SeasonalPhase.LATE_FALL
-                        && chance(random, useRandomChance, 45))
-                        || (phase.getSeason() == Season.WINTER
-                        && chance(random, useRandomChance, 15));
-
-            case 8:
-                return (phase == SeasonalPhase.MID_FALL
-                        && chance(random, useRandomChance, 55))
-                        || (phase == SeasonalPhase.LATE_FALL
-                        && chance(random, useRandomChance, 35))
-                        || (phase.getSeason() == Season.WINTER
-                        && chance(random, useRandomChance, 5));
-
-            case 7:
-            case 6:
-                return (phase == SeasonalPhase.EARLY_FALL
-                        && chance(random, useRandomChance, 55))
-                        || (phase == SeasonalPhase.MID_FALL
-                        && chance(random, useRandomChance, 35))
-                        || (phase == SeasonalPhase.LATE_FALL
-                        && chance(random, useRandomChance, 15))
-                        || (phase.getSeason() == Season.WINTER
-                        && chance(random, useRandomChance, 5));
-
-            case 5:
-                return (phase == SeasonalPhase.EARLY_FALL
-                        && chance(random, useRandomChance, 35))
-                        || (phase == SeasonalPhase.MID_FALL
-                        && chance(random, useRandomChance, 25))
-                        || (phase == SeasonalPhase.LATE_FALL
-                        && chance(random, useRandomChance, 5))
-                        || (phase.getSeason() == Season.WINTER
-                        && chance(random, useRandomChance, 2));
-
-            case 4:
-                return (phase == SeasonalPhase.EARLY_FALL
-                        && chance(random, useRandomChance, 15))
-                        || (phase == SeasonalPhase.MID_FALL
-                        && chance(random, useRandomChance, 5))
-                        || ((phase == SeasonalPhase.LATE_FALL
-                        || phase.getSeason() == Season.WINTER)
-                        && chance(random, useRandomChance, 2));
-
-                //Boreal
-            default:
-                return (phase.getSeason() == Season.FALL
-                        && chance(random, useRandomChance, 5))
-                        || (phase.getSeason() == Season.WINTER
-                        && chance(random, useRandomChance, 2));
-        }
-    }
-
-    private boolean chance(Random random,
-                           boolean useRandomChance,
-                           int odds) {
-
-        return !useRandomChance || random.nextInt(odds) == 0;
-
-    }
-
-    private void advanceToFall(BlockState state,
-                               ServerWorld world,
-                               BlockPos pos) {
+    private void advanceToFall(BlockState state, ServerWorld world, BlockPos pos) {
 
         BlockState newState = fallStage.get().getDefaultState()
                 .with(DISTANCE, state.get(DISTANCE))
