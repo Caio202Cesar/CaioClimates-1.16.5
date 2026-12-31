@@ -6,6 +6,8 @@ import com.caiocesarmods.caioclimates.Climate.HardinessZones.HardinessZones;
 import com.caiocesarmods.caioclimates.Climate.Seasons.ISeasonalLeaves;
 import com.caiocesarmods.caioclimates.Climate.Seasons.SeasonTransitionManager;
 import com.caiocesarmods.caioclimates.Climate.Seasons.SeasonalPhase;
+import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
+import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeatHelper;
 import com.caiocesarmods.caioclimates.block.ModBlocks;
 import com.caiocesarmods.caioclimates.Climate.Seasons.Season;
 import com.caiocesarmods.caioclimates.item.ModItems;
@@ -16,6 +18,7 @@ import net.minecraft.block.LeavesBlock;
 import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.server.ServerWorld;
 import org.spongepowered.asm.mixin.Mixin;
@@ -177,27 +180,22 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
         Biome biome = worldIn.getBiome(pos);
         boolean nether = biome.getCategory() == Biome.Category.NETHER;
 
+        SummerHeat heat = SummerHeat.fromTemperature(SummerHeatHelper.get(worldIn, pos));
+
+        boolean winterHarmLeaves = (currentSeason == Season.WINTER) && zone < 3;
+        boolean summerColdHarmLeaves = heat == SummerHeat.ICY;
+        boolean canBeFrostDamaged = winterHarmLeaves || summerColdHarmLeaves;
+
+        boolean doesSummerCauseScorching = (currentSeason == Season.SUMMER) && heat == SummerHeat.SCORCHING;
+
         //frost burn
-        if (((currentSeason == Season.WINTER && doesWinterCauseFrostDamage(worldIn, pos))
-                || ((isSummerColdBurning(worldIn, pos)))) && random.nextInt(15) == 0) {
+        if ((canBeFrostDamaged && random.nextInt(25) == 0) //cold damage
+                || (nether && random.nextInt(2) == 0) //nether heat damage
+                || (doesSummerCauseScorching && random.nextInt(25) == 0)) {
 
-                BlockState newState = leafBurning.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
-                worldIn.setBlockState(pos, newState, 2);
-            }
-
-            //heat burn/scorching
-            else if ((nether && (random.nextInt(2) == 0))) {
-
-                BlockState newState = leafBurning.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
-                worldIn.setBlockState(pos, newState, 2);
-            }
-
-            if (currentSeason == Season.SUMMER && doesSummerCauseScorching(worldIn, pos) && (random.nextInt(15) == 0)) {
-
-                BlockState newState = leafBurning.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
-                worldIn.setBlockState(pos, newState, 2);
-            }
-
+            worldIn.setBlockState(pos, ModBlocks.SCORCHED_LARGE_BROAD_LEAVES.get().getDefaultState()
+                    .with(DISTANCE, distance).with(PERSISTENT, persistent), 3);
+        }
     }
 
     @Inject(
