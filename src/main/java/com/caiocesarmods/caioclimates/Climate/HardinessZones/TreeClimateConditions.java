@@ -4,7 +4,6 @@ import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPattern;
 import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPatternRegistry;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeatHelper;
-import com.caiocesarmods.caioclimates.mixin.SaplingBlockMixin;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.LeavesBlock;
 import net.minecraft.util.ResourceLocation;
@@ -17,7 +16,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
-public class PlantClimateConditions {
+public class TreeClimateConditions {
     private static final Map<ResourceLocation, SaplingHardiness> RANGES = new HashMap<>();
 
     public static void register(ResourceLocation sapling,
@@ -36,50 +35,50 @@ public class PlantClimateConditions {
 
         //If the species can grow in Phoenix, AZ, its leaf scorching is unbearable.
         /// Vanilla Minecraft
-        PlantClimateConditions.register(new ResourceLocation("minecraft", "oak_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("minecraft", "oak_sapling"),
                 3, 10, 5, 3,
                 0F, 1F,
                 SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.HOT, SummerHeat.SCORCHING,
             null, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("minecraft", "spruce_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("minecraft", "spruce_sapling"),
                 1, 7, 2, 1,
                 0F, 1F,
                 SummerHeat.TUNDRA_COLD, SummerHeat.HOT, SummerHeat.HOT, SummerHeat.VERY_HOT,
             null, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("minecraft", "birch_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("minecraft", "birch_sapling"),
                 2, 7, 3, 2,
                 0F, 1F,
                 SummerHeat.COOLER, SummerHeat.WARM, SummerHeat.WARM, SummerHeat.HOT,
                 Biome.RainType.NONE, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("minecraft", "jungle_sapling"), //Max zone 11 because of cacao
+        TreeClimateConditions.register(new ResourceLocation("minecraft", "jungle_sapling"), //Max zone 11 because of cacao
                 11, 12, 11,10,
                 0F, 1F,
                 SummerHeat.WARM, SummerHeat.VERY_HOT, SummerHeat.HOT, SummerHeat.SCORCHING,
             null, false, false,
                 DroughtPattern.SEMI_ARID_WINTER_RAIN, DroughtPattern.SEMI_ARID_SUMMER_RAIN, DroughtPattern.ARID);
 
-        PlantClimateConditions.register(new ResourceLocation("minecraft", "acacia_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("minecraft", "acacia_sapling"),
                 9, 12, 10, 9,
                 0F, 1F,
                 SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT, SummerHeat.UNBEARABLE,
                 Biome.RainType.RAIN, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("minecraft", "dark_oak_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("minecraft", "dark_oak_sapling"),
                 3, 9, 5, 3,
                 0F, 1F,
                 SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.HOT, SummerHeat.SCORCHING,
                 Biome.RainType.NONE, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("minecraft", "bamboo_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("minecraft", "bamboo_sapling"),
                 4, 12, 7, 4,
                 0F, 1F,
                 SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.VERY_HOT, SummerHeat.SCORCHING,
             null, false, true);
 
-        PlantClimateConditions.register(new ResourceLocation("minecraft", "bamboo_tree_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("minecraft", "bamboo_tree_sapling"),
                 4, 12, 7, 4,
                 0F, 1F,
                 SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.VERY_HOT, SummerHeat.SCORCHING,
@@ -89,168 +88,168 @@ public class PlantClimateConditions {
         //PlantClimateConditions.register(new ResourceLocation("minecraft", "sweet_berry_bush"), 0, 6, 0, 0, 0F, 1F, SummerHeat.ICY, SummerHeat.MILD, SummerHeat.MILD, null, false, false);
 
     /// Caio Cesar's Biomes saplings
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "acerola_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "acerola_sapling"),
                 9, 12, 10, 9,
                 0F, 1F,
                 SummerHeat.HOT, SummerHeat.SCORCHING, SummerHeat.VERY_HOT, SummerHeat.UNBEARABLE,
             null, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "agathis_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "agathis_sapling"),
                 9, 12, 10, 8,
                 0F, 1F,
                 SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.HOT, SummerHeat.SCORCHING,
                 Biome.RainType.NONE, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "aleppo_pine_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "aleppo_pine_sapling"),
                 8, 10, 9, 8,
                 0F, 1F,
                 SummerHeat.HOT, SummerHeat.SCORCHING, SummerHeat.SCORCHING, SummerHeat.UNBEARABLE,
                 Biome.RainType.RAIN, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "almond_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "almond_sapling"),
                 5, 10, 8, 5,
                 0F, 1F,
                 SummerHeat.WARM, SummerHeat.SCORCHING, SummerHeat.VERY_HOT, SummerHeat.UNBEARABLE,
                 Biome.RainType.RAIN, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "apple_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "apple_sapling"),
                 2, 10, 7, 2,
                 0F, 1F,
                 SummerHeat.COOLER, SummerHeat.VERY_HOT, SummerHeat.HOT, SummerHeat.SCORCHING,
             null, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "aspen_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "aspen_sapling"),
                 2, 7, 3, 1,
                 0F, 1F,
                 SummerHeat.COOLER, SummerHeat.WARM, SummerHeat.WARM, SummerHeat.HOT,
             null, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "avocado_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "avocado_sapling"),
                 8, 12, 10, 8,
                 0F, 1F,
                 SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.HOT, SummerHeat.SCORCHING,
             null, false, false,
                 DroughtPattern.SEMI_ARID_WINTER_RAIN, DroughtPattern.SEMI_ARID_SUMMER_RAIN, DroughtPattern.ARID);
 
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "bald_cypress_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "bald_cypress_sapling"),
                 4, 11, 5, 4,
                 0F, 1F,
                 SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.VERY_HOT, SummerHeat.SCORCHING,
             null, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "banana_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "banana_sapling"),
                 9, 12, 10, 9,
                 0F, 1F,
                 SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.VERY_HOT, SummerHeat.SCORCHING,
                 Biome.RainType.NONE, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "baobab_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "baobab_sapling"),
                 10, 12, 11, 10,
                 0F, 1F,
                 SummerHeat.HOT, SummerHeat.SCORCHING, SummerHeat.VERY_HOT, SummerHeat.UNBEARABLE,
                 Biome.RainType.RAIN, false, false); //Leaf hardiness is 10 because it must suffer leaf damage when zone 10 gets too close to 9 (10a, equivalent, limiting it to the warmest sites in zone 10, equivalent to 10b)
 
 
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "blue_spruce_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "blue_spruce_sapling"),
                 2, 7, 3, 2,
                 0.0F, 0.6F,
                 SummerHeat.TUNDRA_COLD, SummerHeat.WARM, SummerHeat.WARM, SummerHeat.HOT,
                 null, false, false);
 
 
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "european_beech_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "european_beech_sapling"),
                 4, 8, 8, 4,
                 0.4F, 1F,
                 SummerHeat.COOLER, SummerHeat.WARM, SummerHeat.WARM, SummerHeat.HOT,
                 null, false, false,
                 DroughtPattern.SEMI_ARID_WINTER_RAIN, DroughtPattern.SEMI_ARID_SUMMER_RAIN, DroughtPattern.ARID);
 
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "silver_bismarck_palm_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "silver_bismarck_palm_sapling"),
                 9, 12, 10, 9,
                 0F, 1F,
                 SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.SCORCHING, SummerHeat.UNBEARABLE,
                 null, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "black_poplar_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "black_poplar_sapling"),
                 2, 10, 2, 4,
                 0F, 1F,
                 SummerHeat.COOLER, SummerHeat.SCORCHING, SummerHeat.VERY_HOT, SummerHeat.UNBEARABLE,
                 null, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "blackwood_acacia_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "blackwood_acacia_sapling"),
                 8, 10, 9, 8,
                 0F, 1F,
                 SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.HOT, SummerHeat.UNBEARABLE,
             null, false, false,
                 DroughtPattern.SEMI_ARID_WINTER_RAIN, DroughtPattern.SEMI_ARID_SUMMER_RAIN, DroughtPattern.ARID);
 
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "canary_date_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "canary_date_sapling"),
                 9, 12, 9, 8,
                 0.0F, 1F,
                 SummerHeat.HOT, SummerHeat.SCORCHING, SummerHeat.VERY_HOT, SummerHeat.UNBEARABLE,
                 Biome.RainType.NONE, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "cinnamon_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "cinnamon_sapling"),
                 10, 12, 11, 10,
                 0.8F, 1F,
                 SummerHeat.HOT, SummerHeat.VERY_HOT, SummerHeat.HOT, SummerHeat.SCORCHING,
                 Biome.RainType.NONE, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "crape_myrtle_red_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "crape_myrtle_red_sapling"),
                 5, 12, 7, 5,
                 0.0F, 1F,
                 SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT, SummerHeat.UNBEARABLE,
             null, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "crape_myrtle_purple_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "crape_myrtle_purple_sapling"),
                 5, 12, 7, 5,
                 0.0F, 1F,
                 SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT, SummerHeat.UNBEARABLE,
             null, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "crape_myrtle_white_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "crape_myrtle_white_sapling"),
                 5, 12, 7, 5,
                 0.0F, 1F,
                 SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT, SummerHeat.UNBEARABLE,
             null, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "crape_myrtle_pink_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "crape_myrtle_pink_sapling"),
                 5, 12, 7, 5,
                 0.0F, 1F,
                 SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT, SummerHeat.UNBEARABLE,
             null, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "pohutukawa_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "pohutukawa_sapling"),
                 9, 12, 10, 8,
                 0.0F, 1F,
                 SummerHeat.MILD, SummerHeat.VERY_HOT, SummerHeat.HOT, SummerHeat.SCORCHING,
             null, false, false, DroughtPattern.ARID);
 
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "durian_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "durian_sapling"),
                 11, 12, 11, 11,
                 0.7F, 1F,
                 SummerHeat.HOT, SummerHeat.VERY_HOT, SummerHeat.HOT, SummerHeat.SCORCHING,
                 Biome.RainType.NONE, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "lychee_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "lychee_sapling"),
                 9, 12, 10, 9,
                 0.35F, 1F,
                 SummerHeat.WARM, SummerHeat.VERY_HOT, SummerHeat.HOT, SummerHeat.SCORCHING,
             null, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "mango_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "mango_sapling"),
                 10, 12, 11, 10,
                 0.0F, 1F,
                 SummerHeat.WARM, SummerHeat.SCORCHING, SummerHeat.VERY_HOT, SummerHeat.UNBEARABLE,
                 null, false, false); //Can only grow in desert with watering/near rivers or oasis
 
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "monkey_puzzle_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "monkey_puzzle_sapling"),
                 7, 10, 9, 6,
                 0.7F, 1F,
                 SummerHeat.COOLER, SummerHeat.WARM, SummerHeat.WARM, SummerHeat.VERY_HOT,
             null, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("caiocesarbiomes", "fig_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "fig_sapling"),
                 5, 10, 8, 5,
                 0F, 1F,
                 SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT, SummerHeat.UNBEARABLE,
@@ -259,111 +258,111 @@ public class PlantClimateConditions {
     //Soursop, Mangosteen, Rambutan are ultratropical (zone 11 to above)
 
     ///Brazillian Biomes
-        PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "acai_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("brbiomesmod", "acai_sapling"),
                 11, 12, 11, 11,
                 0.5F, 1F,
                 SummerHeat.HOT, SummerHeat.VERY_HOT, SummerHeat.HOT, SummerHeat.SCORCHING,
                 Biome.RainType.NONE, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "acoita_cavalo_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("brbiomesmod", "acoita_cavalo_sapling"),
                 9, 12, 10, 9,
                 0F, 1F,
                 SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT, SummerHeat.UNBEARABLE,
             null, false, false,
                 DroughtPattern.ARID);
 
-        PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "algarrobillo_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("brbiomesmod", "algarrobillo_sapling"),
                 9, 12, 10, 9,
                 0F, 0.7F,
                 SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT, SummerHeat.UNBEARABLE,
             null, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "apricot_ipe_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("brbiomesmod", "apricot_ipe_sapling"),
                 9, 12, 10, 9,
                 0F, 1F,
                 SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT, SummerHeat.UNBEARABLE,
             null, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "babassu_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("brbiomesmod", "babassu_sapling"),
                 11, 12, 11, 11,
                 0F, 1F,
                 SummerHeat.HOT, SummerHeat.VERY_HOT, SummerHeat.VERY_HOT, SummerHeat.SCORCHING,
             null, false, false,
                 DroughtPattern.SEMI_ARID_WINTER_RAIN, DroughtPattern.SEMI_ARID_SUMMER_RAIN, DroughtPattern.ARID);
 
-        PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "bacuri_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("brbiomesmod", "bacuri_sapling"),
                 11, 12, 11, 11,
                 0F, 1F,
                 SummerHeat.HOT, SummerHeat.VERY_HOT, SummerHeat.VERY_HOT, SummerHeat.SCORCHING,
             null, false, false,
                 DroughtPattern.SEMI_ARID_WINTER_RAIN, DroughtPattern.SEMI_ARID_SUMMER_RAIN, DroughtPattern.ARID);
 
-        PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "balsa_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("brbiomesmod", "balsa_sapling"),
                 11, 12, 11, 11,
                 0F, 1F,
                 SummerHeat.HOT, SummerHeat.VERY_HOT, SummerHeat.VERY_HOT, SummerHeat.SCORCHING,
             null, false, false,
                 DroughtPattern.SEMI_ARID_WINTER_RAIN, DroughtPattern.SEMI_ARID_SUMMER_RAIN, DroughtPattern.ARID);
 
-        PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "black_jurema_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("brbiomesmod", "black_jurema_sapling"),
                 9, 12, 10, 9,
                 0.0F, 0.6F,
                 SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT, SummerHeat.UNBEARABLE,
             null, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "black_sucupira_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("brbiomesmod", "black_sucupira_sapling"),
                 10, 12, 11, 10,
                 0.0F, 1.0F,
                 SummerHeat.WARM, SummerHeat.SCORCHING, SummerHeat.VERY_HOT, SummerHeat.UNBEARABLE,
             null, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "bracatinga_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("brbiomesmod", "bracatinga_sapling"),
                 8, 10, 9, 8,
                 0.7F, 1F,
                 SummerHeat.MILD, SummerHeat.HOT, SummerHeat.HOT, SummerHeat.VERY_HOT,
                 Biome.RainType.NONE, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "brazillian_pepper_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("brbiomesmod", "brazillian_pepper_sapling"),
                 9, 12, 10, 9,
                 0.0F, 1F,
                 SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT, SummerHeat.UNBEARABLE,
             null, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "cambuci_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("brbiomesmod", "cambuci_sapling"),
                 9, 11, 10, 9,
                 0.8F, 1F,
                 SummerHeat.MILD, SummerHeat.HOT, SummerHeat.HOT, SummerHeat.VERY_HOT,
                 Biome.RainType.NONE, false, false);
 
-        PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "jenipapo_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("brbiomesmod", "jenipapo_sapling"),
                 10, 12, 11, 10,
                 0F, 1F,
                 SummerHeat.WARM, SummerHeat.VERY_HOT, SummerHeat.VERY_HOT, SummerHeat.SCORCHING,
             null, false, false,
                 DroughtPattern.ARID);
 
-        PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "parana_pine_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("brbiomesmod", "parana_pine_sapling"),
                 9, 10, 10, 8,
                 0F, 1F,
                 SummerHeat.MILD, SummerHeat.HOT, SummerHeat.WARM, SummerHeat.VERY_HOT,
             null, false, false,
                 DroughtPattern.SEMI_ARID_WINTER_RAIN, DroughtPattern.SEMI_ARID_SUMMER_RAIN, DroughtPattern.ARID);
 
-        PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "kapok_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("brbiomesmod", "kapok_sapling"),
                 10, 12, 11, 10,
                 7F, 1F,
                 SummerHeat.HOT, SummerHeat.VERY_HOT, SummerHeat.VERY_HOT, SummerHeat.SCORCHING,
             null, false, false,
                 DroughtPattern.SEMI_ARID_WINTER_RAIN, DroughtPattern.SEMI_ARID_SUMMER_RAIN, DroughtPattern.ARID);
 
-        PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "sapucaia_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("brbiomesmod", "sapucaia_sapling"),
                 10, 12, 11, 10,
                 0F, 1F,
                 SummerHeat.WARM, SummerHeat.VERY_HOT, SummerHeat.WARM, SummerHeat.SCORCHING,
             null, false, false,
                 DroughtPattern.SEMI_ARID_WINTER_RAIN, DroughtPattern.SEMI_ARID_SUMMER_RAIN, DroughtPattern.ARID);
 
-        PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "yellow_ipe_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("brbiomesmod", "yellow_ipe_sapling"),
                 9, 12, 10, 9,
                 0.0F, 1F,
                 SummerHeat.MILD, SummerHeat.SCORCHING, SummerHeat.VERY_HOT, SummerHeat.UNBEARABLE,
@@ -376,20 +375,20 @@ public class PlantClimateConditions {
                 SummerHeat.MILD, SummerHeat.HOT, SummerHeat.MILD, SummerHeat.VERY_HOT,
                 null, false, false);*/
 
-        PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "yellow_mombin_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("brbiomesmod", "yellow_mombin_sapling"),
                 10, 12, 11, 10,
                 0F, 1F,
                 SummerHeat.HOT, SummerHeat.SCORCHING, SummerHeat.VERY_HOT, SummerHeat.UNBEARABLE,
             null, false, false, DroughtPattern.ARID);
 
-        PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "yerba_mate_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("brbiomesmod", "yerba_mate_sapling"),
                 9, 10, 10, 8,
                 0F, 1F,
                 SummerHeat.HOT, SummerHeat.SCORCHING, SummerHeat.VERY_HOT, SummerHeat.UNBEARABLE,
                 null, true, true,
                 DroughtPattern.ARID, DroughtPattern.SEMI_ARID_WINTER_RAIN, DroughtPattern.SEMI_ARID_SUMMER_RAIN);
 
-        PlantClimateConditions.register(new ResourceLocation("brbiomesmod", "imbuia_sapling"),
+        TreeClimateConditions.register(new ResourceLocation("brbiomesmod", "imbuia_sapling"),
                 9, 10, 10, 8,
                 0.76F, 1F,
                 SummerHeat.MILD, SummerHeat.WARM, SummerHeat.WARM, SummerHeat.HOT,

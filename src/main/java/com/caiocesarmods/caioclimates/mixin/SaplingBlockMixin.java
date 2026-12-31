@@ -3,7 +3,7 @@ package com.caiocesarmods.caioclimates.mixin;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeatHelper;
 import com.caiocesarmods.caioclimates.Climate.HardinessZones.HardinessZones;
-import com.caiocesarmods.caioclimates.Climate.HardinessZones.PlantClimateConditions;
+import com.caiocesarmods.caioclimates.Climate.HardinessZones.TreeClimateConditions;
 import com.caiocesarmods.caioclimates.Climate.Seasons.Season;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
@@ -21,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Random;
 
-import static com.caiocesarmods.caioclimates.Climate.HardinessZones.PlantClimateConditions.isProtectedByLeaves;
+import static com.caiocesarmods.caioclimates.Climate.HardinessZones.TreeClimateConditions.isProtectedByLeaves;
 
 @Mixin(SaplingBlock.class)
 public abstract class SaplingBlockMixin {
@@ -37,23 +37,23 @@ public abstract class SaplingBlockMixin {
         Season currentSeason = Season.getSeason(world.getDayTime());
 
         int zone = HardinessZones.getZone(world, pos);
-        int minZone = PlantClimateConditions.getMinWinterHardinessForPlant(sapling);
-        int minZoneSafeForSapling = PlantClimateConditions.getMinWinterHardinessForSapling(sapling);
+        int minZone = TreeClimateConditions.getMinWinterHardinessForPlant(sapling);
+        int minZoneSafeForSapling = TreeClimateConditions.getMinWinterHardinessForSapling(sapling);
 
         SummerHeat summerHeat = SummerHeat.fromTemperature(SummerHeatHelper.get(world, pos));
-        SummerHeat maxHeatForSapling = PlantClimateConditions.getMaxSummerHeatForSapling(sapling);
+        SummerHeat maxHeatForSapling = TreeClimateConditions.getMaxSummerHeatForSapling(sapling);
 
         boolean tooColdWinter = zone < minZone;
         boolean tooColdWinterForUnshelteredSapling = zone < minZoneSafeForSapling;
         boolean tooHotSummerForUnshelteredSapling = summerHeat.ordinal() > maxHeatForSapling.ordinal();
 
-        boolean needsShelteringFromCanopy = PlantClimateConditions.doesSaplingNeedCanopySheltering(sapling, world, pos);
+        boolean needsShelteringFromCanopy = TreeClimateConditions.doesSaplingNeedCanopySheltering(sapling, world, pos);
 
-        if (sapling == null || !PlantClimateConditions.isRegistered(sapling)) {
+        if (sapling == null || !TreeClimateConditions.isRegistered(sapling)) {
             return;
         }
 
-        if (!PlantClimateConditions.isSuitable(sapling, world, pos)) {
+        if (!TreeClimateConditions.isSuitable(sapling, world, pos)) {
             ci.cancel();
             return;
         }
@@ -91,7 +91,7 @@ public abstract class SaplingBlockMixin {
     ) {
         ResourceLocation sapling = state.getBlock().getRegistryName();
 
-        if (sapling == null || !PlantClimateConditions.isRegistered(sapling)) {
+        if (sapling == null || !TreeClimateConditions.isRegistered(sapling)) {
             return;
         }
 
@@ -102,7 +102,7 @@ public abstract class SaplingBlockMixin {
 
         World world = (World) worldIn;
 
-        if (!PlantClimateConditions.isSuitable(sapling, world, pos)) {
+        if (!TreeClimateConditions.isSuitable(sapling, world, pos)) {
             cir.setReturnValue(false);
         }
     }
@@ -115,11 +115,11 @@ public abstract class SaplingBlockMixin {
     private void restrictBonemeal(World world, Random random, BlockPos pos, BlockState state, CallbackInfoReturnable<Boolean> cir) {
         ResourceLocation sapling = state.getBlock().getRegistryName();
 
-        if (!PlantClimateConditions.isRegistered(sapling)) {
+        if (!TreeClimateConditions.isRegistered(sapling)) {
             return;
         }
 
-        if (!PlantClimateConditions.isSuitable(sapling, world, pos)) {
+        if (!TreeClimateConditions.isSuitable(sapling, world, pos)) {
             cir.setReturnValue(false);
         }
     }

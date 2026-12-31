@@ -1,7 +1,7 @@
 package com.caiocesarmods.caioclimates.mixin;
 
 import com.caiocesarmods.caioclimates.Climate.HardinessZones.HardinessZones;
-import com.caiocesarmods.caioclimates.Climate.HardinessZones.PlantClimateConditions;
+import com.caiocesarmods.caioclimates.Climate.HardinessZones.TreeClimateConditions;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeatHelper;
 import com.caiocesarmods.caioclimates.Climate.Seasons.Season;
@@ -35,21 +35,21 @@ public class ClimaticSaplingBlockMixin {
         String currentSeason = String.valueOf(Season.getSeason(world.getDayTime()));
 
         int zone = HardinessZones.getZone(world, pos);
-        int minZone = PlantClimateConditions.getMinWinterHardinessForPlant(climaticSapling);
-        int minZoneSafeForSapling = PlantClimateConditions.getMinWinterHardinessForSapling(climaticSapling);
+        int minZone = TreeClimateConditions.getMinWinterHardinessForPlant(climaticSapling);
+        int minZoneSafeForSapling = TreeClimateConditions.getMinWinterHardinessForSapling(climaticSapling);
 
         SummerHeat summerHeat = SummerHeat.fromTemperature(SummerHeatHelper.get(world, pos));
-        SummerHeat maxHeatForSapling = PlantClimateConditions.getMaxSummerHeatForSapling(climaticSapling);
+        SummerHeat maxHeatForSapling = TreeClimateConditions.getMaxSummerHeatForSapling(climaticSapling);
 
         boolean tooColdWinter = zone < minZone;
         boolean tooColdWinterForSapling = zone < minZoneSafeForSapling;
         boolean tooHotSummerForUnshelteredSapling = summerHeat.ordinal() > maxHeatForSapling.ordinal();
 
-        if (climaticSapling == null || !PlantClimateConditions.isRegistered(climaticSapling)) {
+        if (climaticSapling == null || !TreeClimateConditions.isRegistered(climaticSapling)) {
             return;
         }
 
-        if (!PlantClimateConditions.isSuitable(climaticSapling, world, pos)) {
+        if (!TreeClimateConditions.isSuitable(climaticSapling, world, pos)) {
             ci.cancel();
             return;
         }
@@ -76,7 +76,7 @@ public class ClimaticSaplingBlockMixin {
 
         ResourceLocation climaticSapling = state.getBlock().getRegistryName();
 
-        if (climaticSapling == null || !PlantClimateConditions.isRegistered(climaticSapling)) {
+        if (climaticSapling == null || !TreeClimateConditions.isRegistered(climaticSapling)) {
             return;
         }
 
@@ -87,7 +87,7 @@ public class ClimaticSaplingBlockMixin {
 
         World world = (World) worldIn;
 
-        if (!PlantClimateConditions.isSuitable(climaticSapling, world, pos)) {
+        if (!TreeClimateConditions.isSuitable(climaticSapling, world, pos)) {
             cir.setReturnValue(false);
         }
     }
@@ -100,11 +100,11 @@ public class ClimaticSaplingBlockMixin {
     private void restrictBonemeal(World world, Random random, BlockPos pos, BlockState state, CallbackInfoReturnable<Boolean> cir) {
         ResourceLocation climaticSapling = state.getBlock().getRegistryName();
 
-        if (!PlantClimateConditions.isRegistered(climaticSapling)) {
+        if (!TreeClimateConditions.isRegistered(climaticSapling)) {
             return;
         }
 
-        if (!PlantClimateConditions.isSuitable(climaticSapling, world, pos)) {
+        if (!TreeClimateConditions.isSuitable(climaticSapling, world, pos)) {
             cir.setReturnValue(false);
         }
     }

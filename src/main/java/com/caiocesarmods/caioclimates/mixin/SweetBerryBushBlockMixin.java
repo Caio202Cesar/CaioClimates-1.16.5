@@ -2,7 +2,7 @@ package com.caiocesarmods.caioclimates.mixin;
 
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeatHelper;
-import com.caiocesarmods.caioclimates.Climate.HardinessZones.PlantClimateConditions;
+import com.caiocesarmods.caioclimates.Climate.HardinessZones.TreeClimateConditions;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.SweetBerryBushBlock;
@@ -44,11 +44,11 @@ public class SweetBerryBushBlockMixin {
 
         ResourceLocation berryBush = state.getBlock().getRegistryName();
 
-        if (!PlantClimateConditions.isRegistered(berryBush)) {
+        if (!TreeClimateConditions.isRegistered(berryBush)) {
             return;
         }
 
-        if (!PlantClimateConditions.isSuitable(berryBush, world, pos)) {
+        if (!TreeClimateConditions.isSuitable(berryBush, world, pos)) {
             world.setBlockState(pos, Blocks.DEAD_BUSH.getDefaultState());
         }
 

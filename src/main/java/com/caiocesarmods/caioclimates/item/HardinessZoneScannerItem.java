@@ -2,7 +2,7 @@ package com.caiocesarmods.caioclimates.item;
 
 import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPattern;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
-import com.caiocesarmods.caioclimates.Climate.HardinessZones.PlantClimateConditions;
+import com.caiocesarmods.caioclimates.Climate.HardinessZones.TreeClimateConditions;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.SaplingBlock;
 import net.minecraft.block.VineBlock;
@@ -59,20 +59,20 @@ public class HardinessZoneScannerItem extends Item {
                     ResourceLocation id = state.getBlock().getRegistryName();
 
                     if (id != null) {
-                        int minWinterZone = PlantClimateConditions.getMinWinterHardinessForPlant(id);
-                        int maxWinterZone = PlantClimateConditions.getMaxWinterHardinessForPlant(id);
-                        int minSaplingWinterHardiness = PlantClimateConditions.getMinWinterHardinessForSapling(id);
+                        int minWinterZone = TreeClimateConditions.getMinWinterHardinessForPlant(id);
+                        int maxWinterZone = TreeClimateConditions.getMaxWinterHardinessForPlant(id);
+                        int minSaplingWinterHardiness = TreeClimateConditions.getMinWinterHardinessForSapling(id);
 
-                        float minDownfall = PlantClimateConditions.getMinDownfallForPlant(id);
-                        float maxDownfall = PlantClimateConditions.getMaxDownfallForPlant(id);
+                        float minDownfall = TreeClimateConditions.getMinDownfallForPlant(id);
+                        float maxDownfall = TreeClimateConditions.getMaxDownfallForPlant(id);
 
-                        SummerHeat minSummerTemperature = PlantClimateConditions.getMinSummerHeatForPlant(id);
-                        SummerHeat maxSummerTemperature = PlantClimateConditions.getMaxSummerHeatForPlant(id);
-                        SummerHeat maxSaplingSummerHeat = PlantClimateConditions.getMaxSummerHeatForSapling(id);
+                        SummerHeat minSummerTemperature = TreeClimateConditions.getMinSummerHeatForPlant(id);
+                        SummerHeat maxSummerTemperature = TreeClimateConditions.getMaxSummerHeatForPlant(id);
+                        SummerHeat maxSaplingSummerHeat = TreeClimateConditions.getMaxSummerHeatForSapling(id);
 
-                        Biome.RainType unsuitableBaseRainType = PlantClimateConditions.getWrongRainTypeForPlant(id);
+                        Biome.RainType unsuitableBaseRainType = TreeClimateConditions.getWrongRainTypeForPlant(id);
 
-                        Set<DroughtPattern> unsuitableDroughtPatterns = PlantClimateConditions.getRestrictedDroughtPatternForPlant(id);
+                        Set<DroughtPattern> unsuitableDroughtPatterns = TreeClimateConditions.getRestrictedDroughtPatternForPlant(id);
 
                         player.sendMessage(
                                 new StringTextComponent("§aMinimum Winter Zone: §e" + minWinterZone +

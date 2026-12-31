@@ -3,7 +3,7 @@ package com.caiocesarmods.caioclimates.mixin;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeatHelper;
 import com.caiocesarmods.caioclimates.Climate.HardinessZones.HardinessZones;
-import com.caiocesarmods.caioclimates.Climate.HardinessZones.PlantClimateConditions;
+import com.caiocesarmods.caioclimates.Climate.HardinessZones.TreeClimateConditions;
 import com.caiocesarmods.caioclimates.Climate.Seasons.Season;
 import com.caiocesarmods.caioclimates.block.ModBlocks;
 import net.minecraft.block.BambooSaplingBlock;
@@ -40,21 +40,21 @@ public class BambooSaplingBlockMixin {
         Season currentSeason = Season.getSeason(world.getDayTime());
 
         int zone = HardinessZones.getZone(world, pos);
-        int minZone = PlantClimateConditions.getMinWinterHardinessForPlant(bambooSapling);
-        int minZoneSafeForSapling = PlantClimateConditions.getMinWinterHardinessForSapling(bambooSapling);
+        int minZone = TreeClimateConditions.getMinWinterHardinessForPlant(bambooSapling);
+        int minZoneSafeForSapling = TreeClimateConditions.getMinWinterHardinessForSapling(bambooSapling);
 
         SummerHeat summerHeat = SummerHeat.fromTemperature(SummerHeatHelper.get(world, pos));
-        SummerHeat maxHeatForSapling = PlantClimateConditions.getMaxSummerHeatForSapling(bambooSapling);
+        SummerHeat maxHeatForSapling = TreeClimateConditions.getMaxSummerHeatForSapling(bambooSapling);
 
         boolean tooColdWinter = zone < minZone;
         boolean tooColdWinterForSapling = zone < minZoneSafeForSapling;
         boolean tooHotSummerForUnshelteredSapling = summerHeat.ordinal() > maxHeatForSapling.ordinal();
 
-        if (bambooSapling == null || !PlantClimateConditions.isRegistered(bambooSapling)) {
+        if (bambooSapling == null || !TreeClimateConditions.isRegistered(bambooSapling)) {
             return;
         }
 
-        if (!PlantClimateConditions.isSuitable(bambooSapling, world, pos)) {
+        if (!TreeClimateConditions.isSuitable(bambooSapling, world, pos)) {
             ci.cancel();
             return;
         }
@@ -81,7 +81,7 @@ public class BambooSaplingBlockMixin {
 
         ResourceLocation bambooSapling = state.getBlock().getRegistryName();
 
-        if (bambooSapling == null || !PlantClimateConditions.isRegistered(bambooSapling)) {
+        if (bambooSapling == null || !TreeClimateConditions.isRegistered(bambooSapling)) {
             return;
         }
 
@@ -92,7 +92,7 @@ public class BambooSaplingBlockMixin {
 
         World world = (World) worldIn;
 
-        if (!PlantClimateConditions.isSuitable(bambooSapling, world, pos)) {
+        if (!TreeClimateConditions.isSuitable(bambooSapling, world, pos)) {
             cir.setReturnValue(false);
         }
     }
@@ -105,11 +105,11 @@ public class BambooSaplingBlockMixin {
     private void restrictBonemeal(World world, Random random, BlockPos pos, BlockState state, CallbackInfoReturnable<Boolean> cir) {
         ResourceLocation bambooSapling = state.getBlock().getRegistryName();
 
-        if (!PlantClimateConditions.isRegistered(bambooSapling)) {
+        if (!TreeClimateConditions.isRegistered(bambooSapling)) {
             return;
         }
 
-        if (!PlantClimateConditions.isSuitable(bambooSapling, world, pos)) {
+        if (!TreeClimateConditions.isSuitable(bambooSapling, world, pos)) {
             cir.setReturnValue(false);
         }
     }

@@ -76,6 +76,28 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
                     .with(DISTANCE, distance).with(PERSISTENT, persistent), 3);
 
         }
+
+        //Leaf kill
+        Season currentSeason = Season.getSeason(worldIn.getDayTime());
+
+        Biome biome = worldIn.getBiome(pos);
+        boolean nether = biome.getCategory() == Biome.Category.NETHER;
+
+        SummerHeat heat = SummerHeat.fromTemperature(SummerHeatHelper.get(worldIn, pos));
+
+        boolean winterHarmLeaves = (currentSeason == Season.WINTER) && zone < 2;
+        boolean summerColdHarmLeaves = heat == SummerHeat.ICY;
+        boolean canBeFrostDamaged = winterHarmLeaves || summerColdHarmLeaves;
+
+        boolean doesSummerCauseScorching = (currentSeason == Season.SUMMER) && heat == SummerHeat.HOT;
+
+        if ((canBeFrostDamaged && random.nextInt(25) == 0) //cold damage
+                || (nether && random.nextInt(2) == 0) //nether heat damage
+                || (doesSummerCauseScorching && random.nextInt(25) == 0)) {
+
+            worldIn.setBlockState(pos, ModBlocks.SCORCHED_SMALL_BROAD_LEAVES.get().getDefaultState()
+                    .with(DISTANCE, distance).with(PERSISTENT, persistent), 3);
+        }
     }
 
     @Inject(
@@ -125,6 +147,28 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
 
             return;
         }
+
+        //Leaf kill
+        Season currentSeason = Season.getSeason(worldIn.getDayTime());
+
+        Biome biome = worldIn.getBiome(pos);
+        boolean nether = biome.getCategory() == Biome.Category.NETHER;
+
+        SummerHeat heat = SummerHeat.fromTemperature(SummerHeatHelper.get(worldIn, pos));
+
+        boolean winterHarmLeaves = (currentSeason == Season.WINTER) && zone < 3;
+        boolean summerColdHarmLeaves = heat == SummerHeat.ICY;
+        boolean canBeFrostDamaged = winterHarmLeaves || summerColdHarmLeaves;
+
+        boolean doesSummerCauseScorching = (currentSeason == Season.SUMMER) && heat == SummerHeat.SCORCHING;
+
+        if ((canBeFrostDamaged && random.nextInt(25) == 0) //cold damage
+                || (nether && random.nextInt(2) == 0) //nether heat damage
+                || (doesSummerCauseScorching && random.nextInt(25) == 0)) {
+
+            worldIn.setBlockState(pos, ModBlocks.SCORCHED_LARGE_BROAD_LEAVES.get().getDefaultState()
+                    .with(DISTANCE, distance).with(PERSISTENT, persistent), 3);
+        }
     }
 
     @Inject(
@@ -173,7 +217,7 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
 
         }
 
-        ///Leaf kill
+        //Leaf kill
         Season currentSeason = Season.getSeason(worldIn.getDayTime());
 
         Biome biome = worldIn.getBiome(pos);
@@ -187,7 +231,6 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
 
         boolean doesSummerCauseScorching = (currentSeason == Season.SUMMER) && heat == SummerHeat.SCORCHING;
 
-        //frost burn
         if ((canBeFrostDamaged && random.nextInt(25) == 0) //cold damage
                 || (nether && random.nextInt(2) == 0) //nether heat damage
                 || (doesSummerCauseScorching && random.nextInt(25) == 0)) {
@@ -197,11 +240,7 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
         }
     }
 
-    @Inject(
-            method = "ticksRandomly",
-            at = @At("HEAD"),
-            cancellable = true
-    )
+    @Inject(method = "ticksRandomly", at = @At("HEAD"), cancellable = true)
     private void makeAcaciaLeavesRandomTick(
             CallbackInfoReturnable<Boolean> cir) {
 
@@ -212,16 +251,9 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
         }
     }
 
-    @Inject(
-            method = "randomTick",
-            at = @At("HEAD")
-    )
-    private void acaciaLeavesSeasonalTick(
-            BlockState state,
-            ServerWorld world,
-            BlockPos pos,
-            Random random,
-            CallbackInfo ci) {
+    @Inject(method = "randomTick", at = @At("HEAD"))
+    private void acaciaLeavesSeasonalTick(BlockState state, ServerWorld world, BlockPos pos,
+                                          Random random, CallbackInfo ci) {
 
         if (state.getBlock() != Blocks.ACACIA_LEAVES) {
             return;
@@ -240,24 +272,45 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
         float rainChance = pattern.getRainChance(SeasonalPhase.valueOf(String.valueOf(phase)));
         float dryness = 1.0F - rainChance;
 
+        int distance = state.get(DISTANCE);
+        boolean persistent = state.get(PERSISTENT);
+
         //Pattern for tropical climates
         if (temp > 0.9F) {
             if (dryness > 0.90F && random.nextFloat() < dryness) {
 
-                int distance = state.get(DISTANCE);
-                boolean persistent = state.get(PERSISTENT);
-
-                world.setBlockState(
-                        pos,
-                        ModBlocks.ACACIA_BRANCHES.get().getDefaultState()
-                            .with(DISTANCE, distance)
-                            .with(PERSISTENT, persistent),
+                world.setBlockState(pos, ModBlocks.ACACIA_BRANCHES.get().getDefaultState()
+                                .with(DISTANCE, distance).with(PERSISTENT, persistent),
                         3
                 );
             }
         }
+
+        //Leaf kill
+        Season currentSeason = Season.getSeason(world.getDayTime());
+
+        boolean nether = biome.getCategory() == Biome.Category.NETHER;
+
+        SummerHeat heat = SummerHeat.fromTemperature(SummerHeatHelper.get(world, pos));
+
+        int zone = HardinessZones.getZone(world, pos);
+
+        boolean winterHarmLeaves = (currentSeason == Season.WINTER) && zone < 9;
+        boolean summerColdHarmLeaves = heat == SummerHeat.ICY;
+        boolean canBeFrostDamaged = winterHarmLeaves || summerColdHarmLeaves;
+
+        boolean doesSummerCauseScorching = (currentSeason == Season.SUMMER) && heat == SummerHeat.SCORCHING;
+
+        if ((canBeFrostDamaged && random.nextInt(25) == 0) //cold damage
+                || (nether && random.nextInt(2) == 0) //nether heat damage
+                || (doesSummerCauseScorching && random.nextInt(25) == 0)) {
+
+            world.setBlockState(pos, ModBlocks.SCORCHED_LARGE_BROAD_LEAVES.get().getDefaultState()
+                    .with(DISTANCE, distance).with(PERSISTENT, persistent), 3);
+        }
     }
 
+    /// Seasonal Syncronization
     @Unique
     private boolean isSummerState(Block block) {
         return block == Blocks.OAK_LEAVES || block == Blocks.BIRCH_LEAVES || block == Blocks.DARK_OAK_LEAVES;

@@ -1,6 +1,6 @@
 package com.caiocesarmods.caioclimates.mixin;
 
-import com.caiocesarmods.caioclimates.Climate.HardinessZones.PlantClimateConditions;
+import com.caiocesarmods.caioclimates.Climate.HardinessZones.TreeClimateConditions;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.BoneMealItem;
@@ -38,11 +38,11 @@ public abstract class BoneMealItemMixin {
         BlockState state = world.getBlockState(pos);
         ResourceLocation sapling = state.getBlock().getRegistryName();
 
-        if (!PlantClimateConditions.isRegistered(sapling)) {
+        if (!TreeClimateConditions.isRegistered(sapling)) {
             return;
         }
 
-        String message = PlantClimateConditions.getUnsuitableMessage(sapling, world, pos);
+        String message = TreeClimateConditions.getUnsuitableMessage(sapling, world, pos);
 
         if (message != null) {
             player.sendMessage(
