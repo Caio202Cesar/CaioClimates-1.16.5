@@ -1,15 +1,6 @@
 package com.caiocesarmods.caioclimates.Climate.Seasons.api;
 
-import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPattern;
-import com.caiocesarmods.caioclimates.Climate.Moisture.MoistureProvider;
-import com.caiocesarmods.caioclimates.Climate.Seasons.ISeasonalLeaves;
 import com.caiocesarmods.caioclimates.Climate.Seasons.SeasonalPhase;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.ChunkPos;
-import net.minecraft.world.chunk.Chunk;
-import net.minecraft.world.chunk.ChunkSection;
 import net.minecraft.world.server.ServerWorld;
 
 public class SeasonTransitionManager {
@@ -41,32 +32,30 @@ public class SeasonTransitionManager {
 
     public static void tick(ServerWorld world) {
 
-        SeasonalPhase phase = SeasonalPhase.getPhase(world.getDayTime());
+        float phase = SeasonalPhase.getPhase(world.getDayTime()).ordinal();
 
-        world.getCapability(MoistureProvider.MOISTURE_CAPABILITY).ifPresent(data -> {
+        world.getCapability(SeasonProvider.SEASON_CAPABILITY).ifPresent(data -> {
 
-            for (DroughtPattern pattern : DroughtPattern.values()) {
+            for (SeasonalPhase seasonalPhase : SeasonalPhase.values()) {
 
                 float current =
-                        data.getMoisture(pattern);
+                        data.getSeason(seasonalPhase);
 
-                float target =
-                        pattern.getRainChance(phase);
+                float target = phase;
 
-                float updated =
-                        approach(current, target);
+                float updated = approach(current, target);
 
-                data.setMoisture(pattern, updated);
+                data.setSeason(seasonalPhase, updated);
             }
 
         });
     }
 
-    public static float getMoisture(ServerWorld world,
-                                    DroughtPattern pattern) {
+    public static float getSeason(ServerWorld world,
+                                    SeasonalPhase phase) {
 
-        return world.getCapability(MoistureProvider.MOISTURE_CAPABILITY)
-                .map(data -> data.getMoisture(pattern))
+        return world.getCapability(SeasonProvider.SEASON_CAPABILITY)
+                .map(data -> data.getSeason(phase))
                 .orElse(0.0F);
     }
 
