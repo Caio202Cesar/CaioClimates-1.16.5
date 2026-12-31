@@ -25,6 +25,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.Objects;
 import java.util.Random;
 
 import static net.minecraft.block.LeavesBlock.DISTANCE;
@@ -292,35 +293,145 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
         }
     }
 
+    @Unique
+    private boolean isSummerState(Block block) {
+        return block == Blocks.OAK_LEAVES || block == Blocks.BIRCH_LEAVES || block == Blocks.DARK_OAK_LEAVES;
+    }
+
+    @Unique
+    private boolean isFallState(Block block) {
+        return block == ModBlocks.OAK_FALL_LEAVES.get() || block == ModBlocks.BIRCH_FALL_LEAVES.get() || block == ModBlocks.DARK_OAK_FALL_LEAVES.get();
+    }
+
+    @Unique
+    private boolean isWinterState(Block block) {
+        return block == ModBlocks.OAK_BRANCHES.get() || block == ModBlocks.BIRCH_BRANCHES.get() || block == ModBlocks.DARK_OAK_BRANCHES.get();
+    }
+
+    @Unique
+    private Block getFallState(Block block) {
+        if (block == Blocks.OAK_LEAVES || block == ModBlocks.OAK_BRANCHES.get()) {
+            return ModBlocks.OAK_FALL_LEAVES.get();
+        }
+
+        if (block == Blocks.BIRCH_LEAVES || block == ModBlocks.BIRCH_BRANCHES.get()) {
+            return ModBlocks.BIRCH_FALL_LEAVES.get();
+        }
+
+        if (block == Blocks.DARK_OAK_LEAVES || block == ModBlocks.DARK_OAK_BRANCHES.get()) {
+            return ModBlocks.DARK_OAK_FALL_LEAVES.get();
+        }
+
+        return null;
+    }
+
+    @Unique
+    private Block getWinterState(Block block) {
+        if (block == Blocks.OAK_LEAVES || block == ModBlocks.OAK_FALL_LEAVES.get()) {
+            return ModBlocks.OAK_BRANCHES.get();
+        }
+
+        if (block == Blocks.BIRCH_LEAVES || block == ModBlocks.BIRCH_FALL_LEAVES.get()) {
+            return ModBlocks.BIRCH_BRANCHES.get();
+        }
+
+        if (block == Blocks.DARK_OAK_LEAVES || block == ModBlocks.DARK_OAK_FALL_LEAVES.get()) {
+            return ModBlocks.DARK_OAK_BRANCHES.get();
+        }
+
+        return null;
+    }
+
+    @Unique
+    private Block getSummerState(Block block) {
+        if (block == ModBlocks.OAK_FALL_LEAVES.get() || block == ModBlocks.OAK_BRANCHES.get()) {
+            return Blocks.OAK_LEAVES;
+        }
+
+        if (block == ModBlocks.BIRCH_FALL_LEAVES.get() || block == ModBlocks.BIRCH_BRANCHES.get()) {
+            return Blocks.BIRCH_LEAVES;
+        }
+
+        if (block == ModBlocks.DARK_OAK_FALL_LEAVES.get() || block == ModBlocks.DARK_OAK_BRANCHES.get()) {
+            return Blocks.DARK_OAK_LEAVES;
+        }
+
+        return null;
+    }
+
+
     @Override
-    public void synchronizeSeason(BlockState state, ServerWorld world, BlockPos pos, SeasonalPhase phase) {
+    public void synchronizeSeason(BlockState state, ServerWorld world,
+                                  BlockPos pos, SeasonalPhase phase) {
+
         int zone = HardinessZones.getZone(world, pos);
+        Block currentBlock = state.getBlock();
 
-        if (state.getBlock() == Blocks.BIRCH_LEAVES) {
+        Block summerReplacement = getSummerState(currentBlock);
+        Block fallReplacement = getFallState(currentBlock);
+        Block winterReplacement = getWinterState(currentBlock);
 
-            if (SeasonTransitionManager.isSummerStageOutdated(phase, zone)) {
+        // SUMMER -> WINTER or FALL
+        if (isSummerState(currentBlock)) {
 
-                replaceLeaves(state, world, pos, ModBlocks.BIRCH_FALL_LEAVES.get());
+            if (SeasonTransitionManager.isFallStageOutdated(phase, zone)
+                    && winterReplacement != null) {
+
+                replaceLeaves(state, world, pos,
+                        Objects.requireNonNull(getWinterState(currentBlock)));
+
+                return;
+            }
+
+            if (SeasonTransitionManager.isSummerStageOutdated(phase, zone)
+                    && fallReplacement != null) {
+
+                replaceLeaves(state, world, pos,
+                        Objects.requireNonNull(getFallState(currentBlock)));
             }
 
             return;
         }
 
-        if (state.getBlock() == Blocks.OAK_LEAVES) {
+        //FALL -> WINTER or SUMMER
+        if (isFallState(currentBlock)) {
 
-            if (SeasonTransitionManager.isSummerStageOutdated(phase, zone)) {
+            if (SeasonTransitionManager.isFallStageOutdated(phase, zone)
+                    && winterReplacement != null) {
 
-                replaceLeaves(state, world, pos, ModBlocks.OAK_FALL_LEAVES.get());
+                replaceLeaves(state, world, pos,
+                        Objects.requireNonNull(getWinterState(currentBlock)));
+
+                return;
+            }
+
+            if (SeasonTransitionManager.isWinterStageOutdated(phase, zone)
+                    && summerReplacement != null) {
+
+                replaceLeaves(state, world, pos,
+                        Objects.requireNonNull(getSummerState(currentBlock)));
             }
 
             return;
         }
 
-        if (state.getBlock() == Blocks.DARK_OAK_LEAVES) {
+        // WINTER -> SUMMER or FALL
+        if (isWinterState(currentBlock)) {
 
-            if (SeasonTransitionManager.isSummerStageOutdated(phase, zone)) {
+            if (SeasonTransitionManager.isWinterStageOutdated(phase, zone)
+                    && summerReplacement != null) {
 
-                replaceLeaves(state, world, pos, ModBlocks.DARK_OAK_FALL_LEAVES.get());
+                replaceLeaves(state, world, pos,
+                        Objects.requireNonNull(getSummerState(currentBlock)));
+
+                return;
+            }
+
+            if (SeasonTransitionManager.isSummerStageOutdated(phase, zone)
+                    && fallReplacement != null) {
+
+                replaceLeaves(state, world, pos,
+                        Objects.requireNonNull(getFallState(currentBlock)));
             }
 
             return;

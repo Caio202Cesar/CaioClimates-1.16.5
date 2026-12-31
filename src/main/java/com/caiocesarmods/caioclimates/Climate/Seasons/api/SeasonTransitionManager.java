@@ -6,6 +6,7 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.server.ServerWorld;
+import org.spongepowered.asm.mixin.Unique;
 
 public class SeasonTransitionManager {
     private SeasonTransitionManager() {
@@ -66,56 +67,6 @@ public class SeasonTransitionManager {
             default:
                 return phase.ordinal() >= SeasonalPhase.EARLY_SUMMER.ordinal();
         }
-    }
-
-    @Override
-    public void synchronizeSeason(BlockState state, ServerWorld world,
-                                  BlockPos pos, SeasonalPhase phase) {
-
-        int zone = HardinessZones.getZone(world, pos);
-        Block currentBlock = state.getBlock();
-
-        // SUMMER -> FALL or WINTER
-        if (isSummerLeaves(currentBlock)) {
-
-            if (SeasonTransitionManager.isFallStageOutdated(phase, zone)) {
-                replaceLeaves(state, world, pos, getWinterLeaves(currentBlock));
-                return;
-            }
-
-            if (SeasonTransitionManager.isSummerStageOutdated(phase, zone)) {
-                replaceLeaves(state, world, pos, getFallLeaves(currentBlock));
-            }
-
-            return;
-        }
-
-        // FALL -> WINTER
-        if (isFallLeaves(currentBlock)) {
-
-            if (SeasonTransitionManager.isFallStageOutdated(phase, zone)) {
-                replaceLeaves(state, world, pos, getWinterLeaves(currentBlock));
-            }
-
-            return;
-        }
-
-        // WINTER -> SUMMER
-        if (isWinterLeaves(currentBlock)) {
-
-            if (SeasonTransitionManager.isWinterStageOutdated(phase, zone)) {
-                replaceLeaves(state, world, pos, getSummerLeaves(currentBlock));
-            }
-        }
-    }
-
-    @Unique
-    private void replaceLeaves(BlockState state, ServerWorld world,
-                               BlockPos pos, Block replacement) {
-
-        world.setBlockState(pos, replacement.getDefaultState()
-                .with(DISTANCE, state.get(DISTANCE))
-                .with(PERSISTENT, state.get(PERSISTENT)), 3);
     }
 
     public static void tick(ServerWorld world) {
