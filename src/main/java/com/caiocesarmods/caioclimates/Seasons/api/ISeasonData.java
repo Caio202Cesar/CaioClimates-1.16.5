@@ -3,10 +3,7 @@ package com.caiocesarmods.caioclimates.Seasons.api;
 import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 
 public interface ISeasonData {
+    float getSeason(SeasonalPhase phase);
 
-    long getRevision();
-
-    void incrementRevision();
-
-    void load(long revision);
+    void setSeason(SeasonalPhase phase, float seasonalPhase);
 }
