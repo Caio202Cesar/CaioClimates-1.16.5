@@ -3,7 +3,7 @@ package com.caiocesarmods.caioclimates.mixin;
 import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPattern;
 import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPatternRegistry;
 import com.caiocesarmods.caioclimates.Climate.HardinessZones.HardinessZones;
-import com.caiocesarmods.caioclimates.Seasons.api.ISeasonalLeaves;
+import com.caiocesarmods.caioclimates.Seasons.ISeasonalLeaves;
 import com.caiocesarmods.caioclimates.Seasons.api.SeasonTransitionManager;
 import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import com.caiocesarmods.caioclimates.block.ModBlocks;
@@ -314,8 +314,8 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
             System.out.println(outdated);
 
             if (outdated) {
-
-                replaceLeaves(state, world, pos, ModBlocks.OAK_FALL_LEAVES.get());
+                System.out.println("Would replace " + pos);
+                //replaceLeaves(state, world, pos, ModBlocks.OAK_FALL_LEAVES.get());
             }
 
             return;

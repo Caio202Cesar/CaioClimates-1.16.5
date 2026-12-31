@@ -12,6 +12,8 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
+import static com.caiocesarmods.caioclimates.Seasons.api.PendingSeasonChunks.processPendingChunks;
+
 @Mod.EventBusSubscriber(modid = CaioClimates.MOD_ID)
 public class CapabilityEvents {
 
@@ -72,6 +74,7 @@ public class CapabilityEvents {
 
         if (world.getDayTime() % 24000L == 0L) {
             VegetationMoistureManager.tick(world);
+            processPendingChunks(world);
         }
 
     }

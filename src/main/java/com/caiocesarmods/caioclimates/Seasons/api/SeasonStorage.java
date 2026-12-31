@@ -7,7 +7,7 @@ import net.minecraftforge.common.capabilities.Capability;
 
 import javax.annotation.Nullable;
 
-public class SeasonDataStorage implements Capability.IStorage<ISeasonData> {
+public class SeasonStorage implements Capability.IStorage<ISeasonData> {
 
     @Nullable
     @Override

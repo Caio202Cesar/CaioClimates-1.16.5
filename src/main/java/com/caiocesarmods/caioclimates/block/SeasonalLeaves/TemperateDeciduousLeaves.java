@@ -3,7 +3,7 @@ package com.caiocesarmods.caioclimates.block.SeasonalLeaves;
 import com.caiocesarmods.caioclimates.Climate.HardinessZones.HardinessZones;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeatHelper;
-import com.caiocesarmods.caioclimates.Seasons.api.ISeasonalLeaves;
+import com.caiocesarmods.caioclimates.Seasons.ISeasonalLeaves;
 import com.caiocesarmods.caioclimates.Seasons.Season;
 import com.caiocesarmods.caioclimates.Seasons.api.SeasonTransitionManager;
 import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;

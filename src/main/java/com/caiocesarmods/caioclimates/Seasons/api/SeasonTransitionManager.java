@@ -1,5 +1,6 @@
 package com.caiocesarmods.caioclimates.Seasons.api;
 
+import com.caiocesarmods.caioclimates.Seasons.ISeasonalLeaves;
 import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -70,7 +71,7 @@ public class SeasonTransitionManager {
 
                         BlockPos pos = new BlockPos(worldX, worldY, worldZ);
 
-                        BlockState state = world.getBlockState(pos);
+                        BlockState state = section.getBlockState(localX, localY, localZ);
 
                         Block block = state.getBlock();
 

@@ -1,6 +1,5 @@
-package com.caiocesarmods.caioclimates.Seasons.api;
+package com.caiocesarmods.caioclimates.Seasons;
 
-import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.minecraft.command.CommandSource;
