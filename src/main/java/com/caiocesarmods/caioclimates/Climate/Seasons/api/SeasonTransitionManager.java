@@ -1,12 +1,7 @@
 package com.caiocesarmods.caioclimates.Climate.Seasons.api;
 
-import com.caiocesarmods.caioclimates.Climate.HardinessZones.HardinessZones;
 import com.caiocesarmods.caioclimates.Climate.Seasons.SeasonalPhase;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.server.ServerWorld;
-import org.spongepowered.asm.mixin.Unique;
 
 public class SeasonTransitionManager {
     private SeasonTransitionManager() {
@@ -15,17 +10,11 @@ public class SeasonTransitionManager {
     public static boolean isSummerStageOutdated(SeasonalPhase phase, int zone) {
         switch (zone) {
             case 10:
-            case 9:
-                return phase.ordinal() >= SeasonalPhase.EARLY_WINTER.ordinal();
-
+            case 9: return phase.ordinal() >= SeasonalPhase.EARLY_WINTER.ordinal();
             case 8:
-            case 7:
-                return phase.ordinal() >= SeasonalPhase.LATE_FALL.ordinal();
-
+            case 7: return phase.ordinal() >= SeasonalPhase.LATE_FALL.ordinal();
             case 6:
-            case 5:
-                return phase.ordinal() >= SeasonalPhase.MID_FALL.ordinal();
-
+            case 5: return phase.ordinal() >= SeasonalPhase.MID_FALL.ordinal();
             default:
                 return phase.ordinal() >= SeasonalPhase.EARLY_FALL.ordinal();
         }
@@ -34,17 +23,11 @@ public class SeasonTransitionManager {
     public static boolean isFallStageOutdated(SeasonalPhase phase, int zone) {
         switch (zone) {
             case 10:
-            case 9:
-                return phase.ordinal() >= SeasonalPhase.MID_WINTER.ordinal();
-
+            case 9: return phase.ordinal() >= SeasonalPhase.MID_WINTER.ordinal();
             case 8:
-            case 7:
-                return phase.ordinal() >= SeasonalPhase.EARLY_WINTER.ordinal();
-
+            case 7: return phase.ordinal() >= SeasonalPhase.EARLY_WINTER.ordinal();
             case 6:
-            case 5:
-                return phase.ordinal() >= SeasonalPhase.LATE_FALL.ordinal();
-
+            case 5: return phase.ordinal() >= SeasonalPhase.LATE_FALL.ordinal();
             default:
                 return phase.ordinal() >= SeasonalPhase.MID_FALL.ordinal();
         }
@@ -54,18 +37,11 @@ public class SeasonTransitionManager {
         switch (zone) {
             case 10:
             case 9:
-            case 8:
-                return phase.ordinal() > SeasonalPhase.EARLY_SPRING.ordinal();
-
+            case 8: return phase.ordinal() > SeasonalPhase.EARLY_SPRING.ordinal();
             case 7:
-            case 6:
-                return phase.ordinal() >= SeasonalPhase.MID_SPRING.ordinal();
-
-            case 5:
-                return phase.ordinal() >= SeasonalPhase.LATE_SPRING.ordinal();
-
-            default:
-                return phase.ordinal() >= SeasonalPhase.EARLY_SUMMER.ordinal();
+            case 6: return phase.ordinal() >= SeasonalPhase.MID_SPRING.ordinal();
+            case 5: return phase.ordinal() >= SeasonalPhase.LATE_SPRING.ordinal();
+            default: return phase.ordinal() >= SeasonalPhase.EARLY_SUMMER.ordinal();
         }
     }
 
