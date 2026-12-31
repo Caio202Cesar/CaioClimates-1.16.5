@@ -10,7 +10,6 @@
     "BiomeFoliageColorMixin",
     "BiomeGrassColorMixin",
     "BoneMealItemMixin",
-    "ChunkManagerAccessor",
     "ClimaticSaplingBlockMixin",
     "CocoaBlockMixin",
     "DefaultBiomeFeaturesMixin",
