@@ -10,9 +10,11 @@ import net.minecraft.world.server.ServerWorld;
 public class SeasonalFoliageSynchronizer {
     private SeasonalFoliageSynchronizer() {}
 
-    public static void synchronizeChunk(
-            ServerWorld world,
-            Chunk chunk) {
+    public static void synchronizeChunk(ServerWorld world, Chunk chunk) {
+
+        int scannedSections = 0;
+        int seasonalBlocks = 0;
+        int changedBlocks = 0;
 
         SeasonalPhase phase =
                 SeasonalPhase.getPhase(world.getDayTime());
@@ -27,12 +29,15 @@ public class SeasonalFoliageSynchronizer {
 
             ChunkSection section = sections[sectionIndex];
 
-            if (section.isEmpty()) {
+            // Algumas posições do array podem ser null.
+            if (section == null || section.isEmpty()) {
                 continue;
             }
 
-            int baseY = world.getHeight()
-                    + sectionIndex * 16;
+            scannedSections++;
+
+            // No Overworld 1.16.5, a primeira seção começa em Y=0.
+            int baseY = sectionIndex * 16;
 
             for (int x = 0; x < 16; x++) {
                 for (int y = 0; y < 16; y++) {
@@ -41,30 +46,46 @@ public class SeasonalFoliageSynchronizer {
                         BlockState state =
                                 section.getBlockState(x, y, z);
 
-                        // Ignora ar e todos os blocos que não sejam
-                        // folhas sazonais.
-                        if (state.isAir()
-                                || !(state.getBlock()
-                                instanceof ISeasonalLeaves)) {
+                        if (state.isAir() ||
+                                !(state.getBlock() instanceof ISeasonalLeaves)) {
                             continue;
                         }
 
+                        seasonalBlocks++;
+
                         BlockPos pos = new BlockPos(
-                                chunkPos.getRegionCoordX() + x,
+                                chunkPos.x * 16 + x,
                                 baseY + y,
-                                chunkPos.getRegionCoordZ() + z
+                                chunkPos.z * 16 + z
                         );
 
-                        ((ISeasonalLeaves) state.getBlock())
-                                .synchronizeSeason(
-                                        state,
-                                        world,
-                                        pos,
-                                        phase
-                                );
+                        BlockState oldState = state;
+
+                        ISeasonalLeaves leaves =
+                                (ISeasonalLeaves) state.getBlock();
+
+                        leaves.synchronizeSeason(
+                                state,
+                                world,
+                                pos,
+                                phase
+                        );
+
+                        if (!world.getBlockState(pos).equals(oldState)) {
+                            changedBlocks++;
+                        }
                     }
                 }
             }
         }
+
+        // Exibe um único relatório por chunk.
+        System.out.println(
+                "[SeasonSync] Chunk " + chunkPos +
+                        " | Phase: " + phase +
+                        " | Sections: " + scannedSections +
+                        " | Seasonal blocks: " + seasonalBlocks +
+                        " | Changed: " + changedBlocks
+        );
     }
 }

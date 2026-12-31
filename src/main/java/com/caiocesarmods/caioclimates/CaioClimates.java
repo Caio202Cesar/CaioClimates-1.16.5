@@ -5,7 +5,6 @@ import com.caiocesarmods.caioclimates.Climate.Moisture.IMoistureData;
 import com.caiocesarmods.caioclimates.Climate.Moisture.MoistureData;
 import com.caiocesarmods.caioclimates.Climate.Moisture.MoistureStorage;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerTemperatureSetup;
-import com.caiocesarmods.caioclimates.Climate.Seasons.SeasonCapability;
 import com.caiocesarmods.caioclimates.block.ModBlocks;
 import com.caiocesarmods.caioclimates.effect.ModEffects;
 import com.caiocesarmods.caioclimates.item.ModItems;
@@ -66,7 +65,7 @@ public class CaioClimates {
                 MoistureData::new
         );
 
-        SeasonCapability.register();
+        //SeasonCapability.register();
         //ChunkSeasonCapability.register();
 
         event.enqueueWork(() -> {
