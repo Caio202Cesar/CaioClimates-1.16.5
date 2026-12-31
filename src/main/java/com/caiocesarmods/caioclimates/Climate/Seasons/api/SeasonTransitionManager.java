@@ -46,26 +46,7 @@ public class SeasonTransitionManager {
     }
 
     public static void tick(ServerWorld world) {
-
         SeasonalPhase phase = SeasonalPhase.getPhase(world.getDayTime());
 
-        /*
-        world.getCapability(SeasonProvider.SEASON_CAPABILITY).ifPresent(data -> {
-
-            for (SeasonalPhase phase : SeasonalPhase.values()) {
-
-                float value = phase == currentPhase ? 1.0F : 0.0F;
-
-                data.setSeason(phase, value);
-            }
-        });
-    }
-
-    public static float getSeason(ServerWorld world,
-                                    SeasonalPhase phase) {
-
-        return world.getCapability(SeasonProvider.SEASON_CAPABILITY)
-                .map(data -> data.getSeason(phase))
-                .orElse(0.0F);*/
     }
 }
