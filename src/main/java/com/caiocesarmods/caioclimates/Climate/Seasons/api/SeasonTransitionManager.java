@@ -47,22 +47,17 @@ public class SeasonTransitionManager {
 
     public static void tick(ServerWorld world) {
 
-        SeasonalPhase  phase = SeasonalPhase.getPhase(world.getDayTime());
+        SeasonalPhase currentPhase =
+                SeasonalPhase.getPhase(world.getDayTime());
 
         world.getCapability(SeasonProvider.SEASON_CAPABILITY).ifPresent(data -> {
 
-            for (SeasonalPhase seasonalPhase : SeasonalPhase.values()) {
+            for (SeasonalPhase phase : SeasonalPhase.values()) {
 
-                float current =
-                        data.getSeason(seasonalPhase);
+                float value = phase == currentPhase ? 1.0F : 0.0F;
 
-                float target = phase;
-
-                float updated = approach(current, target);
-
-                data.setSeason(seasonalPhase, updated);
+                data.setSeason(phase, value);
             }
-
         });
     }
 
@@ -72,11 +67,5 @@ public class SeasonTransitionManager {
         return world.getCapability(SeasonProvider.SEASON_CAPABILITY)
                 .map(data -> data.getSeason(phase))
                 .orElse(0.0F);
-    }
-
-    private static float approach(float current,
-                                  float target) {
-
-        return current + (target - current) * CHANGE_RATE;
     }
 }
