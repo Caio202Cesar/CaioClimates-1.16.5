@@ -1,5 +1,5 @@
-package com.caiocesarmods.caioclimates.Climate.Seasons;
-
+package com.caiocesarmods.caioclimates.Climate.Seasons.api;
+/*
 import com.caiocesarmods.caioclimates.Climate.Seasons.api.ISeasonData;
 import com.caiocesarmods.caioclimates.Climate.Seasons.api.SeasonData;
 import com.caiocesarmods.caioclimates.Climate.Seasons.api.SeasonStorage;
@@ -22,4 +22,4 @@ public class SeasonCapability {
                 SeasonData::new
         );
     }
-}
+}*/

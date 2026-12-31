@@ -15,7 +15,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-
+/*
 public class SeasonProvider implements ICapabilitySerializable<INBT> {
 
     @CapabilityInject(ISeasonData.class)
@@ -68,4 +68,4 @@ public class SeasonProvider implements ICapabilitySerializable<INBT> {
         event.addCapability(SeasonProvider.ID, provider);
         event.addListener(provider::invalidate);
     }
-}
+}*/

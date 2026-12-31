@@ -3,7 +3,6 @@ package com.caiocesarmods.caioclimates.event;
 import com.caiocesarmods.caioclimates.CaioClimates;
 import com.caiocesarmods.caioclimates.Climate.Moisture.MoistureProvider;
 import com.caiocesarmods.caioclimates.Climate.Moisture.VegetationMoistureManager;
-import com.caiocesarmods.caioclimates.Climate.Seasons.api.SeasonProvider;
 import com.caiocesarmods.caioclimates.Climate.Seasons.api.SeasonTransitionManager;
 import net.minecraft.world.World;
 import net.minecraft.world.server.ServerWorld;
@@ -29,7 +28,7 @@ public class CapabilityEvents {
         }
 
         event.addCapability(MoistureProvider.ID, new MoistureProvider());
-        event.addCapability(SeasonProvider.ID, new SeasonProvider());
+        //event.addCapability(SeasonProvider.ID, new SeasonProvider());
     }
 
     @SubscribeEvent

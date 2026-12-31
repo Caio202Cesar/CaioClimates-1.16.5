@@ -9,6 +9,7 @@ import net.minecraftforge.common.capabilities.Capability;
 
 import javax.annotation.Nullable;
 
+/*
 public class SeasonStorage implements Capability.IStorage<ISeasonData> {
 
     @Nullable
@@ -39,4 +40,4 @@ public class SeasonStorage implements Capability.IStorage<ISeasonData> {
             );
         }
     }
-}
+}*/
