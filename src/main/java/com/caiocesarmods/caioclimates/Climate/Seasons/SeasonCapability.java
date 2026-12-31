@@ -1,8 +1,8 @@
 package com.caiocesarmods.caioclimates.Climate.Seasons;
 
 import com.caiocesarmods.caioclimates.Climate.Seasons.api.ISeasonData;
+import com.caiocesarmods.caioclimates.Climate.Seasons.api.SeasonData;
 import com.caiocesarmods.caioclimates.Climate.Seasons.api.SeasonStorage;
-import com.caiocesarmods.caioclimates.Seasons.api.WorldSeasonData;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.CapabilityInject;
 import net.minecraftforge.common.capabilities.CapabilityManager;
@@ -19,7 +19,7 @@ public class SeasonCapability {
         CapabilityManager.INSTANCE.register(
                 ISeasonData.class,
                 new SeasonStorage(),
-                WorldSeasonData::new
+                SeasonData::new
         );
     }
 }

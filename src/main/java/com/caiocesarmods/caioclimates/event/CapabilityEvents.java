@@ -3,15 +3,14 @@ package com.caiocesarmods.caioclimates.event;
 import com.caiocesarmods.caioclimates.CaioClimates;
 import com.caiocesarmods.caioclimates.Climate.Moisture.MoistureProvider;
 import com.caiocesarmods.caioclimates.Climate.Moisture.VegetationMoistureManager;
+import com.caiocesarmods.caioclimates.Climate.Seasons.api.SeasonProvider;
+import com.caiocesarmods.caioclimates.Climate.Seasons.api.SeasonTransitionManager;
 import net.minecraft.world.World;
-import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-
-import static com.caiocesarmods.caioclimates.Seasons.api.PendingSeasonChunks.processPendingChunks;
 
 @Mod.EventBusSubscriber(modid = CaioClimates.MOD_ID)
 public class CapabilityEvents {
@@ -30,16 +29,7 @@ public class CapabilityEvents {
         }
 
         event.addCapability(MoistureProvider.ID, new MoistureProvider());
-        event.addCapability(SeasonDataProvider.ID, new SeasonDataProvider());
-    }
-
-    @SubscribeEvent
-    public static void attachChunkCapabilities(AttachCapabilitiesEvent<Chunk> event) {
-
-        event.addCapability(
-                ChunkSeasonProvider.ID,
-                new ChunkSeasonProvider()
-        );
+        event.addCapability(SeasonProvider.ID, new SeasonProvider());
     }
 
     @SubscribeEvent
@@ -73,7 +63,8 @@ public class CapabilityEvents {
 
         if (world.getDayTime() % 24000L == 0L) {
             VegetationMoistureManager.tick(world);
-            processPendingChunks(world);
+            SeasonTransitionManager.tick(world);
+
         }
 
     }
