@@ -8,6 +8,7 @@ public class SeasonTransitionManager {
     private SeasonTransitionManager() {
     }
 
+    /// Temperate Decidous Leaves
     //Natural random tick to summer leaves
     public static boolean shouldAdvanceToFall(SeasonalPhase phase, int zone, Random random, boolean useRandomChance) {
         switch (zone) {
