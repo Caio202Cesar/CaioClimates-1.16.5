@@ -156,6 +156,11 @@ public class TreeClimateConditions {
                 SummerHeat.TUNDRA_COLD, SummerHeat.WARM, SummerHeat.WARM, SummerHeat.HOT,
                 null, false, false);
 
+        TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "bunya_pine_sapling"),
+                9, 11, 10, 8,
+                0.0F, 1.0F,
+                SummerHeat.COOLER, SummerHeat.VERY_HOT, SummerHeat.HOT, SummerHeat.SCORCHING,
+                null, false, false);
 
         TreeClimateConditions.register(new ResourceLocation("caiocesarbiomes", "european_beech_sapling"),
                 4, 8, 8, 4,
