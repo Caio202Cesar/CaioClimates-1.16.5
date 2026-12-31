@@ -10,7 +10,6 @@ public class SeasonData implements ISeasonData {
             new EnumMap<>(SeasonalPhase.class);
 
     public SeasonData() {
-
         for (SeasonalPhase phase : SeasonalPhase.values()) {
             seasonalPhase.put(phase, 0.0F);
         }
@@ -22,7 +21,7 @@ public class SeasonData implements ISeasonData {
     }
 
     @Override
-    public float setSeason(SeasonalPhase phase, float seasonalPhase) {
-        return seasonalPhase;
+    public void setSeason(SeasonalPhase phase, float value) {
+        seasonalPhase.put(phase, value);
     }
 }

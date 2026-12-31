@@ -25,12 +25,18 @@ public class SeasonStorage implements Capability.IStorage<ISeasonData> {
 
     @Override
     public void readNBT(Capability<ISeasonData> capability, ISeasonData instance, Direction side, INBT nbt) {
+
+        if (!(nbt instanceof CompoundNBT)) {
+            return;
+        }
+
         CompoundNBT compound = (CompoundNBT) nbt;
 
         for (SeasonalPhase phase : SeasonalPhase.values()) {
             instance.setSeason(
                     phase,
-                    compound.getFloat(phase.name()));
+                    compound.getFloat(phase.name())
+            );
         }
     }
 }
