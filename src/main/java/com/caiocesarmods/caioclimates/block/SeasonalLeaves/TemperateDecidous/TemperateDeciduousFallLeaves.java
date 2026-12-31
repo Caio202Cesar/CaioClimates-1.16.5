@@ -1,4 +1,4 @@
-package com.caiocesarmods.caioclimates.block.SeasonalLeaves;
+package com.caiocesarmods.caioclimates.block.SeasonalLeaves.TemperateDecidous;
 
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeatHelper;
@@ -23,8 +23,9 @@ import java.util.Random;
 import java.util.function.BiPredicate;
 import java.util.function.Supplier;
 
-public class TemperateDeciduousBranches extends LeavesBlock implements IForgeShearable {
-    private final Supplier<Block> springStage;
+//Oaks drop the acorns when pass to next stage
+public class TemperateDeciduousFallLeaves extends LeavesBlock implements IForgeShearable {
+    private final Supplier<Block> dormantStage;
     private final Supplier<Block> fruitlessStage;
     private final Supplier<Item> fruitItem;
     private final Supplier<Block> branchKill;
@@ -35,15 +36,15 @@ public class TemperateDeciduousBranches extends LeavesBlock implements IForgeShe
     private final boolean isFruitBearing;
     private final boolean doesDropFruit;
 
-    public TemperateDeciduousBranches(Properties properties,
-                                      Supplier<Block> springStage, Supplier<Block> fruitlessStage,
-                                      Supplier<Item> fruitItem,
-                                      Supplier<Block> branchKill, Supplier<Block> branchBurn,
-                                      BiPredicate<ServerWorld, BlockPos> winterDamageZone,
-                                      SummerHeat minSummerHeat, SummerHeat maxSummerHeat,
-                                      boolean isFruitBearing, boolean doesDropFruit) {
+    public TemperateDeciduousFallLeaves(Properties properties,
+                                        Supplier<Block> dormantStage, Supplier<Block> fruitlessStage,
+                                        Supplier<Item> fruitItem,
+                                        Supplier<Block> branchKill, Supplier<Block> branchBurn,
+                                        BiPredicate<ServerWorld, BlockPos> winterDamageZone,
+                                        SummerHeat minSummerHeat, SummerHeat maxSummerHeat,
+                                        boolean isFruitBearing, boolean doesDropFruit) {
         super(properties);
-        this.springStage = springStage;
+        this.dormantStage = dormantStage;
         this.fruitlessStage = fruitlessStage;
         this.fruitItem = fruitItem;
         this.branchKill = branchKill;
@@ -84,20 +85,28 @@ public class TemperateDeciduousBranches extends LeavesBlock implements IForgeShe
         Biome biome = worldIn.getBiome(pos);
         float temp = biome.getTemperature(pos);
 
-        boolean nether = biome.getCategory() == Biome.Category.NETHER;
-
         int distance = state.get(LeavesBlock.DISTANCE);
         boolean persistent = state.get(LeavesBlock.PERSISTENT);
 
-        if (springStage != null) {
-            //Zone 10 - 9
+        boolean nether = biome.getCategory() == Biome.Category.NETHER;
+
+        //In season fruit drop
+        /*
+        if (fruitlessStage != null && fruitItem != null && isFruitBearing && doesDropFruit && random.nextInt(100) == 0) {
+
+            BlockState newState = fruitlessStage.get().getDefaultState()
+                    .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+
+            worldIn.setBlockState(pos, newState, 2);
+        }*/
+
+        if (dormantStage != null) {
+            //Zone 9 to 10
             if (temp > 0.8F && temp < 0.89F) {
-                if (("SPRING".equals(currentSeason) && random.nextInt(25) == 0)
-                        || ("SUMMER".equals(currentSeason) && random.nextInt(2) == 0)
-                        || ("EARLY_FALL".equals(currentPhase) && random.nextInt(2) == 0)
-                        || ("MID_FALL".equals(currentPhase) && random.nextInt(2) == 0)) {
+                if (("WINTER".equals(currentSeason) && random.nextInt(15) == 0)
+                        || (!"FALL".equals(currentSeason) && !"WINTER".equals(currentSeason) && random.nextInt(2) == 0)) {
 
-                    BlockState newState = springStage.get().getDefaultState()
+                    BlockState newState = dormantStage.get().getDefaultState()
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
                     worldIn.setBlockState(pos, newState, 2);
@@ -118,13 +127,12 @@ public class TemperateDeciduousBranches extends LeavesBlock implements IForgeShe
                 }
             }
 
-            //Zone 8
-            if (temp > 0.75F && temp < 0.79F) {
-                if (("SPRING".equals(currentSeason) && random.nextInt(25) == 0)
-                        || ("SUMMER".equals(currentSeason) && random.nextInt(2) == 0)
-                || ("EARLY_FALL".equals(currentPhase) && random.nextInt(2) == 0)) {
+            //Zone 7 to 8
+            if (temp > 0.7F && temp < 0.79F) {
+                if (("WINTER".equals(currentSeason) && random.nextInt(10) == 0)
+                        || (!"FALL".equals(currentSeason) && !"WINTER".equals(currentSeason) && random.nextInt(2) == 0)) {
 
-                    BlockState newState = springStage.get().getDefaultState()
+                    BlockState newState = dormantStage.get().getDefaultState()
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
                     worldIn.setBlockState(pos, newState, 2);
@@ -145,12 +153,13 @@ public class TemperateDeciduousBranches extends LeavesBlock implements IForgeShe
                 }
             }
 
-            //Zone 7 - 6
-            if (temp > 0.6F && temp < 0.74F) {
-                if (("SPRING".equals(currentSeason) && random.nextInt(25) == 0)
-                        || ("SUMMER".equals(currentSeason) && random.nextInt(2) == 0)) {
+            //Zone 6
+            if (temp > 0.6F && temp < 0.69F) {
+                if (("LATE_FALL".equals(currentSeason) && random.nextInt(75) ==0) ||
+                        ("WINTER".equals(currentSeason) && random.nextInt(10) == 0)
+                        || (!"FALL".equals(currentSeason) && !"WINTER".equals(currentSeason) && random.nextInt(2) == 0)) {
 
-                    BlockState newState = springStage.get().getDefaultState()
+                    BlockState newState = dormantStage.get().getDefaultState()
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
                     worldIn.setBlockState(pos, newState, 2);
@@ -171,13 +180,13 @@ public class TemperateDeciduousBranches extends LeavesBlock implements IForgeShe
                 }
             }
 
-            //Zone 5-4
+            //Zone 5 - 4
             if (temp > 0.4F && temp < 0.59F) {
-                if (("MID_SPRING".equals(currentPhase) && random.nextInt(25) == 0)
-                        || ("LATE_SPRING".equals(currentPhase) && random.nextInt(5) == 0)
-                        || ("SUMMER".equals(currentSeason) && random.nextInt(2) == 0)) {
+                if (("MID_FALL".equals(currentSeason) && random.nextInt(75) ==0) ||
+                        ("LATE_FALL".equals(currentSeason) && random.nextInt(35) ==0) ||
+                        (!"FALL".equals(currentSeason) && random.nextInt(2) == 0)) {
 
-                    BlockState newState = springStage.get().getDefaultState()
+                    BlockState newState = dormantStage.get().getDefaultState()
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
                     worldIn.setBlockState(pos, newState, 2);
@@ -198,12 +207,14 @@ public class TemperateDeciduousBranches extends LeavesBlock implements IForgeShe
                 }
             }
 
-            //Zone boreal
-            if (temp < 0.39F) {
-                if ((("LATE_SPRING".equals(currentPhase) && random.nextInt(45) == 0)
-                        || ("SUMMER".equals(currentSeason) && random.nextInt(5) == 0))) {
+            //Boreal
+            if (temp > 0.39F) {
+                if (("EARLY_FALL".equals(currentPhase) && random.nextInt(75) == 0)
+                        || ("MID_FALL".equals(currentPhase) && random.nextInt() == 25)
+                        || ("LATE_FALL".equals(currentPhase) && random.nextInt() == 10)
+                        || (!"FALL".equals(currentSeason) && random.nextInt(2) == 0)) {
 
-                    BlockState newState = springStage.get().getDefaultState()
+                    BlockState newState = dormantStage.get().getDefaultState()
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
                     worldIn.setBlockState(pos, newState, 2);
@@ -245,6 +256,7 @@ public class TemperateDeciduousBranches extends LeavesBlock implements IForgeShe
         if (branchBurn != null && nether && random.nextInt(2) == 0) {
             BlockState newState = branchBurn.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
             worldIn.setBlockState(pos, newState, 2);
+
         }
     }
 

@@ -1,4 +1,4 @@
-package com.caiocesarmods.caioclimates.block.SeasonalLeaves;
+package com.caiocesarmods.caioclimates.block.SeasonalLeaves.TemperateDecidous;
 
 import com.caiocesarmods.caioclimates.Climate.Seasons.Season;
 import net.minecraft.block.*;

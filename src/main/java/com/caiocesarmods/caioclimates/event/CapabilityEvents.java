@@ -28,7 +28,6 @@ public class CapabilityEvents {
         }
 
         event.addCapability(MoistureProvider.ID, new MoistureProvider());
-        //event.addCapability(SeasonProvider.ID, new SeasonProvider());
     }
 
     @SubscribeEvent

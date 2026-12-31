@@ -1,4 +1,4 @@
-package com.caiocesarmods.caioclimates.block.SeasonalLeaves;
+package com.caiocesarmods.caioclimates.block.SeasonalLeaves.TropicalDecidous;
 
 import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPattern;
 import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPatternRegistry;

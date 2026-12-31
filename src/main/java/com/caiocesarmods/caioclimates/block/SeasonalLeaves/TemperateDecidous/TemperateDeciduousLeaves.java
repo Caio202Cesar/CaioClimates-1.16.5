@@ -1,4 +1,4 @@
-package com.caiocesarmods.caioclimates.block.SeasonalLeaves;
+package com.caiocesarmods.caioclimates.block.SeasonalLeaves.TemperateDecidous;
 
 import com.caiocesarmods.caioclimates.Climate.HardinessZones.HardinessZones;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;

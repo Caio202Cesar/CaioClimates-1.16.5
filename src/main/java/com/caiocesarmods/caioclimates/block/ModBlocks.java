@@ -7,6 +7,8 @@ import com.caiocesarmods.caioclimates.block.BurntBlocks.CharredBranches;
 import com.caiocesarmods.caioclimates.block.BurntBlocks.CharredLog;
 import com.caiocesarmods.caioclimates.block.Saplings.BambooTreeSapling;
 import com.caiocesarmods.caioclimates.block.SeasonalLeaves.*;
+import com.caiocesarmods.caioclimates.block.SeasonalLeaves.TemperateDecidous.TemperateDeciduousBranches;
+import com.caiocesarmods.caioclimates.block.SeasonalLeaves.TemperateDecidous.TemperateDeciduousFallLeaves;
 import com.caiocesarmods.caioclimates.item.ModItems;
 import net.minecraft.block.*;
 import net.minecraft.block.material.Material;
