@@ -3,7 +3,6 @@ package com.caiocesarmods.caioclimates.event;
 import com.caiocesarmods.caioclimates.CaioClimates;
 import com.caiocesarmods.caioclimates.Climate.Moisture.MoistureProvider;
 import com.caiocesarmods.caioclimates.Climate.Moisture.VegetationMoistureManager;
-import com.caiocesarmods.caioclimates.Seasons.api.*;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.server.ServerWorld;

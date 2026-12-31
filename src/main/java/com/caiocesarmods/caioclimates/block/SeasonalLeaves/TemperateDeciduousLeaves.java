@@ -3,10 +3,10 @@ package com.caiocesarmods.caioclimates.block.SeasonalLeaves;
 import com.caiocesarmods.caioclimates.Climate.HardinessZones.HardinessZones;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeatHelper;
-import com.caiocesarmods.caioclimates.Seasons.ISeasonalLeaves;
-import com.caiocesarmods.caioclimates.Seasons.Season;
-import com.caiocesarmods.caioclimates.Seasons.api.SeasonTransitionManager;
-import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
+import com.caiocesarmods.caioclimates.Climate.Seasons.ISeasonalLeaves;
+import com.caiocesarmods.caioclimates.Climate.Seasons.Season;
+import com.caiocesarmods.caioclimates.Climate.Seasons.api.SeasonTransitionManager;
+import com.caiocesarmods.caioclimates.Climate.Seasons.SeasonalPhase;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.LeavesBlock;
@@ -24,7 +24,7 @@ import java.util.Random;
 import java.util.function.BiPredicate;
 import java.util.function.Supplier;
 
-import static com.caiocesarmods.caioclimates.Seasons.api.SeasonTransitionManager.isSummerStageOutdated;
+import static com.caiocesarmods.caioclimates.Climate.Seasons.api.SeasonTransitionManager.isSummerStageOutdated;
 
 //Oaks drop the acorns when pass to next stage
 public class TemperateDeciduousLeaves extends LeavesBlock implements IForgeShearable, ISeasonalLeaves {

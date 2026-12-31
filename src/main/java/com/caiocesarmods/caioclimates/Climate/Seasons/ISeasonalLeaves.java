@@ -1,4 +1,4 @@
-package com.caiocesarmods.caioclimates.Seasons;
+package com.caiocesarmods.caioclimates.Climate.Seasons;
 
 import net.minecraft.block.BlockState;
 import net.minecraft.util.math.BlockPos;

@@ -6,7 +6,7 @@ import com.caiocesarmods.caioclimates.Climate.Moisture.MoistureData;
 import com.caiocesarmods.caioclimates.Climate.Moisture.MoistureStorage;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerTemperatureSetup;
 import com.caiocesarmods.caioclimates.Seasons.api.ChunkSeasonCapability;
-import com.caiocesarmods.caioclimates.Seasons.SeasonCapability;
+import com.caiocesarmods.caioclimates.Climate.Seasons.SeasonCapability;
 import com.caiocesarmods.caioclimates.block.ModBlocks;
 import com.caiocesarmods.caioclimates.effect.ModEffects;
 import com.caiocesarmods.caioclimates.item.ModItems;

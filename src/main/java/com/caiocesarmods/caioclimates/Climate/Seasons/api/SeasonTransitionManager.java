@@ -1,7 +1,7 @@
-package com.caiocesarmods.caioclimates.Seasons.api;
+package com.caiocesarmods.caioclimates.Climate.Seasons.api;
 
-import com.caiocesarmods.caioclimates.Seasons.ISeasonalLeaves;
-import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
+import com.caiocesarmods.caioclimates.Climate.Seasons.ISeasonalLeaves;
+import com.caiocesarmods.caioclimates.Climate.Seasons.SeasonalPhase;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.util.math.BlockPos;

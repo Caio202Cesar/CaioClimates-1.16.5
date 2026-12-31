@@ -1,6 +1,6 @@
-package com.caiocesarmods.caioclimates.Seasons.api;
+package com.caiocesarmods.caioclimates.Climate.Seasons.api;
 
-import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
+import com.caiocesarmods.caioclimates.Climate.Seasons.SeasonalPhase;
 
 public interface ISeasonData {
     float getSeason(SeasonalPhase phase);

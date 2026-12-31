@@ -1,6 +1,6 @@
 package com.caiocesarmods.caioclimates.Climate.Drought;
 
-import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
+import com.caiocesarmods.caioclimates.Climate.Seasons.SeasonalPhase;
 
 public enum DroughtPattern {
 

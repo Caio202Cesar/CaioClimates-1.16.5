@@ -1,6 +1,6 @@
 package com.caiocesarmods.caioclimates.block.SeasonalLeaves;
 
-import com.caiocesarmods.caioclimates.Seasons.Season;
+import com.caiocesarmods.caioclimates.Climate.Seasons.Season;
 import net.minecraft.block.*;
 import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.entity.player.PlayerEntity;

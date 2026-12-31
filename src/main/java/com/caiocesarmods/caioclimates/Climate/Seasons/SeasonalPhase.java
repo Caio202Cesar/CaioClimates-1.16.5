@@ -1,8 +1,8 @@
-package com.caiocesarmods.caioclimates.Seasons;
+package com.caiocesarmods.caioclimates.Climate.Seasons;
 
 import java.util.Locale;
 
-import static com.caiocesarmods.caioclimates.Seasons.SeasonCalendar.DAYS_PER_PHASE;
+import static com.caiocesarmods.caioclimates.Climate.Seasons.SeasonCalendar.DAYS_PER_PHASE;
 
 public enum SeasonalPhase {
     EARLY_SPRING,
