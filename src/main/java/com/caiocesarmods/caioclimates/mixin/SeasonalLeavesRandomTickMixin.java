@@ -142,12 +142,11 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
         }
     }
 
-    @Inject(
-            method = "randomTick",
-            at = @At("HEAD")
-    )
-    private void oakLeavesSeasonalTick(BlockState state, ServerWorld worldIn,
-                                       BlockPos pos, Random random, CallbackInfo ci) {
+    @Inject(method = "randomTick",
+            at = @At("HEAD"))
+
+    private void oakLeavesSeasonalTick(BlockState state, ServerWorld worldIn, BlockPos pos,
+                                       Random random, CallbackInfo ci) {
 
         if (state.getBlock() != Blocks.OAK_LEAVES) {
             return;
