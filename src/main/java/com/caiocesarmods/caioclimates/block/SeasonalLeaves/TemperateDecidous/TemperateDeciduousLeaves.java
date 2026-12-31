@@ -1,11 +1,11 @@
 package com.caiocesarmods.caioclimates.block.SeasonalLeaves.TemperateDecidous;
 
 import com.caiocesarmods.caioclimates.Climate.HardinessZones.HardinessZones;
+import com.caiocesarmods.caioclimates.Climate.Seasons.SeasonTransitionManager;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeatHelper;
 import com.caiocesarmods.caioclimates.Climate.Seasons.ISeasonalLeaves;
 import com.caiocesarmods.caioclimates.Climate.Seasons.Season;
-import com.caiocesarmods.caioclimates.Climate.Seasons.SeasonTransitionManager;
 import com.caiocesarmods.caioclimates.Climate.Seasons.SeasonalPhase;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -24,7 +24,6 @@ import java.util.Random;
 import java.util.function.BiPredicate;
 import java.util.function.Supplier;
 
-import static com.caiocesarmods.caioclimates.Climate.Seasons.SeasonTransitionManager.isSummerStageOutdated;
 import static com.caiocesarmods.caioclimates.Climate.Seasons.SeasonTransitionManager.shouldAdvanceToFall;
 
 public class TemperateDeciduousLeaves extends LeavesBlock implements IForgeShearable, ISeasonalLeaves {
@@ -74,8 +73,7 @@ public class TemperateDeciduousLeaves extends LeavesBlock implements IForgeShear
     private void advanceToFall(BlockState state, ServerWorld world, BlockPos pos) {
 
         BlockState newState = fallStage.get().getDefaultState()
-                .with(DISTANCE, state.get(DISTANCE))
-                .with(PERSISTENT, state.get(PERSISTENT));
+                .with(DISTANCE, state.get(DISTANCE)).with(PERSISTENT, state.get(PERSISTENT));
 
         world.setBlockState(pos, newState, 2);
 
@@ -147,10 +145,104 @@ public class TemperateDeciduousLeaves extends LeavesBlock implements IForgeShear
 
     @Override
     public void synchronizeSeason(BlockState state, ServerWorld world, BlockPos pos, SeasonalPhase phase) {
+
         int zone = HardinessZones.getZone(world, pos);
 
+        Block currentBlock = state.getBlock();
 
+        boolean summerOutdated =
+                SeasonTransitionManager.isSummerStageOutdated(phase, zone);
 
+        boolean fallOutdated =
+                SeasonTransitionManager.isFallStageOutdated(phase, zone);
+
+        boolean winterOutdated =
+                SeasonTransitionManager.isWinterStageOutdated(phase, zone);
+
+        // SUMMER -> FALL or WINTER
+        if (isSummerState(currentBlock)) {
+
+            if (fallOutdated) {
+                Block replacement = getWinterState(currentBlock);
+
+                if (replacement != null) {
+                    replaceLeaves(state, world, pos, replacement);
+                }
+
+                return;
+            }
+
+            if (summerOutdated) {
+                Block replacement = getFallState(currentBlock);
+
+                if (replacement != null) {
+                    replaceLeaves(state, world, pos, replacement);
+                }
+            }
+
+            return;
+        }
+
+        // FALL -> WINTER or SUMMER
+        if (isFallState(currentBlock)) {
+
+            if (fallOutdated) {
+                Block replacement = getWinterState(currentBlock);
+
+                if (replacement != null) {
+                    replaceLeaves(state, world, pos, replacement);
+                }
+
+                return;
+            }
+
+            if (winterOutdated) {
+                Block replacement = getSummerState(currentBlock);
+
+                if (replacement != null) {
+                    replaceLeaves(state, world, pos, replacement);
+                }
+            }
+
+            return;
+        }
+
+        // WINTER -> SUMMER or FALL
+        if (isWinterState(currentBlock)) {
+
+            // Winter is still the appropriate stage.
+            if (fallOutdated) {
+                return;
+            }
+
+            if (winterOutdated) {
+                Block replacement = getSummerState(currentBlock);
+
+                if (replacement != null) {
+                    replaceLeaves(state, world, pos, replacement);
+                }
+
+                return;
+            }
+
+            if (summerOutdated) {
+                Block replacement = getFallState(currentBlock);
+
+                if (replacement != null) {
+                    replaceLeaves(state, world, pos, replacement);
+                }
+            }
+
+            return;
+        }
+
+    }
+
+    private void replaceLeaves(BlockState state, ServerWorld world,
+                               BlockPos pos, Block replacement) {
+
+        world.setBlockState(pos, replacement.getDefaultState()
+                .with(DISTANCE, state.get(DISTANCE)).with(PERSISTENT, state.get(PERSISTENT)), 3);
     }
 
     public int getFlammability(BlockState state, IBlockReader world, BlockPos pos, Direction face) {

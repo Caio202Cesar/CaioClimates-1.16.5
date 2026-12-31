@@ -300,8 +300,7 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
     }
 
     @Override
-    public void synchronizeSeason(BlockState state, ServerWorld world,
-                                  BlockPos pos, SeasonalPhase phase) {
+    public void synchronizeSeason(BlockState state, ServerWorld world, BlockPos pos, SeasonalPhase phase) {
 
         int zone = HardinessZones.getZone(world, pos);
         Block currentBlock = state.getBlock();
@@ -397,6 +396,7 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
     private void replaceLeaves(BlockState state, ServerWorld world,
                                BlockPos pos, Block replacement) {
 
-        world.setBlockState(pos, replacement.getDefaultState().with(DISTANCE, state.get(DISTANCE)).with(PERSISTENT, state.get(PERSISTENT)), 3);
+        world.setBlockState(pos, replacement.getDefaultState()
+                .with(DISTANCE, state.get(DISTANCE)).with(PERSISTENT, state.get(PERSISTENT)), 3);
     }
 }
