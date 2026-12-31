@@ -1,5 +1,8 @@
 package com.caiocesarmods.caioclimates.block.SeasonalLeaves.TemperateDecidous;
 
+import com.caiocesarmods.caioclimates.Climate.HardinessZones.HardinessZones;
+import com.caiocesarmods.caioclimates.Climate.Seasons.ISeasonalLeaves;
+import com.caiocesarmods.caioclimates.Climate.Seasons.SeasonTransitionManager;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeatHelper;
 import com.caiocesarmods.caioclimates.Climate.Seasons.Season;
@@ -23,8 +26,9 @@ import java.util.Random;
 import java.util.function.BiPredicate;
 import java.util.function.Supplier;
 
-public class TemperateDeciduousBranches extends LeavesBlock implements IForgeShearable {
+public class TemperateDeciduousBranches extends LeavesBlock implements IForgeShearable, ISeasonalLeaves {
     private final Supplier<Block> springStage;
+    private final Supplier<Block> fallStage;
     private final Supplier<Block> fruitlessStage;
     private final Supplier<Item> fruitItem;
     private final Supplier<Block> branchKill;
@@ -36,7 +40,8 @@ public class TemperateDeciduousBranches extends LeavesBlock implements IForgeShe
     private final boolean doesDropFruit;
 
     public TemperateDeciduousBranches(Properties properties,
-                                      Supplier<Block> springStage, Supplier<Block> fruitlessStage,
+                                      Supplier<Block> springStage, Supplier<Block> fallStage,
+                                      Supplier<Block> fruitlessStage,
                                       Supplier<Item> fruitItem,
                                       Supplier<Block> branchKill, Supplier<Block> branchBurn,
                                       BiPredicate<ServerWorld, BlockPos> winterDamageZone,
@@ -44,6 +49,7 @@ public class TemperateDeciduousBranches extends LeavesBlock implements IForgeShe
                                       boolean isFruitBearing, boolean doesDropFruit) {
         super(properties);
         this.springStage = springStage;
+        this.fallStage = fallStage;
         this.fruitlessStage = fruitlessStage;
         this.fruitItem = fruitItem;
         this.branchKill = branchKill;
@@ -269,6 +275,36 @@ public class TemperateDeciduousBranches extends LeavesBlock implements IForgeShe
         return ActionResultType.SUCCESS;
     }
 
+    @Override
+    public void synchronizeSeason(BlockState state, ServerWorld world, BlockPos pos, SeasonalPhase phase) {
+
+        int zone = HardinessZones.getZone(world, pos);
+
+        boolean winterOutdated = SeasonTransitionManager.isWinterStageOutdated(phase, zone);
+        boolean summerOutdated = SeasonTransitionManager.isSummerStageOutdated(phase, zone);
+
+        int distance = state.get(LeavesBlock.DISTANCE);
+        boolean persistent = state.get(LeavesBlock.PERSISTENT);
+
+        if (winterOutdated && springStage != null) {
+
+            BlockState newState = springStage.get().getDefaultState()
+                    .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+            world.setBlockState(pos, newState, 2);
+
+            return;
+        }
+
+        if (summerOutdated && fallStage != null) {
+
+            BlockState newState = fallStage.get().getDefaultState()
+                    .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+            world.setBlockState(pos, newState, 2);
+
+            return;
+        }
+    }
+
     public int getFlammability(BlockState state, IBlockReader world, BlockPos pos, Direction face) {
         return 90;
     }
@@ -276,4 +312,6 @@ public class TemperateDeciduousBranches extends LeavesBlock implements IForgeShe
     public int getFireSpreadSpeed(BlockState state, IBlockReader world, BlockPos pos, Direction face) {
         return 100;
     }
+
+
 }
