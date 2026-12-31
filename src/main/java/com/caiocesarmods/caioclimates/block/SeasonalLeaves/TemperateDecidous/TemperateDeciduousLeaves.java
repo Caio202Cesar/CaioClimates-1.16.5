@@ -150,14 +150,11 @@ public class TemperateDeciduousLeaves extends LeavesBlock implements IForgeShear
 
         Block currentBlock = state.getBlock();
 
-        boolean summerOutdated =
-                SeasonTransitionManager.isSummerStageOutdated(phase, zone);
+        boolean summerOutdated = SeasonTransitionManager.isSummerStageOutdated(phase, zone);
 
-        boolean fallOutdated =
-                SeasonTransitionManager.isFallStageOutdated(phase, zone);
+        boolean fallOutdated = SeasonTransitionManager.isFallStageOutdated(phase, zone);
 
-        boolean winterOutdated =
-                SeasonTransitionManager.isWinterStageOutdated(phase, zone);
+        boolean winterOutdated = SeasonTransitionManager.isWinterStageOutdated(phase, zone);
 
         // SUMMER -> FALL or WINTER
         if (isSummerState(currentBlock)) {
