@@ -359,7 +359,6 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
         return null;
     }
 
-
     @Override
     public void synchronizeSeason(BlockState state, ServerWorld world,
                                   BlockPos pos, SeasonalPhase phase) {
@@ -367,49 +366,58 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
         int zone = HardinessZones.getZone(world, pos);
         Block currentBlock = state.getBlock();
 
-        Block summerReplacement = getSummerState(currentBlock);
-        Block fallReplacement = getFallState(currentBlock);
-        Block winterReplacement = getWinterState(currentBlock);
+        boolean summerOutdated =
+                SeasonTransitionManager.isSummerStageOutdated(phase, zone);
 
-        // SUMMER -> WINTER or FALL
+        boolean fallOutdated =
+                SeasonTransitionManager.isFallStageOutdated(phase, zone);
+
+        boolean winterOutdated =
+                SeasonTransitionManager.isWinterStageOutdated(phase, zone);
+
+        // SUMMER -> FALL or WINTER
         if (isSummerState(currentBlock)) {
 
-            if (SeasonTransitionManager.isFallStageOutdated(phase, zone)
-                    && winterReplacement != null) {
+            if (fallOutdated) {
+                Block replacement = getWinterState(currentBlock);
 
-                replaceLeaves(state, world, pos,
-                        Objects.requireNonNull(getWinterState(currentBlock)));
+                if (replacement != null) {
+                    replaceLeaves(state, world, pos, replacement);
+                }
 
                 return;
             }
 
-            if (SeasonTransitionManager.isSummerStageOutdated(phase, zone)
-                    && fallReplacement != null) {
+            if (summerOutdated) {
+                Block replacement = getFallState(currentBlock);
 
-                replaceLeaves(state, world, pos,
-                        Objects.requireNonNull(getFallState(currentBlock)));
+                if (replacement != null) {
+                    replaceLeaves(state, world, pos, replacement);
+                }
             }
 
             return;
         }
 
-        //FALL -> WINTER or SUMMER
+        // FALL -> WINTER or SUMMER
         if (isFallState(currentBlock)) {
 
-            if (SeasonTransitionManager.isFallStageOutdated(phase, zone)
-                    && winterReplacement != null) {
+            if (fallOutdated) {
+                Block replacement = getWinterState(currentBlock);
 
-                replaceLeaves(state, world, pos,
-                        Objects.requireNonNull(getWinterState(currentBlock)));
+                if (replacement != null) {
+                    replaceLeaves(state, world, pos, replacement);
+                }
 
                 return;
             }
 
-            if (SeasonTransitionManager.isWinterStageOutdated(phase, zone)
-                    && summerReplacement != null) {
+            if (winterOutdated) {
+                Block replacement = getSummerState(currentBlock);
 
-                replaceLeaves(state, world, pos,
-                        Objects.requireNonNull(getSummerState(currentBlock)));
+                if (replacement != null) {
+                    replaceLeaves(state, world, pos, replacement);
+                }
             }
 
             return;
@@ -418,20 +426,27 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
         // WINTER -> SUMMER or FALL
         if (isWinterState(currentBlock)) {
 
-            if (SeasonTransitionManager.isWinterStageOutdated(phase, zone)
-                    && summerReplacement != null) {
+            // Winter is still the appropriate stage.
+            if (fallOutdated) {
+                return;
+            }
 
-                replaceLeaves(state, world, pos,
-                        Objects.requireNonNull(getSummerState(currentBlock)));
+            if (winterOutdated) {
+                Block replacement = getSummerState(currentBlock);
+
+                if (replacement != null) {
+                    replaceLeaves(state, world, pos, replacement);
+                }
 
                 return;
             }
 
-            if (SeasonTransitionManager.isSummerStageOutdated(phase, zone)
-                    && fallReplacement != null) {
+            if (summerOutdated) {
+                Block replacement = getFallState(currentBlock);
 
-                replaceLeaves(state, world, pos,
-                        Objects.requireNonNull(getFallState(currentBlock)));
+                if (replacement != null) {
+                    replaceLeaves(state, world, pos, replacement);
+                }
             }
 
             return;

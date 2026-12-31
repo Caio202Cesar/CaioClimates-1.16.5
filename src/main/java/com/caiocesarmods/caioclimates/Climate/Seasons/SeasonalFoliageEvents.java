@@ -23,7 +23,7 @@ public class SeasonalFoliageEvents {
 
     private static final Map<UUID, ChunkPos> LAST_PLAYER_CHUNK = new HashMap<>();
 
-    private static final Map<ServerWorld, SeasonalPhase> LAST_WORLD_PHASE = new HashMap<>();
+    private static final Map<UUID, SeasonalPhase> LAST_PLAYER_PHASE = new HashMap<>();
 
     private SeasonalFoliageEvents() {}
 
@@ -75,8 +75,7 @@ public class SeasonalFoliageEvents {
 
         ChunkPos previousPos = LAST_PLAYER_CHUNK.get(playerId);
 
-        SeasonalPhase previousPhase =
-                LAST_WORLD_PHASE.get(world);
+        SeasonalPhase previousPhase = LAST_PLAYER_PHASE.get(playerId);
 
         boolean changedChunk =
                 previousPos == null || !previousPos.equals(currentPos);
@@ -89,7 +88,7 @@ public class SeasonalFoliageEvents {
         }
 
         LAST_PLAYER_CHUNK.put(playerId, currentPos);
-        LAST_WORLD_PHASE.put(world, currentPhase);
+        LAST_PLAYER_PHASE.put(playerId, currentPhase);
 
         synchronizeRegion(world, currentPos);
     }
