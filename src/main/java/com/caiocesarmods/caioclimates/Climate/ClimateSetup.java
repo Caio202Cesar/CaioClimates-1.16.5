@@ -15,8 +15,11 @@ public class ClimateSetup {
         DroughtPattern pattern = DroughtPatternRegistry.get(biome);
 
         SummerHeat summerHeat = SummerHeat.fromTemperature(SummerHeatHelper.get(world, pos));
+
         boolean tundraSummer = summerHeat == SummerHeat.TUNDRA_COLD;
         boolean polarSummer = summerHeat == SummerHeat.ICY;
+        boolean hotSummer = summerHeat.ordinal() >= SummerHeat.HOT.ordinal();
+
         boolean nonPolarClimate = !tundraSummer && !polarSummer;
 
         if (nonPolarClimate) {
@@ -53,8 +56,6 @@ public class ClimateSetup {
 
             // SUBTROPICAL CLIMATES
             if (biomeTemperature > 0.8F) {
-                boolean hotSummer = summerHeat == SummerHeat.SCORCHING
-                        || summerHeat == SummerHeat.VERY_HOT || summerHeat == SummerHeat.HOT;
 
                 if (pattern == null) {
                     return hotSummer ? ClimateType.HUMID_SUBTROPICAL_HOT_SUMMER : ClimateType.HUMID_SUBTROPICAL_OCEANIC;
@@ -99,8 +100,6 @@ public class ClimateSetup {
 
             // TEMPERATE CLIMATES
             if (biomeTemperature > 0.65F) {
-                boolean hotSummer = summerHeat == SummerHeat.SCORCHING
-                        || summerHeat == SummerHeat.VERY_HOT || summerHeat == SummerHeat.HOT;
 
                 if (pattern == null) {
                     return hotSummer ? ClimateType.HUMID_TEMPERATE_HOT_SUMMER : ClimateType.HUMID_TEMPERATE_OCEANIC;
@@ -145,8 +144,6 @@ public class ClimateSetup {
 
             // COLD TEMPERATE (CONTINENTAL) CLIMATES
             if (biomeTemperature > 0.4F) {
-                boolean hotSummer = summerHeat == SummerHeat.SCORCHING
-                        || summerHeat == SummerHeat.VERY_HOT || summerHeat == SummerHeat.HOT;
 
                 if (pattern == null) {
                     return hotSummer ? ClimateType.HUMID_CONTINENTAL_HOT_SUMMER : ClimateType.HUMID_CONTINENTAL_HEMIBOREAL;
