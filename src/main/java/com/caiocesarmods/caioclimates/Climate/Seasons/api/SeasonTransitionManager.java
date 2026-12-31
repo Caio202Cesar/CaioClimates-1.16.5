@@ -26,13 +26,9 @@ public class SeasonTransitionManager {
         }
     }
 
-    private static final float CHANGE_RATE = 0.05F;
-
-
-
     public static void tick(ServerWorld world) {
 
-        float phase = SeasonalPhase.getPhase(world.getDayTime()).ordinal();
+        SeasonalPhase  phase = SeasonalPhase.getPhase(world.getDayTime());
 
         world.getCapability(SeasonProvider.SEASON_CAPABILITY).ifPresent(data -> {
 

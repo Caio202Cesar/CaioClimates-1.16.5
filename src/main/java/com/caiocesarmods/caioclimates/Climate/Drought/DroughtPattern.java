@@ -2,9 +2,7 @@ package com.caiocesarmods.caioclimates.Climate.Drought;
 
 import com.caiocesarmods.caioclimates.Climate.Seasons.SeasonalPhase;
 
-public enum DroughtPattern {
-
-    /*
+/*
     //Similar to Koopen's Am climate
     TROPICAL_RAINFOREST_DROUGHT(
             // SPRING
@@ -27,6 +25,8 @@ public enum DroughtPattern {
             1.00F,  // MID_WINTER
             1.00F   // LATE_WINTER
     ),*/
+
+public enum DroughtPattern {
 
     //Mediterranean and summer-dry tropical wet-dry climate (ex.: Dunas Restinga)
     DRY_SUMMER(

@@ -308,14 +308,9 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
 
         if (state.getBlock() == Blocks.OAK_LEAVES) {
 
-            boolean outdated =
-                    SeasonTransitionManager.isSummerStageOutdated(phase, zone);
+            if (SeasonTransitionManager.isSummerStageOutdated(phase, zone)) {
 
-            System.out.println(outdated);
-
-            if (outdated) {
-                System.out.println("Would replace " + pos);
-                //replaceLeaves(state, world, pos, ModBlocks.OAK_FALL_LEAVES.get());
+                replaceLeaves(state, world, pos, ModBlocks.OAK_FALL_LEAVES.get());
             }
 
             return;
