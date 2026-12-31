@@ -120,7 +120,7 @@ public class ModBlocks {
     public static final RegistryObject<Block> BAMBOO_LEAVES = registerBlock("bamboo_leaves",
             () -> new EvergreenLeaves(AbstractBlock.Properties.create(Material.LEAVES)
                     .hardnessAndResistance(0.2F).tickRandomly().notSolid().sound(SoundType.PLANT).harvestTool(ToolType.HOE),
-                    ModBlocks.SCORCHED_LARGE_BROAD_LEAVES,
+                    ModBlocks.SCORCHED_WILLOW_LIKE_LEAVES,
                     (world, pos) -> HardinessZones.getZone(world, pos) < 4,
                     SummerHeat.COOLER,
                     SummerHeat.SCORCHING));
