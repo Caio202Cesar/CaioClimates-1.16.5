@@ -48,6 +48,7 @@ public class ModBlocks {
             () -> new TemperateDeciduousBranches(AbstractBlock.Properties.create(Material.LEAVES).hardnessAndResistance(0.2F).tickRandomly()
                     .notSolid().sound(SoundType.PLANT).harvestTool(ToolType.HOE),
                     () -> Blocks.BIRCH_LEAVES,
+                    ModBlocks.BIRCH_FALL_LEAVES,
                     null,
                     null,
                     ModBlocks.DEAD_BRANCHES,
@@ -70,9 +71,10 @@ public class ModBlocks {
     public static final RegistryObject<Block> OAK_BRANCHES = registerBlock("oak_branches",
             () -> new TemperateDeciduousBranches(AbstractBlock.Properties.create(Material.LEAVES).hardnessAndResistance(0.2F).tickRandomly()
                     .notSolid().sound(SoundType.PLANT).harvestTool(ToolType.HOE),
+                    () -> Blocks.OAK_LEAVES,
+                    ModBlocks.OAK_FALL_LEAVES,
                     null,
                     null,
-                    ModItems.OAK_ACORN,
                     ModBlocks.DEAD_BRANCHES,
                     ModBlocks.CHARRED_BRANCHES,
                     (world, pos) -> HardinessZones.getZone(world, pos) < 3,
@@ -95,6 +97,7 @@ public class ModBlocks {
                     .hardnessAndResistance(0.2F).tickRandomly().notSolid().sound(SoundType.PLANT)
                     .harvestTool(ToolType.HOE),
                     () -> Blocks.DARK_OAK_LEAVES,
+                    ModBlocks.DARK_OAK_FALL_LEAVES,
                     null,
                     null,
                     ModBlocks.DEAD_BRANCHES,
