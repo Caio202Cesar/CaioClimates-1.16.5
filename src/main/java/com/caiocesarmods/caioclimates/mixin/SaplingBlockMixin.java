@@ -31,36 +31,47 @@ public abstract class SaplingBlockMixin {
             at = @At("HEAD"),
             cancellable = true
     )
+
     private void restrictNaturalGrowth(BlockState state, ServerWorld world, BlockPos pos, Random random, CallbackInfo ci) {
 
         ResourceLocation sapling = state.getBlock().getRegistryName();
-        Season currentSeason = Season.getSeason(world.getDayTime());
-
-        int zone = HardinessZones.getZone(world, pos);
-        int minZone = TreeClimateConditions.getMinWinterHardinessForPlant(sapling);
-        int minZoneSafeForSapling = TreeClimateConditions.getMinWinterHardinessForSapling(sapling);
-
-        SummerHeat summerHeat = SummerHeat.fromTemperature(SummerHeatHelper.get(world, pos));
-        SummerHeat maxHeatForSapling = TreeClimateConditions.getMaxSummerHeatForSapling(sapling);
-
-        boolean tooColdWinter = zone < minZone;
-        boolean tooColdWinterForUnshelteredSapling = zone < minZoneSafeForSapling;
-        boolean tooHotSummerForUnshelteredSapling = summerHeat.ordinal() > maxHeatForSapling.ordinal();
-
-        boolean needsShelteringFromCanopy = TreeClimateConditions.doesSaplingNeedCanopySheltering(sapling, world, pos);
 
         if (sapling == null || !TreeClimateConditions.isRegistered(sapling)) {
             return;
         }
 
-        if (!TreeClimateConditions.isSuitable(sapling, world, pos)) {
-            ci.cancel();
+        Season currentSeason = Season.getSeason(world.getDayTime());
+
+        int zone = HardinessZones.getZone(world, pos);
+
+        int minZone = TreeClimateConditions.getMinWinterHardinessForPlant(sapling);
+        int minZoneSafeForSapling = TreeClimateConditions.getMinWinterHardinessForSapling(sapling);
+
+        boolean tooColdWinterForSapling = zone < minZoneSafeForSapling;
+
+        //Sapling kill from frost
+        if (currentSeason == Season.WINTER
+                && tooColdWinterForSapling
+                && random.nextInt(10) == 0) {
+
+            world.setBlockState(pos, Blocks.DEAD_BUSH.getDefaultState());
             return;
         }
 
-        //Sapling kill by frost
-        if (currentSeason == Season.WINTER && tooColdWinter && tooColdWinterForUnshelteredSapling && random.nextInt(10) == 0) {
-            world.setBlockState(pos, Blocks.DEAD_BUSH.getDefaultState());
+
+
+        SummerHeat summerHeat = SummerHeat.fromTemperature(SummerHeatHelper.get(world, pos));
+        SummerHeat maxHeatForSapling = TreeClimateConditions.getMaxSummerHeatForSapling(sapling);
+
+        boolean tooColdWinter = zone < minZone;
+        boolean tooHotSummerForUnshelteredSapling = summerHeat.ordinal() > maxHeatForSapling.ordinal();
+
+        boolean needsShelteringFromCanopy = TreeClimateConditions.doesSaplingNeedCanopySheltering(sapling, world, pos);
+
+
+
+        if (!TreeClimateConditions.isSuitable(sapling, world, pos)) {
+            ci.cancel();
             return;
         }
 
