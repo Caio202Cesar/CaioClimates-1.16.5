@@ -1,5 +1,7 @@
 package com.caiocesarmods.caioclimates.Climate.Seasons.api;
 
+import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPattern;
+import com.caiocesarmods.caioclimates.Climate.Moisture.MoistureProvider;
 import com.caiocesarmods.caioclimates.Climate.Seasons.ISeasonalLeaves;
 import com.caiocesarmods.caioclimates.Climate.Seasons.SeasonalPhase;
 import net.minecraft.block.Block;
@@ -11,6 +13,9 @@ import net.minecraft.world.chunk.ChunkSection;
 import net.minecraft.world.server.ServerWorld;
 
 public class SeasonTransitionManager {
+    private SeasonTransitionManager() {
+    }
+
     public static boolean isSummerStageOutdated(SeasonalPhase phase, int zone) {
         switch (zone) {
             case 10:
@@ -30,61 +35,44 @@ public class SeasonTransitionManager {
         }
     }
 
-    private static int synchronizedChunks = 0;
+    private static final float CHANGE_RATE = 0.05F;
 
-    public static void synchronizeChunk(ServerWorld world, Chunk chunk, SeasonalPhase phase) {
 
-        synchronizedChunks++;
 
-        if (synchronizedChunks % 100 == 0) {
-            System.out.println("Synchronized = " + synchronizedChunks);
-        }
+    public static void tick(ServerWorld world) {
 
-        ChunkPos chunkPos = chunk.getPos();
+        SeasonalPhase phase = SeasonalPhase.getPhase(world.getDayTime());
 
-        int startX = chunkPos.getXStart();
-        int startZ = chunkPos.getZStart();
+        world.getCapability(MoistureProvider.MOISTURE_CAPABILITY).ifPresent(data -> {
 
-        ChunkSection[] sections = chunk.getSections();
+            for (DroughtPattern pattern : DroughtPattern.values()) {
 
-        for (int sectionIndex = 0; sectionIndex < sections.length; sectionIndex++) {
+                float current =
+                        data.getMoisture(pattern);
 
-            ChunkSection section = sections[sectionIndex];
+                float target =
+                        pattern.getRainChance(phase);
 
-            if (ChunkSection.isEmpty(section)) {
-                continue;
+                float updated =
+                        approach(current, target);
+
+                data.setMoisture(pattern, updated);
             }
 
-            int baseY = sectionIndex << 4; // sectionIndex * 16
+        });
+    }
 
-            for (int localX = 0; localX < 16; localX++) {
+    public static float getMoisture(ServerWorld world,
+                                    DroughtPattern pattern) {
 
-                int worldX = startX + localX;
+        return world.getCapability(MoistureProvider.MOISTURE_CAPABILITY)
+                .map(data -> data.getMoisture(pattern))
+                .orElse(0.0F);
+    }
 
-                for (int localZ = 0; localZ < 16; localZ++) {
+    private static float approach(float current,
+                                  float target) {
 
-                    int worldZ = startZ + localZ;
-
-                    for (int localY = 0; localY < 16; localY++) {
-
-                        int worldY = baseY + localY;
-
-                        BlockPos pos = new BlockPos(worldX, worldY, worldZ);
-
-                        BlockState state = section.getBlockState(localX, localY, localZ);
-
-                        Block block = state.getBlock();
-
-                        if (block instanceof ISeasonalLeaves) {
-
-                            ((ISeasonalLeaves) block)
-                                    .synchronizeSeason(state, world, pos, phase);
-                        }
-                    }
-                }
-            }
-        }
-
-        System.out.println("Finished " + chunk.getPos());
+        return current + (target - current) * CHANGE_RATE;
     }
 }

@@ -1,5 +1,7 @@
 package com.caiocesarmods.caioclimates.Climate.Seasons.api;
 
+import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPattern;
+import com.caiocesarmods.caioclimates.Climate.Seasons.SeasonalPhase;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.nbt.INBT;
 import net.minecraft.util.Direction;
@@ -12,20 +14,23 @@ public class SeasonStorage implements Capability.IStorage<ISeasonData> {
     @Nullable
     @Override
     public INBT writeNBT(Capability<ISeasonData> capability, ISeasonData instance, Direction side) {
+        CompoundNBT nbt = new CompoundNBT();
 
-        CompoundNBT tag = new CompoundNBT();
+        for (SeasonalPhase phase : SeasonalPhase.values()) {
+            nbt.putFloat(phase.name(), instance.getSeason(phase));
+        }
 
-        tag.putLong("Revision", instance.getRevision());
-
-        return tag;
+        return nbt;
     }
 
     @Override
-    public void readNBT(Capability<ISeasonData> capability, ISeasonData instance,
-                        Direction side, INBT nbt) {
+    public void readNBT(Capability<ISeasonData> capability, ISeasonData instance, Direction side, INBT nbt) {
+        CompoundNBT compound = (CompoundNBT) nbt;
 
-        CompoundNBT tag = (CompoundNBT) nbt;
-
-        instance.load(tag.getLong("Revision"));
+        for (SeasonalPhase phase : SeasonalPhase.values()) {
+            instance.setSeason(
+                    phase,
+                    compound.getFloat(phase.name()));
+        }
     }
 }
