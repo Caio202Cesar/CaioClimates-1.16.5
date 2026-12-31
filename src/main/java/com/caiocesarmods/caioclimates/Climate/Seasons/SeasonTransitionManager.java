@@ -8,7 +8,7 @@ public class SeasonTransitionManager {
     private SeasonTransitionManager() {
     }
 
-    //To summer leaves
+    //Natural random tick to summer leaves
     public static boolean shouldAdvanceToFall(SeasonalPhase phase, int zone, Random random, boolean useRandomChance) {
         switch (zone) {
             case 10:
