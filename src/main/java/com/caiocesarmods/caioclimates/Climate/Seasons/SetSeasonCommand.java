@@ -7,8 +7,6 @@ import net.minecraft.command.Commands;
 import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.world.server.ServerWorld;
 
-import static com.caiocesarmods.caioclimates.Seasons.api.SeasonManager.LAST_PHASE;
-
 public class SetSeasonCommand {
     public static void register(CommandDispatcher<CommandSource> dispatcher) {
         dispatcher.register(
@@ -71,8 +69,6 @@ public class SetSeasonCommand {
 
                                     long ticks = seasonDay * 24000L;
                                     world.setDayTime(ticks);
-
-                                    SeasonTransitionHandler.forceSeasonChange(world);
 
                                     ctx.getSource().sendFeedback(
                                             new StringTextComponent("Season set to " + season),

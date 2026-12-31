@@ -23,6 +23,8 @@ public class SeasonalFoliageEvents {
 
     private static final Map<UUID, ChunkPos> LAST_PLAYER_CHUNK = new HashMap<>();
 
+    private static final Map<ServerWorld, SeasonalPhase> LAST_WORLD_PHASE = new HashMap<>();
+
     private SeasonalFoliageEvents() {}
 
     // Detecta quando o jogador começa a acompanhar um chunk.
@@ -56,8 +58,7 @@ public class SeasonalFoliageEvents {
             return;
         }
 
-        ServerPlayerEntity player =
-                (ServerPlayerEntity) event.player;
+        ServerPlayerEntity player = (ServerPlayerEntity) event.player;
 
         ServerWorld world = player.getServerWorld();
 
@@ -69,13 +70,26 @@ public class SeasonalFoliageEvents {
 
         UUID playerId = player.getUniqueID();
 
+        SeasonalPhase currentPhase =
+                SeasonalPhase.getPhase(world.getDayTime());
+
         ChunkPos previousPos = LAST_PLAYER_CHUNK.get(playerId);
 
-        if (previousPos != null && previousPos.equals(currentPos)) {
+        SeasonalPhase previousPhase =
+                LAST_WORLD_PHASE.get(world);
+
+        boolean changedChunk =
+                previousPos == null || !previousPos.equals(currentPos);
+
+        boolean changedPhase =
+                previousPhase == null || previousPhase != currentPhase;
+
+        if (!changedChunk && !changedPhase) {
             return;
         }
 
         LAST_PLAYER_CHUNK.put(playerId, currentPos);
+        LAST_WORLD_PHASE.put(world, currentPhase);
 
         synchronizeRegion(world, currentPos);
     }
