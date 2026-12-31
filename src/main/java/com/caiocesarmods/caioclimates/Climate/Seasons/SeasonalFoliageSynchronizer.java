@@ -64,12 +64,7 @@ public class SeasonalFoliageSynchronizer {
                         ISeasonalLeaves leaves =
                                 (ISeasonalLeaves) state.getBlock();
 
-                        leaves.synchronizeSeason(
-                                state,
-                                world,
-                                pos,
-                                phase
-                        );
+                        leaves.synchronizeSeason(state, world, pos, phase);
 
                         if (!world.getBlockState(pos).equals(oldState)) {
                             changedBlocks++;

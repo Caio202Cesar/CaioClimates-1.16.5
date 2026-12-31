@@ -83,18 +83,6 @@ public class TemperateDeciduousLeaves extends LeavesBlock implements IForgeShear
 
     }
 
-    private void advanceToFallWithoutFruit(BlockState state,
-                               ServerWorld world,
-                               BlockPos pos) {
-
-        BlockState newState = fallStage.get().getDefaultState()
-                .with(DISTANCE, state.get(DISTANCE))
-                .with(PERSISTENT, state.get(PERSISTENT));
-
-        world.setBlockState(pos, newState, 2);
-
-    }
-
     private void dropFruit(ServerWorld world,
                            BlockPos pos) {
 
@@ -125,12 +113,7 @@ public class TemperateDeciduousLeaves extends LeavesBlock implements IForgeShear
         Biome biome = worldIn.getBiome(pos);
         boolean nether = biome.getCategory() == Biome.Category.NETHER;
 
-        if (isSummerStageOutdated(phase, zone)) {
-            advanceToFallWithoutFruit(state, worldIn, pos);
-            return;
-        }
-
-        else if (shouldAdvanceToFall(phase, zone, random, true)) {
+        if (shouldAdvanceToFall(phase, zone, random, true)) {
             advanceToFall(state, worldIn, pos);
             return;
         }
@@ -166,9 +149,8 @@ public class TemperateDeciduousLeaves extends LeavesBlock implements IForgeShear
     public void synchronizeSeason(BlockState state, ServerWorld world, BlockPos pos, SeasonalPhase phase) {
         int zone = HardinessZones.getZone(world, pos);
 
-        if (SeasonTransitionManager.isSummerStageOutdated(phase, zone)) {
-            advanceToFallWithoutFruit(state, world, pos);
-        }
+
+
     }
 
     public int getFlammability(BlockState state, IBlockReader world, BlockPos pos, Direction face) {
