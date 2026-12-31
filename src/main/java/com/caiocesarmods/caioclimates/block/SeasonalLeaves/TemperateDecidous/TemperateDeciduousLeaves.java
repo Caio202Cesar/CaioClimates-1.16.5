@@ -28,6 +28,7 @@ import static com.caiocesarmods.caioclimates.Climate.Seasons.SeasonTransitionMan
 
 public class TemperateDeciduousLeaves extends LeavesBlock implements IForgeShearable, ISeasonalLeaves {
     private final Supplier<Block> fallStage;
+    private final Supplier<Block> winterStage;
     private final Supplier<Item> fruitItem;
     private final Supplier<Block> leafBurning;
     private final BiPredicate<ServerWorld, BlockPos> winterDamageZone;
@@ -36,11 +37,14 @@ public class TemperateDeciduousLeaves extends LeavesBlock implements IForgeShear
     private final boolean doesDropFruit;
 
 
-    public TemperateDeciduousLeaves(Properties properties, Supplier<Block> fallStage, Supplier<Item> fruitItem, Supplier<Block> leafBurning,
+    public TemperateDeciduousLeaves(Properties properties,
+                                    Supplier<Block> fallStage, Supplier<Block> winterStage,
+                                    Supplier<Item> fruitItem, Supplier<Block> leafBurning,
                                     BiPredicate<ServerWorld, BlockPos> winterDamageZone,
                                     SummerHeat minSummerHeat, SummerHeat maxSummerHeat, boolean doesDropFruit) {
         super(properties);
         this.fallStage = fallStage;
+        this.winterStage = winterStage;
         this.fruitItem = fruitItem;
         this.leafBurning = leafBurning;
         this.winterDamageZone = winterDamageZone;
@@ -124,122 +128,28 @@ public class TemperateDeciduousLeaves extends LeavesBlock implements IForgeShear
             if (((currentSeason == Season.WINTER && doesWinterCauseFrostDamage(worldIn, pos))
                     || ((isSummerColdBurning(worldIn, pos)))) && random.nextInt(15) == 0) {
 
-                BlockState newState = leafBurning.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+                BlockState newState = leafBurning.get().getDefaultState()
+                        .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
                 worldIn.setBlockState(pos, newState, 2);
+
             }
 
             //heat burn/scorching
             else if ((nether && (random.nextInt(2) == 0))) {
 
-                BlockState newState = leafBurning.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+                BlockState newState = leafBurning.get().getDefaultState()
+                        .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
                 worldIn.setBlockState(pos, newState, 2);
+
             }
 
             if (currentSeason == Season.SUMMER && doesSummerCauseScorching(worldIn, pos) && (random.nextInt(15) == 0)) {
 
-                BlockState newState = leafBurning.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+                BlockState newState = leafBurning.get().getDefaultState()
+                        .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
                 worldIn.setBlockState(pos, newState, 2);
             }
         }
-    }
-
-    @Override
-    public void synchronizeSeason(BlockState state, ServerWorld world, BlockPos pos, SeasonalPhase phase) {
-
-        int zone = HardinessZones.getZone(world, pos);
-
-        Block currentBlock = state.getBlock();
-
-        boolean summerOutdated = SeasonTransitionManager.isSummerStageOutdated(phase, zone);
-
-        boolean fallOutdated = SeasonTransitionManager.isFallStageOutdated(phase, zone);
-
-        boolean winterOutdated = SeasonTransitionManager.isWinterStageOutdated(phase, zone);
-
-        // SUMMER -> FALL or WINTER
-        if (isSummerState(currentBlock)) {
-
-            if (fallOutdated) {
-                Block replacement = getWinterState(currentBlock);
-
-                if (replacement != null) {
-                    replaceLeaves(state, world, pos, replacement);
-                }
-
-                return;
-            }
-
-            if (summerOutdated) {
-                Block replacement = getFallState(currentBlock);
-
-                if (replacement != null) {
-                    replaceLeaves(state, world, pos, replacement);
-                }
-            }
-
-            return;
-        }
-
-        // FALL -> WINTER or SUMMER
-        if (isFallState(currentBlock)) {
-
-            if (fallOutdated) {
-                Block replacement = getWinterState(currentBlock);
-
-                if (replacement != null) {
-                    replaceLeaves(state, world, pos, replacement);
-                }
-
-                return;
-            }
-
-            if (winterOutdated) {
-                Block replacement = getSummerState(currentBlock);
-
-                if (replacement != null) {
-                    replaceLeaves(state, world, pos, replacement);
-                }
-            }
-
-            return;
-        }
-
-        // WINTER -> SUMMER or FALL
-        if (isWinterState(currentBlock)) {
-
-            // Winter is still the appropriate stage.
-            if (fallOutdated) {
-                return;
-            }
-
-            if (winterOutdated) {
-                Block replacement = getSummerState(currentBlock);
-
-                if (replacement != null) {
-                    replaceLeaves(state, world, pos, replacement);
-                }
-
-                return;
-            }
-
-            if (summerOutdated) {
-                Block replacement = getFallState(currentBlock);
-
-                if (replacement != null) {
-                    replaceLeaves(state, world, pos, replacement);
-                }
-            }
-
-            return;
-        }
-
-    }
-
-    private void replaceLeaves(BlockState state, ServerWorld world,
-                               BlockPos pos, Block replacement) {
-
-        world.setBlockState(pos, replacement.getDefaultState()
-                .with(DISTANCE, state.get(DISTANCE)).with(PERSISTENT, state.get(PERSISTENT)), 3);
     }
 
     public int getFlammability(BlockState state, IBlockReader world, BlockPos pos, Direction face) {
@@ -249,4 +159,37 @@ public class TemperateDeciduousLeaves extends LeavesBlock implements IForgeShear
     public int getFireSpreadSpeed(BlockState state, IBlockReader world, BlockPos pos, Direction face) {
         return 100;
     }
+
+    @Override
+    public void synchronizeSeason(BlockState state, ServerWorld world, BlockPos pos, SeasonalPhase phase) {
+
+        int zone = HardinessZones.getZone(world, pos);
+
+        boolean summerOutdated = SeasonTransitionManager.isSummerStageOutdated(phase, zone);
+        boolean fallOutdated = SeasonTransitionManager.isFallStageOutdated(phase, zone);
+
+        int distance = state.get(LeavesBlock.DISTANCE);
+        boolean persistent = state.get(LeavesBlock.PERSISTENT);
+
+        if (summerOutdated && fallStage != null) {
+
+            BlockState newState = fallStage.get().getDefaultState()
+                    .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+            world.setBlockState(pos, newState, 2);
+
+            return;
+        }
+
+        if (fallOutdated && winterStage != null) {
+
+            BlockState newState = winterStage.get().getDefaultState()
+                    .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+            world.setBlockState(pos, newState, 2);
+
+            return;
+        }
+    }
 }
+
+
+
