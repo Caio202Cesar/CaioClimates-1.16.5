@@ -152,14 +152,6 @@ public class TemperateDeciduousLeaves extends LeavesBlock implements IForgeShear
         }
     }
 
-    public int getFlammability(BlockState state, IBlockReader world, BlockPos pos, Direction face) {
-        return 90;
-    }
-
-    public int getFireSpreadSpeed(BlockState state, IBlockReader world, BlockPos pos, Direction face) {
-        return 100;
-    }
-
     @Override
     public void synchronizeSeason(BlockState state, ServerWorld world, BlockPos pos, SeasonalPhase phase) {
 
@@ -188,6 +180,14 @@ public class TemperateDeciduousLeaves extends LeavesBlock implements IForgeShear
 
             return;
         }
+    }
+
+    public int getFlammability(BlockState state, IBlockReader world, BlockPos pos, Direction face) {
+        return 90;
+    }
+
+    public int getFireSpreadSpeed(BlockState state, IBlockReader world, BlockPos pos, Direction face) {
+        return 100;
     }
 }
 
