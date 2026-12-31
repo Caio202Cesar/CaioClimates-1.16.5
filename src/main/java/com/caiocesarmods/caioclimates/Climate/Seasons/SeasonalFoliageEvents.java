@@ -5,6 +5,8 @@ import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
+import net.minecraft.world.chunk.ChunkStatus;
+import net.minecraft.world.chunk.IChunk;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -75,7 +77,7 @@ public class SeasonalFoliageEvents {
 
         LAST_PLAYER_CHUNK.put(playerId, currentPos);
 
-        // A sincronização regional será executada aqui.
+        synchronizeRegion(world, currentPos);
     }
 
     // Evita manter jogadores desconectados no mapa.
@@ -85,4 +87,35 @@ public class SeasonalFoliageEvents {
         LAST_PLAYER_CHUNK.remove(event.getPlayer().getUniqueID());
     }
 
+    private static final int SYNC_RADIUS = 2;
+
+    private static void synchronizeRegion(
+            ServerWorld world,
+            ChunkPos center) {
+
+        for (int x = -SYNC_RADIUS; x <= SYNC_RADIUS; x++) {
+            for (int z = -SYNC_RADIUS; z <= SYNC_RADIUS; z++) {
+
+                int chunkX = center.x + x;
+                int chunkZ = center.z + z;
+
+                // Busca somente chunks FULL que já estejam carregados.
+                IChunk loadedChunk = world.getChunkProvider().getChunk(
+                        chunkX,
+                        chunkZ,
+                        ChunkStatus.FULL,
+                        false
+                );
+
+                if (!(loadedChunk instanceof Chunk)) {
+                    continue;
+                }
+
+                SeasonalFoliageSynchronizer.synchronizeChunk(
+                        world,
+                        (Chunk) loadedChunk
+                );
+            }
+        }
+    }
 }
