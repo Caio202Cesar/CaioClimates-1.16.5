@@ -8,49 +8,27 @@ public class SeasonTransitionManager {
     private SeasonTransitionManager() {
     }
 
+    //To summer leaves
     public static boolean shouldAdvanceToFall(SeasonalPhase phase, int zone, Random random, boolean useRandomChance) {
         switch (zone) {
             case 10:
-                return (phase == SeasonalPhase.LATE_FALL && chance(random, useRandomChance, 65))
-                        || (phase.getSeason() == Season.WINTER && chance(random, useRandomChance, 5));
-
+                return (phase == SeasonalPhase.LATE_FALL && chance(random, useRandomChance, 65));
             case 9:
-                return (phase == SeasonalPhase.LATE_FALL && chance(random, useRandomChance, 45))
-                        || (phase.getSeason() == Season.WINTER && chance(random, useRandomChance, 5));
-
+                return (phase == SeasonalPhase.LATE_FALL && chance(random, useRandomChance, 45));
             case 8:
-                return (phase == SeasonalPhase.MID_FALL && chance(random, useRandomChance, 45))
-                        || (phase == SeasonalPhase.LATE_FALL && chance(random, useRandomChance, 25))
-                        || (phase.getSeason() == Season.WINTER && chance(random, useRandomChance, 5));
-
+                return (phase == SeasonalPhase.MID_FALL && chance(random, useRandomChance, 45));
             case 7:
                 return (phase == SeasonalPhase.EARLY_FALL && chance(random, useRandomChance, 55))
-                        || (phase == SeasonalPhase.MID_FALL && chance(random, useRandomChance, 25))
-                        || (phase == SeasonalPhase.LATE_FALL && chance(random, useRandomChance, 15))
-                        || (phase.getSeason() == Season.WINTER && chance(random, useRandomChance, 2))
-                        ;
-
+                        || (phase == SeasonalPhase.MID_FALL && chance(random, useRandomChance, 25));
             case 6:
-                return (phase == SeasonalPhase.EARLY_FALL && chance(random, useRandomChance, 35))
-                        || (phase == SeasonalPhase.MID_FALL && chance(random, useRandomChance, 15))
-                        || ((phase == SeasonalPhase.LATE_FALL || phase.getSeason() == Season.WINTER)
-                        && chance(random, useRandomChance, 2));
-
+                return (phase == SeasonalPhase.EARLY_FALL && chance(random, useRandomChance, 30));
             case 5:
-                return (phase == SeasonalPhase.EARLY_FALL && chance(random, useRandomChance, 15))
-                        || (phase == SeasonalPhase.MID_FALL && chance(random, useRandomChance, 5))
-                        || ((phase == SeasonalPhase.LATE_FALL || phase.getSeason() == Season.WINTER)
-                        && chance(random, useRandomChance, 2));
-
+                return (phase == SeasonalPhase.EARLY_FALL && chance(random, useRandomChance, 15));
             case 4:
-                return (phase == SeasonalPhase.EARLY_FALL && chance(random, useRandomChance, 5))
-                        || ((phase == SeasonalPhase.MID_FALL || phase == SeasonalPhase.LATE_FALL || phase.getSeason() == Season.WINTER)
-                        && chance(random, useRandomChance, 2));
-
+                return (phase == SeasonalPhase.EARLY_FALL && chance(random, useRandomChance, 5));
             //Boreal
             default:
-                return ((phase.getSeason() == Season.FALL || phase.getSeason() == Season.WINTER)
-                        && chance(random, useRandomChance, 2));
+                return (phase.getSeason() == Season.FALL && chance(random, useRandomChance, 2));
         }
     }
 
