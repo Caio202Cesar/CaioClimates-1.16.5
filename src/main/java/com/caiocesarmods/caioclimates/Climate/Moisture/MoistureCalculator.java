@@ -1,7 +1,7 @@
 package com.caiocesarmods.caioclimates.Climate.Moisture;
 
 import com.caiocesarmods.caioclimates.Climate.Drought.DroughtPattern;
-import com.caiocesarmods.caioclimates.Climate.Seasons.SeasonalPhase;
+import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import net.minecraft.world.World;
 
 public final class MoistureCalculator {

@@ -1,6 +1,6 @@
 package com.caiocesarmods.caioclimates.Climate.Winter;
 
-import com.caiocesarmods.caioclimates.Climate.Seasons.SeasonalPhase;
+import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;

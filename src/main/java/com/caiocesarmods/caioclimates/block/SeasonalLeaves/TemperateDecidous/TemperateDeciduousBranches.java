@@ -1,12 +1,12 @@
 package com.caiocesarmods.caioclimates.block.SeasonalLeaves.TemperateDecidous;
 
 import com.caiocesarmods.caioclimates.Climate.HardinessZones.HardinessZones;
-import com.caiocesarmods.caioclimates.Climate.Seasons.ISeasonalLeaves;
-import com.caiocesarmods.caioclimates.Climate.Seasons.SeasonTransitionManager;
+import com.caiocesarmods.caioclimates.Seasons.ISeasonalLeaves;
+import com.caiocesarmods.caioclimates.Seasons.SeasonTransitionManager;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeatHelper;
-import com.caiocesarmods.caioclimates.Climate.Seasons.Season;
-import com.caiocesarmods.caioclimates.Climate.Seasons.SeasonalPhase;
+import com.caiocesarmods.caioclimates.Seasons.Season;
+import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.LeavesBlock;

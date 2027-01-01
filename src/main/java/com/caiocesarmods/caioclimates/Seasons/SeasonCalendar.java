@@ -1,4 +1,4 @@
-package com.caiocesarmods.caioclimates.Climate.Seasons;
+package com.caiocesarmods.caioclimates.Seasons;
 
 public final class SeasonCalendar {
 

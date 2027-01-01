@@ -2,7 +2,7 @@ package com.caiocesarmods.caioclimates.Climate.Winter;
 
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeat;
 import com.caiocesarmods.caioclimates.Climate.SummerHeat.SummerHeatHelper;
-import com.caiocesarmods.caioclimates.Climate.Seasons.Season;
+import com.caiocesarmods.caioclimates.Seasons.Season;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.server.ServerWorld;

@@ -1,4 +1,4 @@
-package com.caiocesarmods.caioclimates.Climate.Seasons;
+package com.caiocesarmods.caioclimates.Seasons;
 
 import com.caiocesarmods.caioclimates.CaioClimates;
 import net.minecraft.entity.player.ServerPlayerEntity;

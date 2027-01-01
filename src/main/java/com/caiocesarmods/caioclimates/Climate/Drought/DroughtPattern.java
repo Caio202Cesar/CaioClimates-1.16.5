@@ -1,6 +1,6 @@
 package com.caiocesarmods.caioclimates.Climate.Drought;
 
-import com.caiocesarmods.caioclimates.Climate.Seasons.SeasonalPhase;
+import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 
 /*
     //Similar to Koopen's Am climate

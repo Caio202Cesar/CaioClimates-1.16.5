@@ -1,7 +1,7 @@
 package com.caiocesarmods.caioclimates.Util;
 
-import com.caiocesarmods.caioclimates.Climate.Seasons.Season;
-import com.caiocesarmods.caioclimates.Climate.Seasons.SeasonalPhase;
+import com.caiocesarmods.caioclimates.Seasons.Season;
+import com.caiocesarmods.caioclimates.Seasons.SeasonalPhase;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.player.ClientPlayerEntity;
 import net.minecraft.util.math.BlockPos;
