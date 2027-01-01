@@ -295,10 +295,73 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
         int zone = HardinessZones.getZone(world, pos);
 
         boolean winterHarmLeaves = (currentSeason == Season.WINTER) && zone < 9;
-        boolean summerColdHarmLeaves = heat == SummerHeat.ICY;
+        boolean summerColdHarmLeaves = heat == SummerHeat.ICY
+                || heat == SummerHeat.TUNDRA_COLD || heat == SummerHeat.COOLER;
         boolean canBeFrostDamaged = winterHarmLeaves || summerColdHarmLeaves;
 
-        boolean doesSummerCauseScorching = (currentSeason == Season.SUMMER) && heat == SummerHeat.SCORCHING;
+        boolean scorchingSummer = heat == SummerHeat.UNBEARABLE;
+
+        boolean doesSummerCauseScorching = (currentSeason == Season.SUMMER) && scorchingSummer;
+
+        if ((canBeFrostDamaged && random.nextInt(25) == 0) //cold damage
+                || (nether && random.nextInt(2) == 0) //nether heat damage
+                || (doesSummerCauseScorching && random.nextInt(25) == 0)) {
+
+            world.setBlockState(pos, ModBlocks.SCORCHED_SMALL_BROAD_LEAVES.get().getDefaultState()
+                    .with(DISTANCE, distance).with(PERSISTENT, persistent), 3);
+        }
+    }
+
+    @Inject(
+            method = "ticksRandomly",
+            at = @At("HEAD"),
+            cancellable = true
+    )
+    private void makeJungleLeavesRandomTick(
+            CallbackInfoReturnable<Boolean> cir) {
+
+        LeavesBlock block = (LeavesBlock) (Object) this;
+
+        if (block == Blocks.JUNGLE_LEAVES) {
+            cir.setReturnValue(true);
+        }
+    }
+
+    @Inject(
+            method = "randomTick",
+            at = @At("HEAD")
+    )
+    private void jungleLeavesSeasonalTick(BlockState state, ServerWorld world,
+                                         BlockPos pos, Random random, CallbackInfo ci) {
+
+        Biome biome = world.getBiome(pos);
+
+        if (state.getBlock() != Blocks.JUNGLE_LEAVES) {
+            return;
+        }
+
+        int distance = state.get(DISTANCE);
+        boolean persistent = state.get(PERSISTENT);
+
+        //Leaf kill
+        Season currentSeason = Season.getSeason(world.getDayTime());
+
+        boolean nether = biome.getCategory() == Biome.Category.NETHER;
+
+        SummerHeat heat = SummerHeat.fromTemperature(SummerHeatHelper.get(world, pos));
+
+        int zone = HardinessZones.getZone(world, pos);
+
+        boolean winterHarmLeaves = (currentSeason == Season.WINTER) && zone < 10;
+        boolean summerColdHarmLeaves = heat == SummerHeat.ICY
+                || heat == SummerHeat.TUNDRA_COLD
+                || heat == SummerHeat.COOLER;
+
+        boolean canBeFrostDamaged = winterHarmLeaves || summerColdHarmLeaves;
+
+        boolean scorchingSummer = heat == SummerHeat.SCORCHING || heat == SummerHeat.UNBEARABLE;
+
+        boolean doesSummerCauseScorching = (currentSeason == Season.SUMMER) && scorchingSummer;
 
         if ((canBeFrostDamaged && random.nextInt(25) == 0) //cold damage
                 || (nether && random.nextInt(2) == 0) //nether heat damage
