@@ -86,9 +86,11 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
 
         boolean winterHarmLeaves = (currentSeason == Season.WINTER) && zone < 2;
         boolean summerColdHarmLeaves = heat == SummerHeat.ICY;
+        boolean scorchingSummer = heat == SummerHeat.SCORCHING || heat == SummerHeat.UNBEARABLE;
+
         boolean canBeFrostDamaged = winterHarmLeaves || summerColdHarmLeaves;
 
-        boolean doesSummerCauseScorching = (currentSeason == Season.SUMMER) && heat == SummerHeat.HOT;
+        boolean doesSummerCauseScorching = currentSeason == Season.SUMMER && scorchingSummer;
 
         if ((canBeFrostDamaged && random.nextInt(25) == 0) //cold damage
                 || (nether && random.nextInt(2) == 0) //nether heat damage
@@ -157,9 +159,11 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
 
         boolean winterHarmLeaves = (currentSeason == Season.WINTER) && zone < 3;
         boolean summerColdHarmLeaves = heat == SummerHeat.ICY;
+        boolean scorchingSummer = heat == SummerHeat.SCORCHING || heat == SummerHeat.UNBEARABLE;
+
         boolean canBeFrostDamaged = winterHarmLeaves || summerColdHarmLeaves;
 
-        boolean doesSummerCauseScorching = (currentSeason == Season.SUMMER) && heat == SummerHeat.SCORCHING;
+        boolean doesSummerCauseScorching = currentSeason == Season.SUMMER && scorchingSummer;
 
         if ((canBeFrostDamaged && random.nextInt(25) == 0) //cold damage
                 || (nether && random.nextInt(2) == 0) //nether heat damage
@@ -226,9 +230,11 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
 
         boolean winterHarmLeaves = (currentSeason == Season.WINTER) && zone < 3;
         boolean summerColdHarmLeaves = heat == SummerHeat.ICY;
+        boolean scorchingSummer = heat == SummerHeat.SCORCHING || heat == SummerHeat.UNBEARABLE;
+
         boolean canBeFrostDamaged = winterHarmLeaves || summerColdHarmLeaves;
 
-        boolean doesSummerCauseScorching = (currentSeason == Season.SUMMER) && heat == SummerHeat.SCORCHING;
+        boolean doesSummerCauseScorching = currentSeason == Season.SUMMER && scorchingSummer;
 
         if ((canBeFrostDamaged && random.nextInt(25) == 0) //cold damage
                 || (nether && random.nextInt(2) == 0) //nether heat damage
@@ -301,7 +307,7 @@ public abstract class SeasonalLeavesRandomTickMixin implements ISeasonalLeaves {
 
         boolean scorchingSummer = heat == SummerHeat.UNBEARABLE;
 
-        boolean doesSummerCauseScorching = (currentSeason == Season.SUMMER) && scorchingSummer;
+        boolean doesSummerCauseScorching = currentSeason == Season.SUMMER && scorchingSummer;
 
         if ((canBeFrostDamaged && random.nextInt(25) == 0) //cold damage
                 || (nether && random.nextInt(2) == 0) //nether heat damage
