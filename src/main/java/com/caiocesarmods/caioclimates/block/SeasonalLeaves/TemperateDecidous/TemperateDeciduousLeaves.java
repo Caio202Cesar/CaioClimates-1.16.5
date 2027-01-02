@@ -11,9 +11,11 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.LeavesBlock;
 import net.minecraft.entity.item.ItemEntity;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
-import net.minecraft.util.Direction;
+import net.minecraft.util.*;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.BlockRayTraceResult;
 import net.minecraft.world.IBlockReader;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
@@ -29,27 +31,33 @@ import static com.caiocesarmods.caioclimates.Seasons.SeasonTransitionManager.sho
 public class TemperateDeciduousLeaves extends LeavesBlock implements IForgeShearable, ISeasonalLeaves {
     private final Supplier<Block> fallStage;
     private final Supplier<Block> winterStage;
+    private final Supplier<Block> fruitlessStage;
     private final Supplier<Item> fruitItem;
     private final Supplier<Block> leafBurning;
     private final BiPredicate<ServerWorld, BlockPos> winterDamageZone;
     private final SummerHeat minSummerHeat;
     private final SummerHeat maxSummerHeat;
+    private final boolean isFruitBearing;
     private final boolean doesDropFruit;
 
 
     public TemperateDeciduousLeaves(Properties properties,
                                     Supplier<Block> fallStage, Supplier<Block> winterStage,
+                                    Supplier<Block> fruitlessStage,
                                     Supplier<Item> fruitItem, Supplier<Block> leafBurning,
                                     BiPredicate<ServerWorld, BlockPos> winterDamageZone,
-                                    SummerHeat minSummerHeat, SummerHeat maxSummerHeat, boolean doesDropFruit) {
+                                    SummerHeat minSummerHeat, SummerHeat maxSummerHeat,
+                                    boolean isFruitBearing, boolean doesDropFruit) {
         super(properties);
         this.fallStage = fallStage;
         this.winterStage = winterStage;
+        this.fruitlessStage = fruitlessStage;
         this.fruitItem = fruitItem;
         this.leafBurning = leafBurning;
         this.winterDamageZone = winterDamageZone;
         this.minSummerHeat = minSummerHeat;
         this.maxSummerHeat = maxSummerHeat;
+        this.isFruitBearing = isFruitBearing;
         this.doesDropFruit = doesDropFruit;
     }
 
@@ -150,6 +158,27 @@ public class TemperateDeciduousLeaves extends LeavesBlock implements IForgeShear
                 worldIn.setBlockState(pos, newState, 2);
             }
         }
+    }
+
+    @Override
+    public ActionResultType onBlockActivated(BlockState state, World worldIn, BlockPos pos, PlayerEntity player, Hand handIn, BlockRayTraceResult hit) {
+        if (!worldIn.isRemote && isFruitBearing && fruitlessStage != null && fruitItem != null) {
+
+            int distance = state.get(LeavesBlock.DISTANCE);
+            boolean persistent = state.get(LeavesBlock.PERSISTENT);
+
+            Item item = fruitItem.get();
+            ItemEntity itemEntity = new ItemEntity(worldIn, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, item.getDefaultInstance());
+
+            worldIn.addEntity(itemEntity);
+
+            BlockState newState = fruitlessStage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+            worldIn.setBlockState(pos, newState, 2);
+
+            worldIn.playSound(null, pos, SoundEvents.BLOCK_GRASS_BREAK, SoundCategory.BLOCKS, 1.0F, 1.0F);
+
+        }
+        return ActionResultType.SUCCESS;
     }
 
     @Override
