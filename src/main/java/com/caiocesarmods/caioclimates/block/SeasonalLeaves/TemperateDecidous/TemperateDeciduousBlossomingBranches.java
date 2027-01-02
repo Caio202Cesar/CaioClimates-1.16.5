@@ -96,125 +96,50 @@ public class TemperateDeciduousBlossomingBranches extends LeavesBlock implements
 
                     worldIn.setBlockState(pos, newState, 2);
 
-                    if (doesDropFruit && fruitItem != null) {
-                        Item item = fruitItem.get();
-
-                        ItemEntity itemEntity = new ItemEntity(
-                                worldIn,
-                                pos.getX() + 0.5,
-                                pos.getY() + 1,
-                                pos.getZ() + 0.5,
-                                item.getDefaultInstance()
-                        );
-
-                        worldIn.addEntity(itemEntity);
-                    }
                 }
             }
 
             //Zone 8
             if (temp > 0.75F && temp < 0.79F) {
-                if (("SPRING".equals(currentSeason) && random.nextInt(25) == 0)
-                        || ("SUMMER".equals(currentSeason) && random.nextInt(2) == 0)
-                || ("EARLY_FALL".equals(currentPhase) && random.nextInt(2) == 0)) {
+                if (("SPRING".equals(currentSeason) && random.nextInt(25) == 0)) {
 
                     BlockState newState = springStage.get().getDefaultState()
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
                     worldIn.setBlockState(pos, newState, 2);
-
-                    if (doesDropFruit && fruitItem != null) {
-                        Item item = fruitItem.get();
-
-                        ItemEntity itemEntity = new ItemEntity(
-                                worldIn,
-                                pos.getX() + 0.5,
-                                pos.getY() + 1,
-                                pos.getZ() + 0.5,
-                                item.getDefaultInstance()
-                        );
-
-                        worldIn.addEntity(itemEntity);
-                    }
                 }
             }
 
             //Zone 7 - 6
             if (temp > 0.6F && temp < 0.74F) {
-                if (("SPRING".equals(currentSeason) && random.nextInt(25) == 0)
-                        || ("SUMMER".equals(currentSeason) && random.nextInt(2) == 0)) {
+                if ("SPRING".equals(currentSeason) && random.nextInt(25) == 0) {
 
                     BlockState newState = springStage.get().getDefaultState()
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
                     worldIn.setBlockState(pos, newState, 2);
-
-                    if (doesDropFruit && fruitItem != null) {
-                        Item item = fruitItem.get();
-
-                        ItemEntity itemEntity = new ItemEntity(
-                                worldIn,
-                                pos.getX() + 0.5,
-                                pos.getY() + 1,
-                                pos.getZ() + 0.5,
-                                item.getDefaultInstance()
-                        );
-
-                        worldIn.addEntity(itemEntity);
-                    }
                 }
             }
 
             //Zone 5-4
             if (temp > 0.4F && temp < 0.59F) {
-                if (("MID_SPRING".equals(currentPhase) && random.nextInt(25) == 0)
-                        || ("LATE_SPRING".equals(currentPhase) && random.nextInt(5) == 0)
-                        || ("SUMMER".equals(currentSeason) && random.nextInt(2) == 0)) {
+                if ("MID_SPRING".equals(currentPhase) && random.nextInt(25) == 0) {
 
                     BlockState newState = springStage.get().getDefaultState()
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
                     worldIn.setBlockState(pos, newState, 2);
-
-                    if (doesDropFruit && fruitItem != null) {
-                        Item item = fruitItem.get();
-
-                        ItemEntity itemEntity = new ItemEntity(
-                                worldIn,
-                                pos.getX() + 0.5,
-                                pos.getY() + 1,
-                                pos.getZ() + 0.5,
-                                item.getDefaultInstance()
-                        );
-
-                        worldIn.addEntity(itemEntity);
-                    }
                 }
             }
 
             //Zone boreal
             if (temp < 0.39F) {
-                if ((("LATE_SPRING".equals(currentPhase) && random.nextInt(45) == 0)
-                        || ("SUMMER".equals(currentSeason) && random.nextInt(5) == 0))) {
+                if ("LATE_SPRING".equals(currentPhase) && random.nextInt(45) == 0) {
 
                     BlockState newState = springStage.get().getDefaultState()
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
                     worldIn.setBlockState(pos, newState, 2);
-
-                    if (doesDropFruit && fruitItem != null) {
-                        Item item = fruitItem.get();
-
-                        ItemEntity itemEntity = new ItemEntity(
-                                worldIn,
-                                pos.getX() + 0.5,
-                                pos.getY() + 1,
-                                pos.getZ() + 0.5,
-                                item.getDefaultInstance()
-                        );
-
-                        worldIn.addEntity(itemEntity);
-                    }
                 }
             }
         }
