@@ -30,26 +30,37 @@ public class TemperateDeciduousBlossomingBranches extends LeavesBlock implements
     private final Supplier<Block> springStage;
     private final Supplier<Block> summerStage;
     private final Supplier<Block> fallStage;
+    private final Supplier<Block> fruitlessStage;
+    private final Supplier<Item> fruitItem;
     private final Supplier<Block> branchKill;
     private final Supplier<Block> branchBurn;
     private final BiPredicate<ServerWorld, BlockPos> winterDamageZone;
     private final SummerHeat minSummerHeat;
     private final SummerHeat maxSummerHeat;
+    private final boolean isFruitBearing;
+    private final boolean doesDropFruit;
 
     public TemperateDeciduousBlossomingBranches(Properties properties,
                                                 Supplier<Block> springStage, Supplier<Block> summerStage, Supplier<Block> fallStage,
+                                                Supplier<Block> fruitlessStage,
+                                                Supplier<Item> fruitItem,
                                                 Supplier<Block> branchKill, Supplier<Block> branchBurn,
                                                 BiPredicate<ServerWorld, BlockPos> winterDamageZone,
-                                                SummerHeat minSummerHeat, SummerHeat maxSummerHeat) {
+                                                SummerHeat minSummerHeat, SummerHeat maxSummerHeat,
+                                                boolean isFruitBearing, boolean doesDropFruit) {
         super(properties);
         this.springStage = springStage;
         this.summerStage = summerStage;
         this.fallStage = fallStage;
+        this.fruitlessStage = fruitlessStage;
+        this.fruitItem = fruitItem;
         this.branchKill = branchKill;
         this.branchBurn = branchBurn;
         this.winterDamageZone = winterDamageZone;
         this.minSummerHeat = minSummerHeat;
         this.maxSummerHeat = maxSummerHeat;
+        this.isFruitBearing = isFruitBearing;
+        this.doesDropFruit = doesDropFruit;
     }
 
     private boolean doesWinterCauseFrostDamage(ServerWorld world, BlockPos pos) {
@@ -96,6 +107,20 @@ public class TemperateDeciduousBlossomingBranches extends LeavesBlock implements
 
                     worldIn.setBlockState(pos, newState, 2);
 
+                    if (doesDropFruit && fruitItem != null) {
+                        Item item = fruitItem.get();
+
+                        ItemEntity itemEntity = new ItemEntity(
+                                worldIn,
+                                pos.getX() + 0.5,
+                                pos.getY() + 1,
+                                pos.getZ() + 0.5,
+                                item.getDefaultInstance()
+                        );
+
+                        worldIn.addEntity(itemEntity);
+                    }
+
                 }
             }
 
@@ -107,6 +132,20 @@ public class TemperateDeciduousBlossomingBranches extends LeavesBlock implements
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
                     worldIn.setBlockState(pos, newState, 2);
+
+                    if (doesDropFruit && fruitItem != null) {
+                        Item item = fruitItem.get();
+
+                        ItemEntity itemEntity = new ItemEntity(
+                                worldIn,
+                                pos.getX() + 0.5,
+                                pos.getY() + 1,
+                                pos.getZ() + 0.5,
+                                item.getDefaultInstance()
+                        );
+
+                        worldIn.addEntity(itemEntity);
+                    }
                 }
             }
 
@@ -118,6 +157,20 @@ public class TemperateDeciduousBlossomingBranches extends LeavesBlock implements
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
                     worldIn.setBlockState(pos, newState, 2);
+
+                    if (doesDropFruit && fruitItem != null) {
+                        Item item = fruitItem.get();
+
+                        ItemEntity itemEntity = new ItemEntity(
+                                worldIn,
+                                pos.getX() + 0.5,
+                                pos.getY() + 1,
+                                pos.getZ() + 0.5,
+                                item.getDefaultInstance()
+                        );
+
+                        worldIn.addEntity(itemEntity);
+                    }
                 }
             }
 
@@ -129,6 +182,20 @@ public class TemperateDeciduousBlossomingBranches extends LeavesBlock implements
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
                     worldIn.setBlockState(pos, newState, 2);
+
+                    if (doesDropFruit && fruitItem != null) {
+                        Item item = fruitItem.get();
+
+                        ItemEntity itemEntity = new ItemEntity(
+                                worldIn,
+                                pos.getX() + 0.5,
+                                pos.getY() + 1,
+                                pos.getZ() + 0.5,
+                                item.getDefaultInstance()
+                        );
+
+                        worldIn.addEntity(itemEntity);
+                    }
                 }
             }
 
@@ -140,6 +207,20 @@ public class TemperateDeciduousBlossomingBranches extends LeavesBlock implements
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
 
                     worldIn.setBlockState(pos, newState, 2);
+
+                    if (doesDropFruit && fruitItem != null) {
+                        Item item = fruitItem.get();
+
+                        ItemEntity itemEntity = new ItemEntity(
+                                worldIn,
+                                pos.getX() + 0.5,
+                                pos.getY() + 1,
+                                pos.getZ() + 0.5,
+                                item.getDefaultInstance()
+                        );
+
+                        worldIn.addEntity(itemEntity);
+                    }
                 }
             }
         }
@@ -165,6 +246,27 @@ public class TemperateDeciduousBlossomingBranches extends LeavesBlock implements
             BlockState newState = branchBurn.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
             worldIn.setBlockState(pos, newState, 2);
         }
+    }
+
+    @Override
+    public ActionResultType onBlockActivated(BlockState state, World worldIn, BlockPos pos, PlayerEntity player, Hand handIn, BlockRayTraceResult hit) {
+        if (!worldIn.isRemote && isFruitBearing && fruitlessStage != null && fruitItem != null) {
+
+            int distance = state.get(LeavesBlock.DISTANCE);
+            boolean persistent = state.get(LeavesBlock.PERSISTENT);
+
+            Item item = fruitItem.get();
+            ItemEntity itemEntity = new ItemEntity(worldIn, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, item.getDefaultInstance());
+
+            worldIn.addEntity(itemEntity);
+
+            BlockState newState = fruitlessStage.get().getDefaultState().with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
+            worldIn.setBlockState(pos, newState, 2);
+
+            worldIn.playSound(null, pos, SoundEvents.BLOCK_GRASS_BREAK, SoundCategory.BLOCKS, 1.0F, 1.0F);
+
+        }
+        return ActionResultType.SUCCESS;
     }
 
     @Override
