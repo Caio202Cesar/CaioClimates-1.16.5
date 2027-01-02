@@ -89,7 +89,7 @@ public class TemperateDeciduousBlossomingBranches extends LeavesBlock implements
         if (springStage != null) {
             //Zone 10 - 9
             if (temp > 0.8F && temp < 0.89F) {
-                if (("SPRING".equals(currentSeason) && random.nextInt(25) == 0)) {
+                if (("SPRING".equals(currentSeason) && random.nextInt(5) == 0)) {
 
                     BlockState newState = springStage.get().getDefaultState()
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
@@ -101,7 +101,7 @@ public class TemperateDeciduousBlossomingBranches extends LeavesBlock implements
 
             //Zone 8
             if (temp > 0.75F && temp < 0.79F) {
-                if (("SPRING".equals(currentSeason) && random.nextInt(25) == 0)) {
+                if (("SPRING".equals(currentSeason) && random.nextInt(15) == 0)) {
 
                     BlockState newState = springStage.get().getDefaultState()
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
@@ -112,7 +112,7 @@ public class TemperateDeciduousBlossomingBranches extends LeavesBlock implements
 
             //Zone 7 - 6
             if (temp > 0.6F && temp < 0.74F) {
-                if ("SPRING".equals(currentSeason) && random.nextInt(25) == 0) {
+                if ("SPRING".equals(currentSeason) && random.nextInt(35) == 0) {
 
                     BlockState newState = springStage.get().getDefaultState()
                             .with(LeavesBlock.DISTANCE, distance).with(LeavesBlock.PERSISTENT, persistent);
